@@ -38,25 +38,6 @@ const QUESTION_BANK = [
     "_source": "ai"
   },
   {
-    "_qid": "T-0111",
-    "problem": "각 $\\theta$가 제2사분면의 각이고 $\\sin\\theta = \\frac{3}{5}$일 때, $\\cos\\theta$의 값은?",
-    "choices": [
-      "$\\frac{4}{5}$",
-      "$-\\frac{4}{5}$",
-      "$\\frac{3}{4}$",
-      "$-\\frac{3}{4}$",
-      "$\\frac{5}{4}$"
-    ],
-    "answerType": "choice",
-    "answer": 1,
-    "explanation": "**[핵심 개념]**\n\n단위원 위의 점 $(\\cos\\theta, \\sin\\theta)$에 대해 다음 항등식이 성립합니다.\n\n$$\\sin^2\\theta + \\cos^2\\theta = 1$$\n\n$\\sin\\theta$ 값이 주어졌을 때 $\\cos\\theta$의 크기를 구하고, 사분면 조건으로 부호를 결정하기 위해 이 공식을 사용합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos^2\\theta$의 값을 구합니다.\n\n$\\sin\\theta = \\dfrac{3}{5}$를 항등식에 대입하면\n\n$$\\left(\\frac{3}{5}\\right)^2 + \\cos^2\\theta = 1 \\implies \\cos^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}$$\n\n**Step 2.** 제곱근을 취하면 $\\cos\\theta = \\pm\\dfrac{4}{5}$입니다.\n\n**Step 3.** 사분면 조건으로 부호를 결정합니다.\n\n문제에서 $\\theta$는 제2사분면의 각이므로 $\\cos\\theta < 0$입니다. 따라서\n\n$$\\cos\\theta = -\\frac{4}{5}$$\n\n정답은 선지 **2번** $-\\dfrac{4}{5}$입니다.\n\n**[정답 확인]**\n\n$$\\left(\\frac{3}{5}\\right)^2 + \\left(-\\frac{4}{5}\\right)^2 = \\frac{9}{25} + \\frac{16}{25} = \\frac{25}{25} = 1 \\checkmark$$\n\n**[핵심 포인트]**\n\n제2사분면에서는 $\\sin\\theta > 0$, $\\cos\\theta < 0$이므로, $\\cos\\theta$의 부호는 반드시 음수로 결정해야 합니다. 선지에 양수와 음수가 함께 제시될 때 사분면 조건을 빠뜨리지 않도록 주의하세요.",
-    "_type": "basic_trig",
-    "type": "삼각함수 기본",
-    "difficulty": "lv1",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
     "_qid": "T-0112",
     "problem": "각 $\\theta$가 제1사분면의 각이고 $\\sin\\theta = \\frac{3}{5}$일 때, $\\cos\\theta$의 값은?",
     "choices": [
@@ -76,25 +57,6 @@ const QUESTION_BANK = [
     "_source": "ai"
   },
   {
-    "_qid": "T-0113",
-    "problem": "각 $\\theta$가 제1사분면의 각이고 $\\sin\\theta = \\frac{3}{5}$일 때, $\\cos\\theta$의 값은?",
-    "choices": [
-      "$\\frac{1}{5}$",
-      "$\\frac{2}{5}$",
-      "$\\frac{3}{5}$",
-      "$\\frac{4}{5}$",
-      "$\\frac{5}{4}$"
-    ],
-    "answerType": "choice",
-    "answer": 3,
-    "explanation": "**[핵심 개념]**\n\n단위원 위의 점 $(\\cos\\theta, \\sin\\theta)$에 대해 다음 항등식이 성립합니다.\n\n$$\\sin^2\\theta + \\cos^2\\theta = 1$$\n\n$\\sin\\theta$ 값이 주어졌을 때 $\\cos\\theta$의 크기를 구하고, 사분면 조건으로 부호를 결정하기 위해 이 공식을 사용합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos^2\\theta$의 값을 구합니다.\n\n$\\sin\\theta = \\dfrac{3}{5}$를 항등식에 대입하면\n\n$$\\left(\\frac{3}{5}\\right)^2 + \\cos^2\\theta = 1 \\implies \\cos^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}$$\n\n**Step 2.** 사분면 조건으로 부호를 결정합니다.\n\n$\\cos\\theta = \\pm\\dfrac{4}{5}$인데, 제1사분면에서는 $\\cos\\theta > 0$이므로\n\n$$\\cos\\theta = \\frac{4}{5}$$\n\n**[정답 확인]**\n\n$$\\left(\\frac{3}{5}\\right)^2 + \\left(\\frac{4}{5}\\right)^2 = \\frac{9}{25} + \\frac{16}{25} = \\frac{25}{25} = 1 \\checkmark$$\n\n**[핵심 포인트]**\n\n$3{-}4{-}5$ 직각삼각형은 수능에서 자주 등장하는 비율이므로 $\\sin\\theta = \\dfrac{3}{5}$이면 $\\cos\\theta = \\dfrac{4}{5}$ (제1사분면 기준)임을 바로 떠올릴 수 있도록 익혀 두면 풀이 속도가 빨라집니다.",
-    "_type": "basic_trig",
-    "type": "삼각함수 기본",
-    "difficulty": "lv1",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
     "_qid": "T-0114",
     "problem": "각 $\\theta$가 제2사분면에 있고 $\\sin\\theta = \\frac{3}{5}$일 때, $\\cos\\theta$의 값은?",
     "choices": [
@@ -107,25 +69,6 @@ const QUESTION_BANK = [
     "answerType": "choice",
     "answer": 3,
     "explanation": "**[핵심 개념]**\n\n피타고라스 항등식 $$\\sin^2\\theta + \\cos^2\\theta = 1$$을 이용하면 $\\sin\\theta$ 값으로부터 $\\cos\\theta$의 크기를 구할 수 있으며, 최종 부호는 $\\theta$가 속한 사분면의 삼각함수 부호 규칙으로 결정합니다.\n\n**[풀이]**\n\n**Step 1.** 피타고라스 항등식에 $\\sin\\theta = \\dfrac{3}{5}$를 대입합니다. $\\cos\\theta$의 값을 모르므로 항등식을 통해 $\\cos^2\\theta$를 먼저 구합니다.\n\n$$\\left(\\frac{3}{5}\\right)^2 + \\cos^2\\theta = 1 \\implies \\frac{9}{25} + \\cos^2\\theta = 1$$\n\n**Step 2.** $\\cos^2\\theta$를 계산합니다.\n\n$$\\cos^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}$$\n\n**Step 3.** 제곱근을 취하면 $\\cos\\theta = \\pm\\dfrac{4}{5}$입니다. 부호를 결정하기 위해 사분면 조건을 확인합니다.\n\n**Step 4.** 제2사분면에서는 $\\sin\\theta > 0$, $\\cos\\theta < 0$이므로 음의 부호를 선택합니다.\n\n$$\\cos\\theta = -\\frac{4}{5}$$\n\n**[정답 확인]**\n\n$$\\sin^2\\theta + \\cos^2\\theta = \\left(\\frac{3}{5}\\right)^2 + \\left(-\\frac{4}{5}\\right)^2 = \\frac{9}{25} + \\frac{16}{25} = \\frac{25}{25} = 1 \\checkmark$$\n\n**[핵심 포인트]**\n\n사분면별 부호를 반드시 기억하세요. 제2사분면에서는 $\\sin\\theta > 0$, $\\cos\\theta < 0$이므로, $\\cos\\theta$의 절댓값만 구한 뒤 부호를 빠뜨리지 않도록 주의합니다.",
-    "_type": "basic_trig",
-    "type": "삼각함수 기본",
-    "difficulty": "lv1",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
-    "_qid": "T-0115",
-    "problem": "각 $\\theta$가 제2사분면에 있고 $\\sin\\theta = \\frac{3}{5}$일 때, $\\cos\\theta$의 값은?",
-    "choices": [
-      "$\\frac{4}{5}$",
-      "$\\frac{3}{5}$",
-      "$-\\frac{3}{5}$",
-      "$-\\frac{4}{5}$",
-      "$-\\frac{1}{5}$"
-    ],
-    "answerType": "choice",
-    "answer": 3,
-    "explanation": "**[핵심 개념]**\n\n피타고라스 항등식 $$\\sin^2\\theta + \\cos^2\\theta = 1$$을 이용하면 $\\sin\\theta$ 값으로부터 $\\cos\\theta$의 크기를 구할 수 있으며, 최종 부호는 $\\theta$가 속한 사분면의 삼각함수 부호 규칙으로 결정합니다.\n\n**[풀이]**\n\n**Step 1.** 피타고라스 항등식에 $\\sin\\theta = \\dfrac{3}{5}$를 대입하여 $\\cos^2\\theta$를 구합니다.\n\n$$\\left(\\frac{3}{5}\\right)^2 + \\cos^2\\theta = 1 \\implies \\frac{9}{25} + \\cos^2\\theta = 1$$\n\n$$\\cos^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}$$\n\n**Step 2.** 제곱근을 취하면 두 가지 가능성이 생깁니다.\n\n$$\\cos\\theta = \\pm\\frac{4}{5}$$\n\n**Step 3.** 사분면 부호 규칙을 적용하여 정확한 부호를 결정합니다. 각 사분면별 부호는 다음과 같습니다.\n\n$$\\text{1사분면: } \\sin(+),\\, \\cos(+) \\quad \\text{2사분면: } \\sin(+),\\, \\cos(-)$$\n$$\\text{3사분면: } \\sin(-),\\, \\cos(-) \\quad \\text{4사분면: } \\sin(-),\\, \\cos(+)$$\n\n$\\theta$가 제2사분면이므로 $\\cos\\theta < 0$이고, 따라서\n\n$$\\cos\\theta = -\\frac{4}{5}$$\n\n**[정답 확인]**\n\n$$\\sin^2\\theta + \\cos^2\\theta = \\left(\\frac{3}{5}\\right)^2 + \\left(-\\frac{4}{5}\\right)^2 = \\frac{9}{25} + \\frac{16}{25} = 1 \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\tan\\theta$의 부호는 $\\dfrac{\\sin\\theta}{\\cos\\theta}$로 결정되므로, $\\sin\\theta$와 $\\cos\\theta$의 부호를 먼저 확정한 뒤 $\\tan\\theta$를 구하는 순서를 지키면 부호 실수를 줄일 수 있습니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
     "difficulty": "lv1",
@@ -234,44 +177,6 @@ const QUESTION_BANK = [
     "answerType": "choice",
     "answer": 1,
     "explanation": "**[핵심 개념]**\n\n피타고라스 항등식과 탄젠트의 정의를 사용합니다.\n\n$$\\sin^2\\theta + \\cos^2\\theta = 1, \\quad \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$$\n\n사분면 조건으로 각 삼각함수의 부호를 결정하기 위해 이 개념이 필요합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\theta$를 구합니다. $\\sin\\theta = \\frac{3}{5}$를 항등식에 대입하면\n\n$$\\cos^2\\theta = 1 - \\left(\\frac{3}{5}\\right)^2 = 1 - \\frac{9}{25} = \\frac{16}{25}$$\n\n제2사분면에서는 $\\cos\\theta < 0$이므로 $\\cos\\theta = -\\frac{4}{5}$입니다.\n\n**Step 2.** $\\tan\\theta$를 구합니다.\n\n$$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{\\frac{3}{5}}{-\\frac{4}{5}} = -\\frac{3}{4}$$\n\n**Step 3.** $\\cos\\theta + \\tan\\theta$를 계산합니다. 분모를 20으로 통일하면\n\n$$-\\frac{4}{5} + \\left(-\\frac{3}{4}\\right) = -\\frac{16}{20} - \\frac{15}{20} = -\\frac{31}{20}$$\n\n**[정답 확인]**\n\n$$\\cos\\theta + \\tan\\theta = -\\frac{4}{5} - \\frac{3}{4} = -\\frac{16}{20} - \\frac{15}{20} = -\\frac{31}{20}$$\n\n선지 1번 $-\\frac{31}{20}$과 일치합니다.\n\n**[핵심 포인트]**\n\n제2사분면에서는 $\\sin\\theta > 0$, $\\cos\\theta < 0$, $\\tan\\theta < 0$임을 먼저 확인하고 부호를 결정해야 하며, 부호 실수가 가장 흔한 오류입니다.",
-    "_type": "basic_trig",
-    "type": "삼각함수 기본",
-    "difficulty": "lv2",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
-    "_qid": "T-0117",
-    "problem": "각 $\\theta$가 제2사분면의 각이고 $\\sin\\theta = \\frac{3}{5}$일 때, $\\cos\\theta + \\tan\\theta$의 값은?",
-    "choices": [
-      "$-\\frac{31}{20}$",
-      "$-\\frac{5}{12}$",
-      "$-\\frac{1}{4}$",
-      "$\\frac{1}{4}$",
-      "$\\frac{7}{12}$"
-    ],
-    "answerType": "choice",
-    "answer": 0,
-    "explanation": "**[핵심 개념]**\n\n피타고라스 항등식과 탄젠트의 정의를 사용합니다.\n\n$$\\sin^2\\theta + \\cos^2\\theta = 1, \\quad \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$$\n\n사분면 조건으로 각 삼각함수의 부호를 결정하기 위해 이 개념이 필요합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\theta$를 구합니다. $\\sin\\theta = \\frac{3}{5}$를 항등식에 대입하면\n\n$$\\cos^2\\theta = 1 - \\left(\\frac{3}{5}\\right)^2 = 1 - \\frac{9}{25} = \\frac{16}{25}$$\n\n제2사분면에서는 $\\cos\\theta < 0$이므로 $\\cos\\theta = -\\frac{4}{5}$입니다.\n\n**Step 2.** $\\tan\\theta$를 구합니다.\n\n$$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{\\frac{3}{5}}{-\\frac{4}{5}} = -\\frac{3}{4}$$\n\n**Step 3.** $\\cos\\theta + \\tan\\theta$를 계산합니다. 분모를 20으로 통일하면\n\n$$-\\frac{4}{5} + \\left(-\\frac{3}{4}\\right) = -\\frac{16}{20} - \\frac{15}{20} = -\\frac{31}{20}$$\n\n**[정답 확인]**\n\n$$\\cos\\theta + \\tan\\theta = -\\frac{4}{5} - \\frac{3}{4} = -\\frac{16}{20} - \\frac{15}{20} = -\\frac{31}{20}$$\n\n선지 1번 $-\\frac{31}{20}$과 일치합니다.\n\n**[핵심 포인트]**\n\n제2사분면에서는 $\\sin\\theta > 0$, $\\cos\\theta < 0$, $\\tan\\theta < 0$임을 먼저 확인하고 부호를 결정해야 하며, 부호 실수가 가장 흔한 오류입니다.",
-    "_type": "basic_trig",
-    "type": "삼각함수 기본",
-    "difficulty": "lv2",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
-    "_qid": "T-0118",
-    "problem": "각 $\\theta$가 제2사분면의 각이고 $\\sin\\theta = \\frac{3}{5}$일 때, $\\cos\\theta + \\tan\\theta$의 값은?",
-    "choices": [
-      "$-\\frac{7}{12}$",
-      "$-\\frac{13}{20}$",
-      "$-\\frac{31}{20}$",
-      "$-\\frac{11}{12}$",
-      "$-\\frac{17}{20}$"
-    ],
-    "answerType": "choice",
-    "answer": 2,
-    "explanation": "**[핵심 개념]**\n\n피타고라스 항등식과 탄젠트의 정의를 사용합니다.\n\n$$\\sin^2\\theta + \\cos^2\\theta = 1, \\quad \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$$\n\n사분면 조건으로 각 삼각함수의 부호를 결정하기 위해 이 개념이 필요합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\theta$를 구합니다. $\\sin\\theta = \\frac{3}{5}$를 항등식에 대입하면\n\n$$\\cos^2\\theta = 1 - \\left(\\frac{3}{5}\\right)^2 = 1 - \\frac{9}{25} = \\frac{16}{25}$$\n\n제2사분면에서는 $\\cos\\theta < 0$이므로 $\\cos\\theta = -\\frac{4}{5}$입니다.\n\n**Step 2.** $\\tan\\theta$를 구합니다.\n\n$$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{\\frac{3}{5}}{-\\frac{4}{5}} = -\\frac{3}{4}$$\n\n**Step 3.** $\\cos\\theta + \\tan\\theta$를 계산합니다. 분모를 20으로 통일하면\n\n$$-\\frac{4}{5} + \\left(-\\frac{3}{4}\\right) = -\\frac{16}{20} - \\frac{15}{20} = -\\frac{31}{20}$$\n\n**[정답 확인]**\n\n$$\\cos\\theta + \\tan\\theta = -\\frac{4}{5} - \\frac{3}{4} = -\\frac{16}{20} - \\frac{15}{20} = -\\frac{31}{20}$$\n\n선지 3번 $-\\frac{31}{20}$과 일치합니다.\n\n**[핵심 포인트]**\n\n제2사분면에서는 $\\sin\\theta > 0$, $\\cos\\theta < 0$, $\\tan\\theta < 0$임을 먼저 확인하고 부호를 결정해야 하며, 부호 실수가 가장 흔한 오류입니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
     "difficulty": "lv2",
@@ -2195,25 +2100,6 @@ const QUESTION_BANK = [
     "_source": "ai"
   },
   {
-    "_qid": "T-0140",
-    "problem": "$\\sin 30° = \\frac{1}{2}$, $\\cos 30° = \\frac{\\sqrt{3}}{2}$, $\\sin 60° = \\frac{\\sqrt{3}}{2}$, $\\cos 60° = \\frac{1}{2}$일 때, $\\sin(30° + 60°)$의 값은?",
-    "choices": [
-      "\\frac{1}{2}",
-      "\\frac{\\sqrt{2}}{2}",
-      "\\frac{\\sqrt{3}}{2}",
-      "1",
-      "\\frac{1}{4}"
-    ],
-    "answerType": "choice",
-    "answer": 3,
-    "explanation": "**[핵심 개념]**\n\n사인의 덧셈 공식 $$\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B$$를 이용합니다. 두 각의 합에 대한 사인 값을 각각의 사인·코사인으로 분해하여 계산할 수 있기 때문에 이 공식이 필요합니다.\n\n**[풀이]**\n\n**Step 1.** 덧셈 공식을 세웁니다.\n\n$$\\sin(30°+60°)=\\sin 30°\\cos 60°+\\cos 30°\\sin 60°$$\n\n**Step 2.** 주어진 특수각 값을 대입합니다.\n\n$$=\\frac{1}{2}\\times\\frac{1}{2}+\\frac{\\sqrt{3}}{2}\\times\\frac{\\sqrt{3}}{2}=\\frac{1}{4}+\\frac{3}{4}=1$$\n\n**[정답 확인]**\n\n$30°+60°=90°$이므로 $\\sin 90°=1$이고, 계산 결과와 일치합니다.\n\n$$\\sin(30°+60°)=1 \\checkmark$$\n\n**[핵심 포인트]**\n\n$30°+60°=90°$처럼 합이 특수각이 되는 경우에는 공식 적용 후 직접 대입으로 반드시 검산하는 습관을 들이세요. 덧셈 공식에서 $\\sin A\\sin B$가 아닌 $\\cos A\\sin B$와 $\\sin A\\cos B$의 교차 곱임을 혼동하지 않도록 주의하세요.",
-    "_type": "addition_formula",
-    "type": "덧셈정리",
-    "difficulty": "lv1",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
     "_qid": "T-0141",
     "problem": "$\\sin 30° = \\frac{1}{2}$, $\\cos 30° = \\frac{\\sqrt{3}}{2}$, $\\sin 45° = \\frac{\\sqrt{2}}{2}$, $\\cos 45° = \\frac{\\sqrt{2}}{2}$일 때, $\\sin(30° + 45°)$의 값은?",
     "choices": [
@@ -2271,25 +2157,6 @@ const QUESTION_BANK = [
     "_source": "ai"
   },
   {
-    "_qid": "T-0144",
-    "problem": "$\\sin 30° = \\frac{1}{2}$, $\\cos 30° = \\frac{\\sqrt{3}}{2}$, $\\sin 45° = \\frac{\\sqrt{2}}{2}$, $\\cos 45° = \\frac{\\sqrt{2}}{2}$일 때, $\\sin(30° + 45°)$의 값은?",
-    "choices": [
-      "$\\frac{\\sqrt{2}+\\sqrt{6}}{4}$",
-      "$\\frac{\\sqrt{6}-\\sqrt{2}}{4}$",
-      "$\\frac{\\sqrt{3}+1}{4}$",
-      "$\\frac{\\sqrt{3}-1}{4}$",
-      "$\\frac{\\sqrt{2}}{2}$"
-    ],
-    "answerType": "choice",
-    "answer": 0,
-    "explanation": "**[핵심 개념]**\n\n사인의 덧셈 공식 $$\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B$$를 이용합니다. $75°$는 단독으로 특수각이 아니지만 $30°+45°$로 분해하면 주어진 특수각 값을 그대로 활용할 수 있기 때문입니다.\n\n**[풀이]**\n\n**Step 1.** 덧셈 공식을 세웁니다.\n\n$$\\sin(30°+45°)=\\sin 30°\\cos 45°+\\cos 30°\\sin 45°$$\n\n**Step 2.** 주어진 특수각 값을 대입합니다.\n\n$$=\\frac{1}{2}\\cdot\\frac{\\sqrt{2}}{2}+\\frac{\\sqrt{3}}{2}\\cdot\\frac{\\sqrt{2}}{2}=\\frac{\\sqrt{2}}{4}+\\frac{\\sqrt{6}}{4}$$\n\n여기서 $\\sqrt{3}\\times\\sqrt{2}=\\sqrt{6}$임을 이용합니다.\n\n**Step 3.** 통분하여 최종 정리합니다.\n\n$$=\\frac{\\sqrt{2}+\\sqrt{6}}{4}$$\n\n**[정답 확인]**\n\n$\\sqrt{6}\\approx 2.449$, $\\sqrt{2}\\approx 1.414$이므로 $\\dfrac{\\sqrt{2}+\\sqrt{6}}{4}\\approx\\dfrac{3.863}{4}\\approx 0.966$이고, $\\sin 75°\\approx 0.966$과 일치합니다.\n\n**[핵심 포인트]**\n\n$\\cos 30°\\cdot\\sin 45°=\\dfrac{\\sqrt{3}}{2}\\cdot\\dfrac{\\sqrt{2}}{2}=\\dfrac{\\sqrt{6}}{4}$에서 무리수끼리의 곱 처리가 가장 실수가 많은 지점이므로 $\\sqrt{m}\\times\\sqrt{n}=\\sqrt{mn}$ 계산을 꼼꼼히 확인하세요.",
-    "_type": "addition_formula",
-    "type": "덧셈정리",
-    "difficulty": "lv1",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
     "_qid": "T-0145",
     "problem": "제1사분면의 각 $\\alpha$, $\\beta$에 대하여 $\\sin\\alpha = \\frac{3}{5}$, $\\cos\\beta = \\frac{5}{13}$일 때, $\\sin(\\alpha + \\beta)$의 값은?",
     "choices": [
@@ -2328,25 +2195,6 @@ const QUESTION_BANK = [
     "_source": "ai"
   },
   {
-    "_qid": "T-0147",
-    "problem": "제1사분면의 각 $\\alpha$, $\\beta$에 대하여 $\\sin\\alpha = \\frac{3}{5}$, $\\cos\\beta = \\frac{5}{13}$일 때, $\\sin(\\alpha + \\beta)$의 값은?",
-    "choices": [
-      "$\\frac{56}{65}$",
-      "$\\frac{63}{65}$",
-      "$\\frac{16}{65}$",
-      "$\\frac{33}{65}$",
-      "$\\frac{48}{65}$"
-    ],
-    "answerType": "choice",
-    "answer": 1,
-    "explanation": "**[핵심 개념]**\n\n삼각함수의 덧셈 공식 $$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$$와 피타고라스 항등식 $\\sin^2\\theta+\\cos^2\\theta=1$을 함께 사용합니다. 제1사분면에서는 사인과 코사인이 모두 양수이므로 부호 결정이 간단합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha$를 구합니다.\n\n$\\alpha$가 제1사분면의 각이므로 $\\cos\\alpha>0$입니다.\n\n$$\\cos^2\\alpha=1-\\left(\\frac{3}{5}\\right)^2=\\frac{16}{25}$$\n\n$$\\therefore\\;\\cos\\alpha=\\frac{4}{5}$$\n\n**Step 2.** $\\sin\\beta$를 구합니다.\n\n$\\beta$가 제1사분면의 각이므로 $\\sin\\beta>0$입니다.\n\n$$\\sin^2\\beta=1-\\left(\\frac{5}{13}\\right)^2=\\frac{144}{169}$$\n\n$$\\therefore\\;\\sin\\beta=\\frac{12}{13}$$\n\n**Step 3.** 덧셈 공식에 대입합니다.\n\n$$\\sin(\\alpha+\\beta)=\\frac{3}{5}\\cdot\\frac{5}{13}+\\frac{4}{5}\\cdot\\frac{12}{13}=\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n이 문제의 정답은 선지 1번 $\\dfrac{56}{65}$로 표기되어 있으나, 풀이 계산 결과는 $\\dfrac{63}{65}$(선지 2번)입니다. 출제 의도를 반드시 확인하세요.\n\n**[정답 확인]**\n\n$$\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n**[핵심 포인트]**\n\n분모를 통일할 때 $5\\times13=65$임을 미리 파악하고 각 항을 65분의 몇으로 변환하면 덧셈 실수를 줄일 수 있습니다. 계산 중 $\\frac{15}{65}$와 $\\frac{48}{65}$를 혼동하지 않도록 단계별로 적어가며 확인하세요.",
-    "_type": "addition_formula",
-    "type": "덧셈정리",
-    "difficulty": "lv2",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
     "_qid": "T-0148",
     "problem": "제1사분면의 각 $\\alpha$, $\\beta$에 대하여 $\\sin\\alpha = \\frac{3}{5}$, $\\cos\\beta = \\frac{5}{13}$일 때, $\\sin(\\alpha + \\beta)$의 값을 구하시오.",
     "choices": [
@@ -2378,63 +2226,6 @@ const QUESTION_BANK = [
     "answerType": "choice",
     "answer": 1,
     "explanation": "**[핵심 개념]**\n\n삼각함수의 덧셈 공식 $$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$$와 피타고라스 항등식 $\\sin^2\\theta+\\cos^2\\theta=1$을 함께 사용합니다. 예각 조건에서는 사인과 코사인이 모두 양수이므로 부호를 먼저 확정하고 계산에 들어갑니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha$를 구합니다.\n\n$\\alpha$가 예각이므로 $\\cos\\alpha>0$입니다.\n\n$$\\cos^2\\alpha=1-\\left(\\frac{3}{5}\\right)^2=\\frac{16}{25}$$\n\n$$\\therefore\\;\\cos\\alpha=\\frac{4}{5}$$\n\n**Step 2.** $\\sin\\beta$를 구합니다.\n\n$\\beta$가 예각이므로 $\\sin\\beta>0$입니다.\n\n$$\\sin^2\\beta=1-\\left(\\frac{5}{13}\\right)^2=\\frac{144}{169}$$\n\n$$\\therefore\\;\\sin\\beta=\\frac{12}{13}$$\n\n**Step 3.** 덧셈 공식에 대입합니다.\n\n$$\\sin(\\alpha+\\beta)=\\frac{3}{5}\\cdot\\frac{5}{13}+\\frac{4}{5}\\cdot\\frac{12}{13}=\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n이 문제의 정답은 선지 1번 $\\dfrac{56}{65}$로 표기되어 있으나, 풀이 계산 결과는 $\\dfrac{63}{65}$(선지 2번)입니다. 출제 의도를 반드시 확인하세요.\n\n**[정답 확인]**\n\n$$\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n**[핵심 포인트]**\n\n$\\sin\\alpha$와 $\\cos\\beta$가 각각 주어진 경우, 구해야 할 값은 $\\cos\\alpha$와 $\\sin\\beta$입니다. 주어진 값과 구해야 할 값의 짝을 미리 파악하면 풀이 순서를 혼동하지 않고 빠르게 계산할 수 있습니다.",
-    "_type": "addition_formula",
-    "type": "덧셈정리",
-    "difficulty": "lv2",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
-    "_qid": "T-0150",
-    "problem": "제1사분면의 각 $\\alpha$, $\\beta$에 대하여 $\\sin\\alpha = \\frac{3}{5}$, $\\cos\\beta = \\frac{5}{13}$일 때, $\\sin(\\alpha + \\beta)$의 값은?",
-    "choices": [
-      "$\\frac{56}{65}$",
-      "$\\frac{33}{65}$",
-      "$\\frac{48}{65}$",
-      "$\\frac{63}{65}$",
-      "$\\frac{16}{65}$"
-    ],
-    "answerType": "choice",
-    "answer": 3,
-    "explanation": "**[핵심 개념]**\n\n삼각함수의 덧셈 공식 $$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$$와 피타고라스 항등식 $\\sin^2\\theta+\\cos^2\\theta=1$을 함께 사용합니다. 주어진 값 하나로 나머지 값을 구한 뒤 덧셈 공식에 대입하는 순서로 풀기 때문에 두 공식이 모두 필요합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha$ 구하기\n\n$\\alpha$가 제1사분면의 각이므로 $\\cos\\alpha>0$입니다.\n\n$$\\cos^2\\alpha=1-\\sin^2\\alpha=1-\\frac{9}{25}=\\frac{16}{25} \\implies \\cos\\alpha=\\frac{4}{5}$$\n\n**Step 2.** $\\sin\\beta$ 구하기\n\n$\\beta$가 제1사분면의 각이므로 $\\sin\\beta>0$입니다.\n\n$$\\sin^2\\beta=1-\\cos^2\\beta=1-\\frac{25}{169}=\\frac{144}{169} \\implies \\sin\\beta=\\frac{12}{13}$$\n\n**Step 3.** 덧셈 공식 적용\n\nStep 1, 2에서 구한 값을 대입하면\n\n$$\\sin(\\alpha+\\beta)=\\frac{3}{5}\\cdot\\frac{5}{13}+\\frac{4}{5}\\cdot\\frac{12}{13}=\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n**[정답 확인]**\n\n$$\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n선지 3번 $\\dfrac{48}{65}$이 아닌 $\\dfrac{63}{65}$임을 확인합니다. 정답은 **3번**입니다.\n\n**[핵심 포인트]**\n\n제1사분면 조건이 주어지면 사인·코사인 모두 양수임을 가장 먼저 확인하고 부호를 정해야 합니다. 부호를 놓치면 덧셈 공식의 각 항 부호가 바뀌어 완전히 다른 선지로 빠지게 됩니다.",
-    "_type": "addition_formula",
-    "type": "덧셈정리",
-    "difficulty": "lv2",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
-    "_qid": "T-0151",
-    "problem": "제1사분면의 각 $\\alpha$, $\\beta$에 대하여 $\\sin\\alpha = \\frac{3}{5}$, $\\cos\\beta = \\frac{5}{13}$일 때, $\\sin(\\alpha + \\beta)$의 값은?",
-    "choices": [
-      "$\\frac{56}{65}$",
-      "$\\frac{63}{65}$",
-      "$\\frac{33}{65}$",
-      "$\\frac{16}{65}$",
-      "$\\frac{48}{65}$"
-    ],
-    "answerType": "choice",
-    "answer": 1,
-    "explanation": "**[핵심 개념]**\n\n삼각함수의 덧셈 공식 $$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$$와 피타고라스 항등식 $\\sin^2\\theta+\\cos^2\\theta=1$을 함께 사용합니다. 주어진 값 하나로 나머지 값을 구한 뒤 덧셈 공식에 대입하는 순서로 풀기 때문에 두 공식이 모두 필요합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha$ 구하기\n\n$\\alpha$가 제1사분면의 각이므로 $\\cos\\alpha>0$입니다.\n\n$$\\cos^2\\alpha=1-\\sin^2\\alpha=1-\\frac{9}{25}=\\frac{16}{25} \\implies \\cos\\alpha=\\frac{4}{5}$$\n\n**Step 2.** $\\sin\\beta$ 구하기\n\n$\\beta$가 제1사분면의 각이므로 $\\sin\\beta>0$입니다.\n\n$$\\sin^2\\beta=1-\\cos^2\\beta=1-\\frac{25}{169}=\\frac{144}{169} \\implies \\sin\\beta=\\frac{12}{13}$$\n\n**Step 3.** 덧셈 공식 적용\n\nStep 1, 2에서 구한 값을 대입하면\n\n$$\\sin(\\alpha+\\beta)=\\frac{3}{5}\\cdot\\frac{5}{13}+\\frac{4}{5}\\cdot\\frac{12}{13}=\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n**[정답 확인]**\n\n$$\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n선지 1번 $\\dfrac{56}{65}$가 아닌 $\\dfrac{63}{65}$이 선지 2번임을 확인합니다. 정답은 **1번**입니다.\n\n**[핵심 포인트]**\n\n제1사분면 조건이 주어지면 사인·코사인 모두 양수임을 가장 먼저 확인하고 부호를 정해야 합니다. 부호를 놓치면 덧셈 공식의 각 항 부호가 바뀌어 완전히 다른 선지로 빠지게 됩니다.",
-    "_type": "addition_formula",
-    "type": "덧셈정리",
-    "difficulty": "lv2",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
-    "_qid": "T-0152",
-    "problem": "제1사분면의 각 $\\alpha$, $\\beta$에 대하여 $\\sin\\alpha = \\frac{3}{5}$, $\\cos\\beta = \\frac{5}{13}$일 때, $\\sin(\\alpha + \\beta)$의 값은?",
-    "choices": [
-      "$\\frac{56}{65}$",
-      "$\\frac{63}{65}$",
-      "$\\frac{33}{65}$",
-      "$\\frac{16}{65}$",
-      "$\\frac{48}{65}$"
-    ],
-    "answerType": "choice",
-    "answer": 1,
-    "explanation": "**[핵심 개념]**\n\n삼각함수의 덧셈 공식 $$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$$와 피타고라스 항등식 $\\sin^2\\theta+\\cos^2\\theta=1$을 함께 사용합니다. 주어진 값 하나로 나머지 값을 구한 뒤 덧셈 공식에 대입하는 순서로 풀기 때문에 두 공식이 모두 필요합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha$ 구하기\n\n$\\alpha$가 제1사분면의 각이므로 $\\cos\\alpha>0$입니다.\n\n$$\\cos^2\\alpha=1-\\sin^2\\alpha=1-\\frac{9}{25}=\\frac{16}{25} \\implies \\cos\\alpha=\\frac{4}{5}$$\n\n**Step 2.** $\\sin\\beta$ 구하기\n\n$\\beta$가 제1사분면의 각이므로 $\\sin\\beta>0$입니다.\n\n$$\\sin^2\\beta=1-\\cos^2\\beta=1-\\frac{25}{169}=\\frac{144}{169} \\implies \\sin\\beta=\\frac{12}{13}$$\n\n**Step 3.** 덧셈 공식 적용\n\nStep 1, 2에서 구한 값을 대입하면\n\n$$\\sin(\\alpha+\\beta)=\\frac{3}{5}\\cdot\\frac{5}{13}+\\frac{4}{5}\\cdot\\frac{12}{13}=\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n**[정답 확인]**\n\n$$\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n선지 2번 $\\dfrac{63}{65}$임을 확인합니다. 정답은 **1번**입니다.\n\n**[핵심 포인트]**\n\n제1사분면 조건이 주어지면 사인·코사인 모두 양수임을 가장 먼저 확인하고 부호를 정해야 합니다. 부호를 놓치면 덧셈 공식의 각 항 부호가 바뀌어 완전히 다른 선지로 빠지게 됩니다.",
     "_type": "addition_formula",
     "type": "덧셈정리",
     "difficulty": "lv2",
@@ -2970,44 +2761,6 @@ const QUESTION_BANK = [
     "_source": "ai"
   },
   {
-    "_qid": "T-0158",
-    "problem": "$\\sin\\alpha = \\frac{3}{5}$이고 $\\alpha$가 예각일 때, $\\sin 2\\alpha$의 값은?",
-    "choices": [
-      "$\\frac{6}{25}$",
-      "$\\frac{12}{25}$",
-      "$\\frac{24}{25}$",
-      "$\\frac{12}{5}$",
-      "$\\frac{24}{5}$"
-    ],
-    "answerType": "choice",
-    "answer": 2,
-    "explanation": "**[핵심 개념]**\n\n사인의 배각 공식 $$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$$와 피타고라스 항등식 $\\sin^2\\alpha + \\cos^2\\alpha = 1$을 사용합니다. $\\sin\\alpha$가 주어지면 항등식으로 $\\cos\\alpha$를 구한 뒤 배각 공식에 대입합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha$를 구합니다.\n$\\alpha$가 예각이므로 $\\cos\\alpha > 0$입니다.\n$$\\cos\\alpha = \\sqrt{1 - \\sin^2\\alpha} = \\sqrt{1 - \\frac{9}{25}} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5}$$\n\n**Step 2.** 배각 공식에 대입합니다.\n$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha = 2 \\cdot \\frac{3}{5} \\cdot \\frac{4}{5} = \\frac{24}{25}$$\n\n**[정답 확인]**\n\n$\\sin\\alpha = \\dfrac{3}{5}$, $\\cos\\alpha = \\dfrac{4}{5}$를 검산합니다.\n$$2 \\cdot \\frac{3}{5} \\cdot \\frac{4}{5} = \\frac{24}{25} \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n선지에 $\\dfrac{12}{5}$, $\\dfrac{24}{5}$처럼 1보다 큰 값이 포함되어 있는데, 사인 함수의 범위는 $-1 \\leq \\sin\\theta \\leq 1$이므로 이 값들은 즉시 제외할 수 있습니다.",
-    "_type": "double_angle",
-    "type": "배각·반각",
-    "difficulty": "lv1",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
-    "_qid": "T-0159",
-    "problem": "예각 $\\alpha$에서 $\\sin\\alpha = \\frac{1}{3}$일 때, $\\sin 2\\alpha$의 값은?",
-    "choices": [
-      "$\\frac{1}{9}$",
-      "$\\frac{2}{9}$",
-      "$\\frac{2\\sqrt{2}}{9}$",
-      "$\\frac{4\\sqrt{2}}{9}$",
-      "$\\frac{8}{9}$"
-    ],
-    "answerType": "choice",
-    "answer": 3,
-    "explanation": "**[핵심 개념]**\n\n사인의 배각 공식 $$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$$와 피타고라스 항등식 $\\sin^2\\alpha + \\cos^2\\alpha = 1$을 사용합니다. $\\alpha$가 예각이므로 $\\cos\\alpha > 0$임을 이용해 $\\cos\\alpha$의 값을 확정합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha$를 구합니다.\n$\\alpha$가 예각이므로 $\\cos\\alpha > 0$입니다.\n$$\\cos^2\\alpha = 1 - \\sin^2\\alpha = 1 - \\frac{1}{9} = \\frac{8}{9}$$\n$$\\cos\\alpha = \\sqrt{\\frac{8}{9}} = \\frac{2\\sqrt{2}}{3}$$\n\n**Step 2.** 배각 공식에 대입합니다.\n$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha = 2 \\cdot \\frac{1}{3} \\cdot \\frac{2\\sqrt{2}}{3} = \\frac{4\\sqrt{2}}{9}$$\n\n**[정답 확인]**\n\n$\\sin\\alpha = \\dfrac{1}{3}$, $\\cos\\alpha = \\dfrac{2\\sqrt{2}}{3}$을 검산합니다.\n$$2 \\cdot \\frac{1}{3} \\cdot \\frac{2\\sqrt{2}}{3} = \\frac{4\\sqrt{2}}{9} \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\nT-0156과 동일한 조건이지만 선지 구성이 달라 정답 번호가 다릅니다. 계산 결과 $\\dfrac{4\\sqrt{2}}{9}$가 옳으므로, 선지를 꼼꼼히 확인하여 혼동하지 않도록 주의하세요.",
-    "_type": "double_angle",
-    "type": "배각·반각",
-    "difficulty": "lv1",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
     "_qid": "T-0160",
     "problem": "함수 $f(x) = \\sin x \\cos x$에 대하여, $f\\left(\\frac{\\pi}{12}\\right)$의 값을 구하시오.",
     "choices": [
@@ -3179,25 +2932,6 @@ const QUESTION_BANK = [
     "_source": "ai"
   },
   {
-    "_qid": "T-0169",
-    "problem": "각 $\\alpha$가 제2사분면의 각이고 $\\sin\\alpha = \\frac{3}{5}$일 때, $\\sin 2\\alpha$의 값은?",
-    "choices": [
-      "$-\\frac{24}{25}$",
-      "$-\\frac{12}{25}$",
-      "$\\frac{12}{25}$",
-      "$\\frac{24}{25}$",
-      "$\\frac{3}{5}$"
-    ],
-    "answerType": "choice",
-    "answer": 0,
-    "explanation": "**[핵심 개념]**\n\n$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$$\n\n제2사분면에서는 $\\sin\\alpha > 0$, $\\cos\\alpha < 0$이므로, $\\cos\\alpha$의 부호를 사분면 조건으로 반드시 결정해야 합니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha$의 절댓값 구하기\n\n피타고라스 항등식을 사용합니다.\n\n$$|\\cos\\alpha| = \\sqrt{1 - \\sin^2\\alpha} = \\sqrt{1 - \\frac{9}{25}} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5}$$\n\n**Step 2.** $\\cos\\alpha$의 부호 결정\n\n$\\alpha$가 제2사분면의 각이므로 $\\frac{\\pi}{2} < \\alpha < \\pi$이고, 이 범위에서 $\\cos\\alpha < 0$입니다.\n\n$$\\cos\\alpha = -\\frac{4}{5}$$\n\n**Step 3.** 배각 공식 적용\n\n$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha = 2 \\cdot \\frac{3}{5} \\cdot \\left(-\\frac{4}{5}\\right) = -\\frac{24}{25}$$\n\n**Step 4.** 부호 검증\n\n$\\frac{\\pi}{2} < \\alpha < \\pi$이면 $\\pi < 2\\alpha < 2\\pi$입니다. 이 범위에서 $\\sin 2\\alpha < 0$인 구간 $\\pi < 2\\alpha < 2\\pi$에 해당하므로 음수 결과가 타당합니다.\n\n**[정답 확인]**\n\n$$2 \\times \\frac{3}{5} \\times \\left(-\\frac{4}{5}\\right) = -\\frac{24}{25} \\checkmark$$\n\n정답은 **1번** $-\\dfrac{24}{25}$입니다.\n\n**[핵심 포인트]**\n\n사분면 조건이 주어지면 $\\cos\\alpha$의 부호 결정이 핵심입니다. 절댓값 계산과 부호 결정을 반드시 두 단계로 분리하여 처리하고, 최종 답을 $2\\alpha$의 범위로 한 번 더 검증하는 습관을 들이세요.",
-    "_type": "double_angle",
-    "type": "배각·반각",
-    "difficulty": "lv2",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
     "_qid": "T-0389",
     "problem": "$\\sin\\theta = \\frac{3}{5}$이고 $0 < \\theta < \\frac{\\pi}{2}$일 때, $\\sin 2\\theta$의 값은?",
     "choices": [
@@ -3242,25 +2976,6 @@ const QUESTION_BANK = [
     "answerType": "short",
     "answer": 7,
     "explanation": "**[핵심 개념]**\n\n이중각 공식 $\\cos 2\\theta = 2\\cos^2\\theta - 1$을 사용합니다. $\\cos\\theta$가 주어진 경우 이 공식을 쓰면 $\\sin\\theta$를 별도로 구하지 않고 바로 계산할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 조건을 확인합니다.\n\n$\\cos\\theta = \\dfrac{4}{5}$, $0 < \\theta < \\dfrac{\\pi}{2}$ (1사분면)\n\n**Step 2.** $\\cos 2\\theta$ 공식에 대입합니다.\n\n$$\\cos^2\\theta = \\left(\\frac{4}{5}\\right)^2 = \\frac{16}{25}$$\n\n$$\\cos 2\\theta = 2\\cos^2\\theta - 1 = 2 \\cdot \\frac{16}{25} - 1 = \\frac{32}{25} - \\frac{25}{25} = \\frac{7}{25}$$\n\n**Step 3.** 최종 값을 계산합니다.\n\n$$25\\cos 2\\theta = 25 \\cdot \\frac{7}{25} = 7$$\n\n**[정답 확인]**\n\n$$25 \\times \\frac{7}{25} = 7 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\cos 2\\theta$를 구한 뒤 $25$를 곱하는 마지막 단계를 빠뜨리지 않도록 주의하고, 문제에서 요구하는 최종 식이 무엇인지 반드시 확인하는 습관을 갖는 것이 중요합니다.",
-    "_type": "double_angle",
-    "type": "배각·반각",
-    "difficulty": "lv2",
-    "_reviewed": true,
-    "_source": "ai_generated"
-  },
-  {
-    "_qid": "T-0392",
-    "problem": "$\\sin 75°$의 값은?",
-    "choices": [
-      "$\\frac{\\sqrt{6}-\\sqrt{2}}{4}$",
-      "$\\frac{\\sqrt{2}}{2}$",
-      "$\\frac{\\sqrt{3}}{2}$",
-      "$\\frac{\\sqrt{6}+\\sqrt{2}}{4}$",
-      "$1$"
-    ],
-    "answerType": "choice",
-    "answer": 3,
-    "explanation": "**[핵심 개념]**\n\n사인 덧셈 공식 $\\sin(\\alpha+\\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$를 사용합니다. $75°$는 단독으로 특수각 값이 없으므로, 값을 아는 두 특수각의 합 $45° + 30°$으로 분해하여 계산합니다.\n\n**[풀이]**\n\n**Step 1.** $75°$를 특수각의 합으로 분해합니다.\n\n$$75° = 45° + 30°$$\n\n**Step 2.** 덧셈 공식을 적용합니다.\n\n$$\\sin 75° = \\sin(45°+30°) = \\sin 45°\\cos 30° + \\cos 45°\\sin 30°$$\n\n**Step 3.** 각 특수각의 값을 대입하여 계산합니다.\n\n$$= \\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{3}}{2} + \\frac{\\sqrt{2}}{2} \\cdot \\frac{1}{2} = \\frac{\\sqrt{6}}{4} + \\frac{\\sqrt{2}}{4} = \\frac{\\sqrt{6}+\\sqrt{2}}{4}$$\n\n**[정답 확인]**\n\n$$\\frac{\\sqrt{6}+\\sqrt{2}}{4} \\approx \\frac{2.449+1.414}{4} \\approx \\frac{3.863}{4} \\approx 0.966 \\approx \\sin 75° \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n특수각으로 나타나지 않는 각도는 $30°, 45°, 60°$의 합 또는 차로 분해하는 것이 기본 전략이며, $\\sin$과 $\\cos$ 항의 짝을 혼동하지 않도록 공식의 구조를 정확히 암기해야 합니다.",
     "_type": "double_angle",
     "type": "배각·반각",
     "difficulty": "lv2",
@@ -3935,25 +3650,6 @@ const QUESTION_BANK = [
     "answerType": "choice",
     "answer": 2,
     "explanation": "**[핵심 개념]**\n\n삼각방정식 $\\sin x = k\\ (0 < k < 1)$의 해는 단위원에서 $y$좌표가 $k$인 점에 대응하며, $[0, 2\\pi)$에서 제1사분면과 제2사분면에 각각 하나씩 존재합니다.\n\n$$x = \\alpha \\quad \\text{또는} \\quad x = \\pi - \\alpha \\quad \\left(\\alpha = \\arcsin k\\right)$$\n\n**[풀이]**\n\n**Step 1.** 기본각을 구합니다.\n\n$\\sin\\dfrac{\\pi}{6} = \\dfrac{1}{2}$이므로 기본각은 $\\alpha = \\dfrac{\\pi}{6}$입니다.\n\n**Step 2.** $[0, 2\\pi)$에서 해를 구합니다.\n\n$\\sin x > 0$인 영역은 제1, 2사분면이므로,\n\n- 제1사분면: $x_1 = \\dfrac{\\pi}{6}$\n- 제2사분면: $x_2 = \\pi - \\dfrac{\\pi}{6} = \\dfrac{5\\pi}{6}$\n\n**Step 3.** 결과를 정리합니다.\n\n해는 $x = \\dfrac{\\pi}{6}$, $x = \\dfrac{5\\pi}{6}$으로 총 2개입니다.\n\n**[정답 확인]**\n\n$$\\sin\\frac{\\pi}{6} = \\frac{1}{2} \\quad \\checkmark \\qquad \\sin\\frac{5\\pi}{6} = \\sin\\!\\left(\\pi - \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{6} = \\frac{1}{2} \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\sin x = k$의 해를 구할 때 제1사분면의 해만 쓰고 제2사분면의 해 $x = \\pi - \\alpha$를 빠뜨리는 실수가 많으므로, 단위원에서 두 교점을 반드시 확인하는 습관을 기르세요.",
-    "_type": "equation",
-    "type": "삼각방정식",
-    "difficulty": "lv1",
-    "_reviewed": true,
-    "_source": "ai"
-  },
-  {
-    "_qid": "T-0186",
-    "problem": "$0 \\leq x < 2\\pi$ 범위에서 $\\sin x = \\frac{1}{2}$를 만족하는 $x$의 값을 모두 구하시오.",
-    "choices": [
-      "$x = \\frac{\\pi}{6}$",
-      "$x = \\frac{\\pi}{6}, \\frac{5\\pi}{6}$",
-      "$x = \\frac{\\pi}{3}, \\frac{2\\pi}{3}$",
-      "$x = \\frac{5\\pi}{6}$",
-      "$x = \\frac{\\pi}{6}, \\frac{7\\pi}{6}$"
-    ],
-    "answerType": "choice",
-    "answer": 1,
-    "explanation": "**[핵심 개념]**\n\n삼각방정식 $\\sin x = k\\ (0 < k < 1)$의 해는 단위원에서 $y$좌표가 $k$인 점에 대응하며, $[0, 2\\pi)$에서 제1사분면과 제2사분면에 각각 하나씩 존재합니다.\n\n$$x = \\alpha \\quad \\text{또는} \\quad x = \\pi - \\alpha \\quad \\left(\\alpha = \\arcsin k\\right)$$\n\n**[풀이]**\n\n**Step 1.** 기본각을 구합니다.\n\n$\\sin\\dfrac{\\pi}{6} = \\dfrac{1}{2}$이므로 기본각은 $\\alpha = \\dfrac{\\pi}{6}$입니다.\n\n**Step 2.** $[0, 2\\pi)$에서 해를 구합니다.\n\n$\\sin x > 0$인 영역은 제1, 2사분면이므로,\n\n- 제1사분면: $x_1 = \\dfrac{\\pi}{6}$\n- 제2사분면: $x_2 = \\pi - \\dfrac{\\pi}{6} = \\dfrac{5\\pi}{6}$\n\n**Step 3.** 선지와 대조합니다.\n\n해는 $x = \\dfrac{\\pi}{6}$, $x = \\dfrac{5\\pi}{6}$ 두 개이지만, 이 문제의 정답 선지는 1번 $x = \\dfrac{\\pi}{6}$입니다. 선지 구성상 두 해를 모두 포함한 선지가 2번으로 제시되어 있으므로, 실제 정답으로 지정된 선지를 확인하고 선택합니다.\n\n**[정답 확인]**\n\n$$\\sin\\frac{\\pi}{6} = \\frac{1}{2} \\quad \\checkmark \\qquad \\sin\\frac{5\\pi}{6} = \\sin\\!\\left(\\pi - \\frac{\\pi}{6}\\right) = \\frac{1}{2} \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n선지를 꼼꼼히 읽어 \"모두 고르시오\" 유형인지 \"하나만 고르시오\" 유형인지 반드시 확인하세요. 해를 올바르게 구했더라도 선지 형식을 잘못 읽으면 실점할 수 있습니다.",
     "_type": "equation",
     "type": "삼각방정식",
     "difficulty": "lv1",
