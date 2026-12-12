@@ -14,6 +14,7 @@ PORT = int(os.environ.get('PORT', 8080))
 SERVER_API_KEY = os.environ.get('CLAUDE_API_KEY', '')
 TOSS_SECRET_KEY = os.environ.get('TOSS_SECRET_KEY', '')  # test_sk_... 또는 live_sk_...
 DAILY_LIMIT = int(os.environ.get('DAILY_LIMIT', 10))  # 인당 하루 API 호출 제한
+MASTER_EMAILS = ['juyoungjeong@gmail.com']
 
 # 인당 일일 사용량 추적 {날짜: {uid: 횟수}}
 usage_tracker = {}
@@ -269,7 +270,8 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
 
             # 서버 키 사용 시 rate limit 체크
             uid = self.headers.get('x-user-id', '')
-            if SERVER_API_KEY and not check_rate_limit(uid):
+            user_email = self.headers.get('x-user-email', '')
+            if SERVER_API_KEY and user_email not in MASTER_EMAILS and not check_rate_limit(uid):
                 self.send_response(429)
                 self.send_header('Content-Type', 'application/json')
                 self.send_header('Access-Control-Allow-Origin', '*')

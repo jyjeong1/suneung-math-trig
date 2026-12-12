@@ -36,7 +36,8 @@ const firebaseConfig = {
   appId: "1:436457100278:web:dac0755eb8fedbdd512dd7",
   measurementId: "G-R7D94KDJYN"
 };
-let db = null, auth = null, fbUser = null;
+const MASTER_EMAILS = ['juyoungjeong@gmail.com'];
+let db = null, auth = null, fbUser = null, isMaster = false;
 if (firebaseConfig.apiKey) {
   firebase.initializeApp(firebaseConfig);
   auth = firebase.auth();
@@ -974,6 +975,7 @@ function initFirebase() {
   auth.onAuthStateChanged(user => {
     fbUser = user;
     if (user) {
+      isMaster = MASTER_EMAILS.includes(user.email);
       document.getElementById('loginBtn').style.display = 'none';
       document.getElementById('userBadge').style.display = 'block';
       const name = user.displayName || user.email;
@@ -981,6 +983,7 @@ function initFirebase() {
       loadUserLocalData();
       loadFromFirestore();
       loadSolvedFromFirestore();
+      if (isMaster) { state.isPremium = true; }
       checkPremiumStatus();
       setTimeout(() => {
         ALL_TYPES.forEach(t => prefetchNextQuestion(t));
@@ -988,7 +991,7 @@ function initFirebase() {
     } else {
       document.getElementById('loginBtn').style.display = 'block';
       document.getElementById('userBadge').style.display = 'none';
-
+      isMaster = false;
 
     }
   });
@@ -1802,6 +1805,7 @@ const FREE_DAILY_LIMIT = 5;    // 무료: 수학 전체 하루 5문제 (Firebase
 const PREMIUM_DAILY_LIMIT = 20; // 프리미엄: 수능대비+단원학습, 하루 20문제
 
 async function checkFreeLimit() {
+  if (isMaster) return true;
   const todayCount = state.isPremium ? getTodayQuizCount() : await getMathDailyTotal();
   const limit = state.isPremium ? PREMIUM_DAILY_LIMIT : FREE_DAILY_LIMIT;
   if (todayCount >= limit) {
