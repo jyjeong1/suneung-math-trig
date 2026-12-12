@@ -86,10 +86,21 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
+            # 유형별 문항 수 계산
+            type_counts = {}
+            qid_type_map = {}
+            for q in question_bank:
+                t = q.get('_type', '')
+                type_counts[t] = type_counts.get(t, 0) + 1
+                qid = q.get('_qid', '')
+                if qid:
+                    qid_type_map[qid] = {'_type': t}
             self.wfile.write(json.dumps({
                 'hasServerKey': bool(SERVER_API_KEY),
                 'dailyLimit': DAILY_LIMIT,
                 'questionCount': len(question_bank),
+                'typeCounts': type_counts,
+                'qidTypeMap': qid_type_map,
             }).encode())
             return
         if self.path.startswith('/api/questions'):
