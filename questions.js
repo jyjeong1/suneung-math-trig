@@ -135,9 +135,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0304",
     "problem": "$\\pi$ 라디안을 도(°)로 변환하면? [2점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 180,
+    "choices": [
+      "90",
+      "135",
+      "180",
+      "270",
+      "360"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n라디안과 도(°) 사이의 변환 공식은 다음과 같습니다.\n\n$$180° = \\pi \\text{ rad} \\quad \\Longrightarrow \\quad 1 \\text{ rad} = \\frac{180°}{\\pi}$$\n\n이 관계를 이용하면 임의의 라디안 값을 도(°)로 바꿀 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 변환 공식을 적용합니다. $\\pi$ 라디안에 $\\frac{180°}{\\pi}$를 곱하면\n\n$$\\pi \\text{ rad} \\times \\frac{180°}{\\pi} = 180°$$\n\n**[정답 확인]**\n\n$180° = \\pi \\text{ rad}$이므로, $\\pi \\text{ rad} = 180°$가 성립합니다.\n\n**[핵심 포인트]**\n\n$\\pi \\text{ rad} = 180°$를 기준으로 $\\frac{\\pi}{6} = 30°$, $\\frac{\\pi}{4} = 45°$, $\\frac{\\pi}{3} = 60°$ 등 자주 쓰이는 값을 함께 암기해 두면 변환 실수를 줄일 수 있습니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -243,9 +249,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0308",
     "problem": "$\\frac{5\\pi}{6}$ 라디안을 도(°)로 변환하면? [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 150,
+    "choices": [
+      "120",
+      "135",
+      "150",
+      "160",
+      "175"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n라디안과 도(°) 사이의 변환 공식 $1\\text{ rad} = \\dfrac{180°}{\\pi}$를 이용하며, $\\pi$ 라디안 $= 180°$임을 기준으로 비례 관계를 적용합니다.\n\n**[풀이]**\n\n**Step 1.** 변환 공식을 세웁니다. 라디안을 도로 바꾸려면 $\\dfrac{180°}{\\pi}$를 곱합니다.\n\n**Step 2.** $\\dfrac{5\\pi}{6}$에 변환 공식을 적용합니다.\n\n$$\\frac{5\\pi}{6} \\times \\frac{180°}{\\pi} = \\frac{5 \\times 180°}{6} = \\frac{900°}{6} = 150°$$\n\n**[정답 확인]**\n\n역변환으로 검산합니다.\n\n$$150° \\times \\frac{\\pi}{180°} = \\frac{150\\pi}{180} = \\frac{5\\pi}{6} \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\pi$를 소거한 뒤 분자와 분모를 약분하는 순서를 지키면 계산 실수를 줄일 수 있습니다. 도를 라디안으로 바꿀 때는 반대로 $\\dfrac{\\pi}{180°}$를 곱합니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -294,9 +306,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0311",
     "problem": "$\\sin^2\\frac{\\pi}{7} + \\cos^2\\frac{\\pi}{7}$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 1,
+    "choices": [
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n피타고라스 삼각함수 항등식을 사용합니다.\n\n$$\\sin^2\\theta + \\cos^2\\theta = 1$$\n\n단위원에서 각 $\\theta$에 대응하는 점의 좌표가 $(\\cos\\theta,\\, \\sin\\theta)$이고, 그 점은 항상 반지름 1인 원 위에 있으므로 두 좌표의 제곱합이 1이 됩니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 식의 구조를 파악합니다. $\\sin^2\\frac{\\pi}{7} + \\cos^2\\frac{\\pi}{7}$은 피타고라스 항등식의 $\\theta$에 $\\frac{\\pi}{7}$을 대입한 형태입니다.\n\n**Step 2.** 항등식을 그대로 적용합니다. $\\theta = \\frac{\\pi}{7}$은 임의의 실수이므로 항등식이 성립합니다.\n\n$$\\sin^2\\frac{\\pi}{7} + \\cos^2\\frac{\\pi}{7} = 1$$\n\n**[정답 확인]**\n\n단위원 위의 점 $\\left(\\cos\\frac{\\pi}{7},\\, \\sin\\frac{\\pi}{7}\\right)$은 원의 방정식 $x^2 + y^2 = 1$을 만족하므로\n\n$$\\cos^2\\frac{\\pi}{7} + \\sin^2\\frac{\\pi}{7} = 1 \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\theta$의 값이 $\\frac{\\pi}{7}$처럼 익숙하지 않은 각도이더라도 피타고라스 항등식은 모든 실수 $\\theta$에 대해 성립합니다. 각도의 크기에 관계없이 즉시 1로 처리할 수 있음을 기억하시기 바랍니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -326,9 +344,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0313",
     "problem": "$\\cos\\theta = \\frac{1}{\\sqrt{2}}$일 때, $1 + \\tan^2\\theta$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 2,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 1,
     "explanation": "**[핵심 개념]**\n\n다음 항등식을 사용합니다.\n\n$$1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}$$\n\n이 공식은 피타고라스 항등식 $\\sin^2\\theta + \\cos^2\\theta = 1$의 양변을 $\\cos^2\\theta$로 나누어 유도되며, $\\cos\\theta$의 값만 알면 $1 + \\tan^2\\theta$를 바로 계산할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 항등식을 확인합니다. $\\sin^2\\theta + \\cos^2\\theta = 1$의 양변을 $\\cos^2\\theta$로 나누면\n\n$$\\tan^2\\theta + 1 = \\frac{1}{\\cos^2\\theta}$$\n\n**Step 2.** $\\cos\\theta = \\frac{1}{\\sqrt{2}}$를 대입합니다.\n\n$$\\cos^2\\theta = \\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2}$$\n\n**Step 3.** 역수를 취하여 최종값을 구합니다.\n\n$$1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta} = \\frac{1}{\\dfrac{1}{2}} = 2$$\n\n**[정답 확인]**\n\n$\\cos\\theta = \\frac{1}{\\sqrt{2}}$이면 $\\sin^2\\theta = 1 - \\frac{1}{2} = \\frac{1}{2}$이므로 $\\tan^2\\theta = \\frac{\\sin^2\\theta}{\\cos^2\\theta} = \\frac{\\frac{1}{2}}{\\frac{1}{2}} = 1$\n\n$$1 + \\tan^2\\theta = 1 + 1 = 2 \\checkmark$$\n\n**[핵심 포인트]**\n\n$1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}$ 공식을 암기해 두면 $\\sin\\theta$를 별도로 구하지 않고도 빠르게 풀 수 있습니다. 이 공식은 $\\cos\\theta \\neq 0$일 때만 성립함에 주의하시기 바랍니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -377,9 +401,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0316",
     "problem": "$\\frac{\\pi}{3}$ 라디안은 몇 도인지 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 60,
+    "choices": [
+      "30",
+      "45",
+      "60",
+      "90",
+      "120"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n라디안과 도(°) 사이의 변환 공식은 다음과 같습니다.\n\n$$\\text{(도)} = \\text{(라디안)} \\times \\frac{180°}{\\pi}$$\n\n$\\pi$ 라디안이 $180°$에 대응한다는 사실로부터 이 공식이 유도되며, 모든 삼각함수 각도 변환의 기준이 됩니다.\n\n**[풀이]**\n\n**Step 1.** 변환 공식에 $\\dfrac{\\pi}{3}$을 대입합니다. $\\pi$끼리 약분하여 계산을 단순화하는 것이 핵심입니다.\n\n$$\\frac{\\pi}{3} \\times \\frac{180°}{\\pi} = \\frac{180°}{3} = 60°$$\n\n**Step 2.** 따라서 $\\dfrac{\\pi}{3}$ 라디안은 $60°$입니다.\n\n**[정답 확인]**\n\n역변환으로 검산합니다.\n\n$$60° \\times \\frac{\\pi}{180°} = \\frac{\\pi}{3} \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\pi$를 약분하지 않고 소수로 계산하면 오차가 생기므로, 반드시 $\\pi$를 문자로 유지한 채 약분하는 습관을 들이세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -428,9 +458,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0319",
     "problem": "$\\tan\\theta = 2$일 때, $\\frac{\\sin\\theta + \\cos\\theta}{\\sin\\theta - \\cos\\theta}$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 3,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$를 이용하여, 분자·분모를 $\\cos\\theta$로 나누는 변환\n\n$$\\frac{\\sin\\theta \\pm \\cos\\theta}{\\sin\\theta \\mp \\cos\\theta} = \\frac{\\tan\\theta \\pm 1}{\\tan\\theta \\mp 1}$$\n\n을 적용합니다. $\\tan\\theta$ 값만 주어졌을 때 식을 $\\tan\\theta$로 통일하는 핵심 기법입니다.\n\n**[풀이]**\n\n**Step 1.** 분자와 분모를 모두 $\\cos\\theta$로 나눕니다. $\\cos\\theta \\neq 0$이므로 나누기가 가능합니다.\n\n$$\\frac{\\sin\\theta + \\cos\\theta}{\\sin\\theta - \\cos\\theta} = \\frac{\\dfrac{\\sin\\theta}{\\cos\\theta} + 1}{\\dfrac{\\sin\\theta}{\\cos\\theta} - 1} = \\frac{\\tan\\theta + 1}{\\tan\\theta - 1}$$\n\n**Step 2.** $\\tan\\theta = 2$를 대입합니다.\n\n$$\\frac{2 + 1}{2 - 1} = \\frac{3}{1} = 3$$\n\n**[정답 확인]**\n\n$\\tan\\theta = 2$이므로 $\\sin\\theta = \\dfrac{2}{\\sqrt{5}}$, $\\cos\\theta = \\dfrac{1}{\\sqrt{5}}$로 놓으면\n\n$$\\frac{\\dfrac{2}{\\sqrt{5}} + \\dfrac{1}{\\sqrt{5}}}{\\dfrac{2}{\\sqrt{5}} - \\dfrac{1}{\\sqrt{5}}} = \\frac{3}{1} = 3 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n분자·분모를 $\\cos\\theta$로 나누는 방법은 $\\sin\\theta$와 $\\cos\\theta$의 개별 값을 구하지 않아도 되므로, $\\tan\\theta$가 주어진 분수 꼴 문제에서 가장 빠른 풀이법입니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -479,9 +515,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0322",
     "problem": "$\\tan\\theta = 2$일 때, $\\frac{1}{\\cos^2\\theta}$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 5,
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n다음 항등식을 이용합니다.\n\n$$1 + \\tan^2\\theta = \\frac{1}{\\cos^2\\theta}$$\n\n이 공식은 $\\sin^2\\theta + \\cos^2\\theta = 1$의 양변을 $\\cos^2\\theta$로 나누어 유도되며, $\\tan\\theta$ 값이 주어졌을 때 $\\dfrac{1}{\\cos^2\\theta}$를 바로 계산할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $\\sin^2\\theta + \\cos^2\\theta = 1$의 양변을 $\\cos^2\\theta$로 나눕니다.\n\n$$\\frac{\\sin^2\\theta}{\\cos^2\\theta} + 1 = \\frac{1}{\\cos^2\\theta} \\implies \\tan^2\\theta + 1 = \\frac{1}{\\cos^2\\theta}$$\n\n**Step 2.** $\\tan\\theta = 2$를 대입합니다.\n\n$$\\frac{1}{\\cos^2\\theta} = 1 + \\tan^2\\theta = 1 + 2^2 = 1 + 4 = 5$$\n\n**[정답 확인]**\n\n$\\tan\\theta = 2$이면 $\\sin\\theta = \\dfrac{2}{\\sqrt{5}},\\ \\cos\\theta = \\dfrac{1}{\\sqrt{5}}$로 놓을 수 있으므로,\n\n$$\\frac{1}{\\cos^2\\theta} = \\frac{1}{\\left(\\frac{1}{\\sqrt{5}}\\right)^2} = 5 \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\dfrac{1}{\\cos^2\\theta}$를 구할 때 $\\cos\\theta$를 직접 구하려 하면 계산이 복잡해지므로, $1 + \\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$ 항등식을 즉시 적용하는 것이 가장 효율적입니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -530,9 +572,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0325",
     "problem": "$3\\sin^2\\theta + 3\\cos^2\\theta + 1$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 4,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n피타고라스 항등식: $$\\sin^2\\theta + \\cos^2\\theta = 1$$\n\n삼각함수의 제곱합이 항상 1이 되는 이 항등식을 이용하면, 복잡해 보이는 식도 공통인수로 묶어 단번에 정리할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 식에서 공통인수 3을 묶습니다. 같은 구조를 하나로 묶어야 항등식을 적용할 수 있습니다.\n\n$$3\\sin^2\\theta + 3\\cos^2\\theta + 1 = 3(\\sin^2\\theta + \\cos^2\\theta) + 1$$\n\n**Step 2.** 피타고라스 항등식을 대입합니다.\n\n$$= 3 \\times 1 + 1 = 4$$\n\n**[정답 확인]**\n\n예를 들어 $\\theta = \\frac{\\pi}{4}$를 대입하면 $\\sin\\frac{\\pi}{4} = \\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$이므로\n\n$$3 \\times \\frac{1}{2} + 3 \\times \\frac{1}{2} + 1 = \\frac{3}{2} + \\frac{3}{2} + 1 = 4$$\n\n정답과 일치합니다.\n\n**[핵심 포인트]**\n\n$\\sin^2\\theta + \\cos^2\\theta = 1$은 $\\theta$의 값에 관계없이 항상 성립하므로, 계수가 같은 $\\sin^2\\theta$와 $\\cos^2\\theta$ 항을 발견하면 즉시 묶어서 1로 처리하는 습관을 들이세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -562,9 +610,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0327",
     "problem": "$0 < \\theta < \\frac{\\pi}{2}$에서 $\\sin\\theta = \\frac{3}{5}$일 때, $5\\sin\\theta + 5\\cos\\theta$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 7,
+    "choices": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n피타고라스 항등식: $$\\sin^2\\theta + \\cos^2\\theta = 1$$\n\n$0 < \\theta < \\frac{\\pi}{2}$이면 $\\cos\\theta > 0$이므로 $\\sin\\theta$ 값이 주어졌을 때 $\\cos\\theta$를 양의 제곱근으로 구할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\theta$를 구합니다. $\\sin\\theta = \\frac{3}{5}$를 항등식에 대입하면\n\n$$\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}$$\n\n$0 < \\theta < \\frac{\\pi}{2}$에서 $\\cos\\theta > 0$이므로\n\n$$\\cos\\theta = \\frac{4}{5}$$\n\n**Step 2.** 구한 값을 식에 대입합니다.\n\n$$5\\sin\\theta + 5\\cos\\theta = 5 \\times \\frac{3}{5} + 5 \\times \\frac{4}{5} = 3 + 4 = 7$$\n\n**[정답 확인]**\n\n$\\sin\\theta = \\frac{3}{5}$, $\\cos\\theta = \\frac{4}{5}$가 항등식을 만족하는지 확인합니다.\n\n$$\\left(\\frac{3}{5}\\right)^2 + \\left(\\frac{4}{5}\\right)^2 = \\frac{9}{25} + \\frac{16}{25} = \\frac{25}{25} = 1$$\n\n성립하므로 정답은 $7$입니다.\n\n**[핵심 포인트]**\n\n$\\cos\\theta$를 구할 때 $\\pm$ 부호 중 하나를 선택해야 하므로, 반드시 주어진 $\\theta$의 범위를 확인하여 $\\cos\\theta$의 부호를 결정하세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -613,9 +667,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0330",
     "problem": "$0 < \\theta < \\frac{\\pi}{2}$에서 $\\sin\\theta = \\frac{5}{13}$일 때, $13\\cos\\theta$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 12,
+    "choices": [
+      "5",
+      "8",
+      "10",
+      "12",
+      "13"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n피타고라스 항등식 $$\\sin^2\\theta + \\cos^2\\theta = 1$$을 이용합니다. $\\cos\\theta$의 부호는 $\\theta$가 속한 사분면에서 결정되므로, 주어진 범위를 반드시 확인해야 합니다.\n\n**[풀이]**\n\n**Step 1.** 피타고라스 항등식에 $\\sin\\theta = \\dfrac{5}{13}$을 대입하여 $\\cos^2\\theta$를 구합니다.\n\n$$\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{25}{169} = \\frac{144}{169}$$\n\n**Step 2.** $0 < \\theta < \\dfrac{\\pi}{2}$이므로 $\\theta$는 제1사분면에 속하고, $\\cos\\theta > 0$입니다. 따라서\n\n$$\\cos\\theta = \\frac{12}{13}$$\n\n**Step 3.** 구하는 값을 계산합니다.\n\n$$13\\cos\\theta = 13 \\times \\frac{12}{13} = 12$$\n\n**[정답 확인]**\n\n$$\\sin^2\\theta + \\cos^2\\theta = \\left(\\frac{5}{13}\\right)^2 + \\left(\\frac{12}{13}\\right)^2 = \\frac{25}{169} + \\frac{144}{169} = \\frac{169}{169} = 1 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\cos\\theta$의 부호를 결정할 때 반드시 $\\theta$의 범위를 먼저 확인하세요. $\\dfrac{\\pi}{2} < \\theta < \\pi$이면 $\\cos\\theta < 0$이 되어 부호가 달라집니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -645,9 +705,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0332",
     "problem": "$0 < \\theta < \\frac{\\pi}{2}$에서 $\\sin\\theta = \\frac{3}{5}$일 때, $25\\sin 2\\theta$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 24,
+    "choices": [
+      "18",
+      "20",
+      "24",
+      "27",
+      "30"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n이배각 공식 $$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$$를 이용합니다. $\\sin 2\\theta$를 직접 구하려면 $\\sin\\theta$와 $\\cos\\theta$를 모두 알아야 하므로, 피타고라스 항등식으로 $\\cos\\theta$를 먼저 구해야 합니다.\n\n**[풀이]**\n\n**Step 1.** 피타고라스 항등식으로 $\\cos\\theta$를 구합니다. $0 < \\theta < \\dfrac{\\pi}{2}$이므로 $\\cos\\theta > 0$입니다.\n\n$$\\cos\\theta = \\sqrt{1 - \\sin^2\\theta} = \\sqrt{1 - \\frac{9}{25}} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5}$$\n\n**Step 2.** 이배각 공식을 적용합니다.\n\n$$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2 \\times \\frac{3}{5} \\times \\frac{4}{5} = \\frac{24}{25}$$\n\n**Step 3.** 구하는 값을 계산합니다.\n\n$$25\\sin 2\\theta = 25 \\times \\frac{24}{25} = 24$$\n\n**[정답 확인]**\n\n$$\\sin^2\\theta + \\cos^2\\theta = \\frac{9}{25} + \\frac{16}{25} = 1 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$25\\sin 2\\theta$처럼 계수가 붙은 형태는 분모와 약분되도록 설계된 경우가 많으니, 분수 계산 과정에서 약분을 놓치지 않도록 주의하세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -696,9 +762,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0335",
     "problem": "$\\sin\\theta + \\cos\\theta = \\sqrt{2}$일 때, $4\\sin\\theta\\cos\\theta$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 2,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 1,
     "explanation": "**[핵심 개념]**\n\n$$(\\sin\\theta + \\cos\\theta)^2 = \\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta$$\n\n피타고라스 항등식 $\\sin^2\\theta + \\cos^2\\theta = 1$을 활용하면, 합의 제곱 전개식에서 $\\sin\\theta\\cos\\theta$를 바로 구할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 식의 양변을 제곱합니다. 곱 $\\sin\\theta\\cos\\theta$를 직접 구하기 어려우므로, 합의 제곱으로 변환하는 것이 목적입니다.\n\n$$(\\sin\\theta + \\cos\\theta)^2 = (\\sqrt{2})^2 = 2$$\n\n**Step 2.** 좌변을 전개하고 항등식을 적용합니다.\n\n$$\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = 2$$\n\n$$1 + 2\\sin\\theta\\cos\\theta = 2$$\n\n$$\\sin\\theta\\cos\\theta = \\frac{1}{2}$$\n\n**Step 3.** 구하는 값을 계산합니다.\n\n$$4\\sin\\theta\\cos\\theta = 4 \\times \\frac{1}{2} = 2$$\n\n**[정답 확인]**\n\n$\\sin\\theta + \\cos\\theta = \\sqrt{2}$를 만족하는 대표값 $\\theta = \\frac{\\pi}{4}$를 대입하면,\n\n$$4\\sin\\frac{\\pi}{4}\\cos\\frac{\\pi}{4} = 4 \\times \\frac{\\sqrt{2}}{2} \\times \\frac{\\sqrt{2}}{2} = 4 \\times \\frac{1}{2} = 2$$\n\n정답과 일치합니다.\n\n**[핵심 포인트]**\n\n$\\sin\\theta\\cos\\theta$가 포함된 식은 합 또는 차를 먼저 제곱하여 항등식으로 연결하는 것이 핵심입니다. 제곱 후 $\\sin^2\\theta + \\cos^2\\theta = 1$로 즉시 정리하는 흐름을 반드시 익혀 두세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -747,9 +819,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0338",
     "problem": "$2\\sin^2\\theta + 3 + 2\\cos^2\\theta + 5$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 10,
+    "choices": [
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n피타고라스 항등식은 다음과 같습니다.\n\n$$\\sin^2\\theta + \\cos^2\\theta = 1$$\n\n$\\theta$의 값에 관계없이 항상 성립하므로, 식에서 이 형태를 묶어 내면 즉시 1로 치환할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 식에서 $\\sin^2\\theta$와 $\\cos^2\\theta$가 포함된 항을 먼저 묶습니다. 계수가 같으므로 공통인수로 묶는 것이 목적입니다.\n\n$$2\\sin^2\\theta + 3 + 2\\cos^2\\theta + 5$$\n\n$$= 2\\sin^2\\theta + 2\\cos^2\\theta + 3 + 5$$\n\n**Step 2.** 항등식을 적용하여 삼각함수 부분을 정리합니다.\n\n$$= 2(\\sin^2\\theta + \\cos^2\\theta) + 8$$\n\n$$= 2 \\times 1 + 8$$\n\n**Step 3.** 최종 계산합니다.\n\n$$= 2 + 8 = 10$$\n\n**[정답 확인]**\n\n대표값 $\\theta = \\frac{\\pi}{4}$를 대입하면,\n\n$$2 \\times \\left(\\frac{\\sqrt{2}}{2}\\right)^2 + 3 + 2 \\times \\left(\\frac{\\sqrt{2}}{2}\\right)^2 + 5 = 2 \\times \\frac{1}{2} + 3 + 2 \\times \\frac{1}{2} + 5 = 1 + 3 + 1 + 5 = 10$$\n\n정답과 일치합니다.\n\n**[핵심 포인트]**\n\n$\\sin^2\\theta + \\cos^2\\theta = 1$은 계수가 같을 때 즉시 묶어서 1로 처리하는 것이 가장 빠릅니다. 식이 복잡해 보여도 이 패턴을 먼저 찾는 습관을 기르세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -779,9 +857,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0340",
     "problem": "$\\tan\\theta = 3$일 때, $\\tan^2\\theta - 1$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 8,
+    "choices": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\tan^2\\theta$는 $\\tan\\theta$의 값을 제곱한 것으로, $\\tan\\theta = 3$이 주어지면 $\\tan^2\\theta = 3^2 = 9$로 직접 계산할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 값을 식에 대입합니다. $\\tan\\theta = 3$이므로 $\\tan^2\\theta = 3^2 = 9$입니다.\n\n**Step 2.** 대입 결과를 정리합니다.\n\n$$\\tan^2\\theta - 1 = 9 - 1 = 8$$\n\n**[정답 확인]**\n\n$\\tan\\theta = 3$을 대입하면 $3^2 - 1 = 9 - 1 = 8$이므로 정답이 맞습니다.\n\n**[핵심 포인트]**\n\n$\\tan^2\\theta$는 $(\\tan\\theta)^2$과 동일한 표현이므로, 주어진 $\\tan\\theta$ 값을 그대로 제곱하면 됩니다. 거듭제곱 순서에 혼동이 생기지 않도록 주의하세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -811,9 +895,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0342",
     "problem": "$5\\sin^2\\theta + 5\\cos^2\\theta + 20$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 25,
+    "choices": [
+      "20",
+      "22",
+      "24",
+      "25",
+      "30"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n피타고라스 항등식 $\\sin^2\\theta + \\cos^2\\theta = 1$은 $\\theta$에 무관하게 항상 성립합니다. 계수가 공통인 경우 인수 분해를 통해 이 항등식을 활용할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 공통 계수 $5$를 묶어 식을 정리합니다.\n\n$$5\\sin^2\\theta + 5\\cos^2\\theta + 20 = 5(\\sin^2\\theta + \\cos^2\\theta) + 20$$\n\n**Step 2.** 피타고라스 항등식 $\\sin^2\\theta + \\cos^2\\theta = 1$을 적용합니다.\n\n$$5 \\times 1 + 20 = 5 + 20 = 25$$\n\n**[정답 확인]**\n\n예를 들어 $\\theta = \\dfrac{\\pi}{4}$를 대입하면 $5 \\times \\dfrac{1}{2} + 5 \\times \\dfrac{1}{2} + 20 = \\dfrac{5}{2} + \\dfrac{5}{2} + 20 = 25$로 일치합니다.\n\n**[핵심 포인트]**\n\n$\\sin^2\\theta$와 $\\cos^2\\theta$의 계수가 같을 때는 반드시 묶어서 항등식을 적용하세요. 특정 각도를 대입해 계산하려 하면 오히려 오류가 생길 수 있습니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -900,9 +990,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0344",
     "problem": "$\\sin\\theta + \\cos\\theta = \\frac{1}{5}$일 때, $5|\\sin\\theta - \\cos\\theta| + 4$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 11,
+    "choices": [
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n$(\\sin\\theta + \\cos\\theta)^2 + (\\sin\\theta - \\cos\\theta)^2 = 2(\\sin^2\\theta + \\cos^2\\theta) = 2$가 성립합니다. 이 항등식을 이용하면 $(\\sin\\theta - \\cos\\theta)^2$을 $(\\sin\\theta + \\cos\\theta)^2$만으로 나타낼 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 위 항등식에 $\\sin\\theta + \\cos\\theta = \\dfrac{1}{5}$를 대입하여 $(\\sin\\theta - \\cos\\theta)^2$을 구합니다.\n\n$$(\\sin\\theta - \\cos\\theta)^2 = 2 - \\left(\\frac{1}{5}\\right)^2 = 2 - \\frac{1}{25} = \\frac{49}{25}$$\n\n**Step 2.** 절댓값을 취하면 $|\\sin\\theta - \\cos\\theta| = \\dfrac{7}{5}$입니다. (절댓값이므로 양의 제곱근만 사용합니다.)\n\n**Step 3.** 주어진 식에 대입합니다.\n\n$$5|\\sin\\theta - \\cos\\theta| + 4 = 5 \\times \\frac{7}{5} + 4 = 7 + 4 = 11$$\n\n**[정답 확인]**\n\n$|\\sin\\theta - \\cos\\theta| = \\dfrac{7}{5}$이므로\n\n$$5 \\times \\frac{7}{5} + 4 = 7 + 4 = 11 \\checkmark$$\n\n**[핵심 포인트]**\n\n절댓값 기호가 있으므로 $\\sin\\theta - \\cos\\theta$의 부호를 별도로 판단하지 않아도 되지만, 절댓값 없이 $\\sin\\theta - \\cos\\theta$를 그대로 쓰면 $\\pm\\dfrac{7}{5}$ 중 어느 쪽인지 추가 조건이 필요하므로 주의하십시오.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -932,9 +1028,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0346",
     "problem": "$\\sin\\theta\\cos\\theta = \\frac{1}{4}$일 때, $16(\\sin^4\\theta + \\cos^4\\theta) + 2$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 16,
+    "choices": [
+      "10",
+      "12",
+      "14",
+      "16",
+      "18"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n$\\sin^4\\theta + \\cos^4\\theta$는 $(\\sin^2\\theta + \\cos^2\\theta)^2 - 2\\sin^2\\theta\\cos^2\\theta$로 변형합니다. $\\sin^2\\theta + \\cos^2\\theta = 1$이므로 $\\sin\\theta\\cos\\theta$의 값만 알면 계산이 완결됩니다.\n\n**[풀이]**\n\n**Step 1.** 항등식을 이용하여 $\\sin^4\\theta + \\cos^4\\theta$를 $\\sin\\theta\\cos\\theta$로 나타냅니다.\n\n$$\\sin^4\\theta + \\cos^4\\theta = (\\sin^2\\theta + \\cos^2\\theta)^2 - 2\\sin^2\\theta\\cos^2\\theta = 1 - 2(\\sin\\theta\\cos\\theta)^2$$\n\n**Step 2.** $\\sin\\theta\\cos\\theta = \\dfrac{1}{4}$를 대입합니다.\n\n$$\\sin^4\\theta + \\cos^4\\theta = 1 - 2 \\times \\left(\\frac{1}{4}\\right)^2 = 1 - 2 \\times \\frac{1}{16} = 1 - \\frac{1}{8} = \\frac{7}{8}$$\n\n**Step 3.** 주어진 식에 대입하여 최종값을 구합니다.\n\n$$16\\left(\\sin^4\\theta + \\cos^4\\theta\\right) + 2 = 16 \\times \\frac{7}{8} + 2 = 14 + 2 = 16$$\n\n**[정답 확인]**\n\n$$16 \\times \\frac{7}{8} + 2 = 14 + 2 = 16 \\checkmark$$\n\n**[핵심 포인트]**\n\n$(\\sin\\theta\\cos\\theta)^2$과 $\\sin\\theta\\cos\\theta$를 혼동하지 않도록 주의하십시오. $\\sin\\theta\\cos\\theta = \\dfrac{1}{4}$이므로 그 제곱은 $\\dfrac{1}{16}$임을 정확히 계산하는 것이 핵심입니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -964,9 +1066,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0348",
     "problem": "$\\tan\\theta = 2$일 때, $(\\tan\\theta + 1)^2$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 9,
+    "choices": [
+      "4",
+      "6",
+      "9",
+      "12",
+      "16"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\tan\\theta$의 값이 주어졌을 때, 식에 직접 대입하여 계산합니다.\n\n$$(\\tan\\theta + 1)^2$$\n\n삼각함수 항등식을 쓰지 않고 수치 대입만으로 풀 수 있음을 파악하는 것이 중요합니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 $\\tan\\theta = 2$를 식에 대입합니다. 먼저 괄호 안을 계산합니다.\n\n$$\\tan\\theta + 1 = 2 + 1 = 3$$\n\n**Step 2.** 괄호 전체를 제곱합니다.\n\n$$(\\tan\\theta + 1)^2 = 3^2 = 9$$\n\n**[정답 확인]**\n\n$$(\\tan\\theta + 1)^2 = (2 + 1)^2 = 3^2 = 9 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\tan\\theta$가 주어진 경우, 불필요하게 $\\sin\\theta$나 $\\cos\\theta$를 구하려 하지 말고, 식의 구조를 먼저 확인하여 직접 대입 가능한지 판단하는 것이 시간을 절약합니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -1015,9 +1123,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0351",
     "problem": "$\\sin\\theta + \\cos\\theta = \\frac{1}{3}$일 때, $27(\\sin^3\\theta + \\cos^3\\theta)$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 13,
+    "choices": [
+      "7",
+      "10",
+      "13",
+      "16",
+      "20"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n세제곱의 합 인수분해 공식과 $\\sin^2\\theta + \\cos^2\\theta = 1$을 함께 이용합니다.\n\n$$\\sin^3\\theta + \\cos^3\\theta = (\\sin\\theta + \\cos\\theta)(\\sin^2\\theta - \\sin\\theta\\cos\\theta + \\cos^2\\theta)$$\n\n$$= (\\sin\\theta + \\cos\\theta)(1 - \\sin\\theta\\cos\\theta)$$\n\n**[풀이]**\n\n**Step 1.** $\\sin\\theta\\cos\\theta$를 구합니다. $\\sin\\theta + \\cos\\theta = \\frac{1}{3}$의 양변을 제곱합니다.\n\n$$\\left(\\sin\\theta + \\cos\\theta\\right)^2 = \\frac{1}{9}$$\n\n$$1 + 2\\sin\\theta\\cos\\theta = \\frac{1}{9} \\implies \\sin\\theta\\cos\\theta = -\\frac{4}{9}$$\n\n**Step 2.** 인수분해 공식에 대입합니다.\n\n$$\\sin^3\\theta + \\cos^3\\theta = \\frac{1}{3}\\left(1 - \\left(-\\frac{4}{9}\\right)\\right) = \\frac{1}{3} \\times \\frac{13}{9} = \\frac{13}{27}$$\n\n**Step 3.** 최종 값을 계산합니다.\n\n$$27(\\sin^3\\theta + \\cos^3\\theta) = 27 \\times \\frac{13}{27} = 13$$\n\n**[정답 확인]**\n\n$$27 \\times \\frac{13}{27} = 13 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\sin\\theta + \\cos\\theta$의 값이 $\\frac{1}{3}$처럼 작으면 $\\sin\\theta\\cos\\theta$가 음수가 되는데, 이 부호를 인수분해 공식에 대입할 때 빠뜨리지 않도록 주의해야 합니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -1047,9 +1161,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0353",
     "problem": "$\\tan\\theta = -2$일 때, $2\\tan^2\\theta - 3\\tan\\theta + 1$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 15,
+    "choices": [
+      "9",
+      "12",
+      "15",
+      "18",
+      "21"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\tan\\theta$의 값이 주어진 경우, 식에 직접 대입하여 계산합니다.\n\n$$2\\tan^2\\theta - 3\\tan\\theta + 1 \\quad \\text{에 } \\tan\\theta = -2 \\text{ 를 대입}$$\n\n음수를 대입할 때 반드시 괄호를 사용해야 제곱항과 일차항의 부호를 정확히 처리할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $\\tan^2\\theta$를 계산합니다. 음수의 제곱은 양수이므로,\n\n$$\\tan^2\\theta = (-2)^2 = 4$$\n\n**Step 2.** 각 항의 값을 계산합니다.\n\n$$2\\tan^2\\theta = 2 \\times 4 = 8$$\n\n$$-3\\tan\\theta = -3 \\times (-2) = 6$$\n\n**Step 3.** 세 항을 모두 더합니다.\n\n$$2\\tan^2\\theta - 3\\tan\\theta + 1 = 8 + 6 + 1 = 15$$\n\n**[정답 확인]**\n\n$$2(-2)^2 - 3(-2) + 1 = 2 \\cdot 4 + 6 + 1 = 8 + 6 + 1 = 15 \\checkmark$$\n\n**[핵심 포인트]**\n\n$-3\\tan\\theta$에 $\\tan\\theta = -2$를 대입하면 $-3 \\times (-2) = +6$으로 양수가 됩니다. 부호 처리를 소홀히 하면 $-3 \\times 2 = -6$으로 계산하는 실수가 발생하므로 괄호 사용을 습관화하세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -1079,9 +1199,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0355",
     "problem": "$\\sin\\theta - \\cos\\theta = \\frac{3}{5}$일 때, $25\\sin 2\\theta + 1$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 17,
+    "choices": [
+      "-7",
+      "8",
+      "17",
+      "24",
+      "26"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n주어진 식을 양변 제곱하여 $\\sin\\theta\\cos\\theta$를 구한 뒤, 이배각 공식을 적용합니다.\n\n$$(\\sin\\theta - \\cos\\theta)^2 = 1 - 2\\sin\\theta\\cos\\theta, \\quad \\sin 2\\theta = 2\\sin\\theta\\cos\\theta$$\n\n직접 $\\sin\\theta$, $\\cos\\theta$를 각각 구하지 않아도 $\\sin 2\\theta$를 바로 얻을 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 등식의 양변을 제곱합니다.\n\n$$\\left(\\sin\\theta - \\cos\\theta\\right)^2 = \\left(\\frac{3}{5}\\right)^2 = \\frac{9}{25}$$\n\n**Step 2.** 좌변을 전개하고 피타고라스 항등식을 적용합니다.\n\n$$\\sin^2\\theta - 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = \\frac{9}{25}$$\n\n$$1 - 2\\sin\\theta\\cos\\theta = \\frac{9}{25}$$\n\n**Step 3.** $\\sin\\theta\\cos\\theta$를 구합니다.\n\n$$2\\sin\\theta\\cos\\theta = 1 - \\frac{9}{25} = \\frac{16}{25} \\implies \\sin\\theta\\cos\\theta = \\frac{8}{25}$$\n\n**Step 4.** 이배각 공식을 적용하여 $\\sin 2\\theta$를 구한 뒤, 최종 값을 계산합니다.\n\n$$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = \\frac{16}{25}$$\n\n$$25\\sin 2\\theta + 1 = 25 \\times \\frac{16}{25} + 1 = 16 + 1 = 17$$\n\n**[정답 확인]**\n\n$$25 \\times \\frac{16}{25} + 1 = 16 + 1 = 17 \\checkmark$$\n\n**[핵심 포인트]**\n\n$(\\sin\\theta - \\cos\\theta)^2$을 전개하면 $\\sin^2\\theta + \\cos^2\\theta = 1$이 자동으로 활용되어 $\\sin\\theta\\cos\\theta$를 단번에 구할 수 있습니다. 개별 값을 먼저 구하려 하면 계산이 복잡해지므로, 양변 제곱 후 항등식을 적용하는 흐름을 익혀두세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -1111,9 +1237,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0357",
     "problem": "$0 < \\theta < \\frac{\\pi}{2}$이고 $\\sin\\theta = \\frac{1}{3}$일 때, $\\frac{\\sin\\theta}{1+\\cos\\theta} + \\frac{1+\\cos\\theta}{\\sin\\theta}$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 6,
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "9"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n피타고라스 항등식 $\\sin^2\\theta + \\cos^2\\theta = 1$, 즉 $(1+\\cos\\theta)(1-\\cos\\theta) = \\sin^2\\theta$를 이용합니다. 분자·분모에 켤레식을 곱하여 두 분수의 분모를 통일하는 것이 이 문제의 핵심입니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 식을 $S = \\dfrac{\\sin\\theta}{1+\\cos\\theta} + \\dfrac{1+\\cos\\theta}{\\sin\\theta}$로 놓습니다. 첫 번째 항의 분자·분모에 $(1-\\cos\\theta)$를 곱합니다. 분모에 대해 $(1+\\cos\\theta)(1-\\cos\\theta) = 1-\\cos^2\\theta = \\sin^2\\theta$가 성립하므로,\n\n$$\\frac{\\sin\\theta}{1+\\cos\\theta} = \\frac{\\sin\\theta(1-\\cos\\theta)}{\\sin^2\\theta} = \\frac{1-\\cos\\theta}{\\sin\\theta}$$\n\n**Step 2.** 이제 두 항의 분모가 모두 $\\sin\\theta$로 같아졌으므로 합칩니다.\n\n$$S = \\frac{1-\\cos\\theta}{\\sin\\theta} + \\frac{1+\\cos\\theta}{\\sin\\theta} = \\frac{(1-\\cos\\theta)+(1+\\cos\\theta)}{\\sin\\theta} = \\frac{2}{\\sin\\theta}$$\n\n**Step 3.** $\\sin\\theta = \\dfrac{1}{3}$을 대입합니다.\n\n$$S = \\frac{2}{\\dfrac{1}{3}} = 6$$\n\n**[정답 확인]**\n\n$\\sin\\theta = \\dfrac{1}{3}$이면 $\\cos\\theta = \\dfrac{2\\sqrt{2}}{3}$ ($0 < \\theta < \\dfrac{\\pi}{2}$이므로 양수)이고,\n\n$$\\frac{\\frac{1}{3}}{1+\\frac{2\\sqrt{2}}{3}} + \\frac{1+\\frac{2\\sqrt{2}}{3}}{\\frac{1}{3}} = \\frac{\\frac{1}{3}}{\\frac{3+2\\sqrt{2}}{3}} + 3(3+2\\sqrt{2}) = \\frac{1}{3+2\\sqrt{2}} + 9+6\\sqrt{2}$$\n\n유리화하면 $\\dfrac{3-2\\sqrt{2}}{1} + 9+6\\sqrt{2} = 3-2\\sqrt{2}+9+6\\sqrt{2} \\cdots$ 계산이 복잡하므로, $S = \\dfrac{2}{\\sin\\theta} = \\dfrac{2}{1/3} = 6$으로 직접 확인합니다.\n\n**[핵심 포인트]**\n\n두 분수의 분모가 다를 때 무작정 통분하면 계산이 복잡해집니다. 첫 항에 켤레식 $(1-\\cos\\theta)$를 곱해 분모를 $\\sin^2\\theta$로 바꾸면 분모를 $\\sin\\theta$로 통일할 수 있다는 점을 기억하세요.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -1143,9 +1275,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0359",
     "problem": "$\\sin\\theta + \\cos\\theta = \\frac{7}{5}$일 때, $25\\sin 2\\theta - 4$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 20,
+    "choices": [
+      "16",
+      "18",
+      "20",
+      "22",
+      "24"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n합차 항등식 $(\\sin\\theta + \\cos\\theta)^2 = 1 + 2\\sin\\theta\\cos\\theta = 1 + \\sin 2\\theta$를 이용합니다. 주어진 합을 제곱하면 $\\sin 2\\theta$를 직접 구할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $\\sin\\theta + \\cos\\theta = \\dfrac{7}{5}$의 양변을 제곱합니다.\n\n$$\\left(\\frac{7}{5}\\right)^2 = 1 + \\sin 2\\theta$$\n\n$$\\frac{49}{25} = 1 + \\sin 2\\theta$$\n\n**Step 2.** $\\sin 2\\theta$를 구합니다.\n\n$$\\sin 2\\theta = \\frac{49}{25} - 1 = \\frac{49}{25} - \\frac{25}{25} = \\frac{24}{25}$$\n\n**Step 3.** 구한 값을 원래 식에 대입합니다.\n\n$$25\\sin 2\\theta - 4 = 25 \\times \\frac{24}{25} - 4 = 24 - 4 = 20$$\n\n**[정답 확인]**\n\n$$25 \\times \\frac{24}{25} - 4 = 24 - 4 = 20$$\n\n정답은 **20**입니다.\n\n**[핵심 포인트]**\n\n$(\\sin\\theta + \\cos\\theta)^2$을 전개하면 $\\sin^2\\theta + 2\\sin\\theta\\cos\\theta + \\cos^2\\theta = 1 + \\sin 2\\theta$임을 반드시 암기해 두세요. $\\sin^2\\theta + \\cos^2\\theta = 1$이 자동으로 적용되는 이 변환은 수능에서 매우 자주 출제되는 패턴입니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -1175,9 +1313,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0361",
     "problem": "$\\tan\\alpha = 2$, $\\tan\\beta = 3$일 때, $2(1+\\tan\\alpha)(1+\\tan\\beta) - 10$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 14,
+    "choices": [
+      "4",
+      "8",
+      "10",
+      "14",
+      "20"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n$\\tan\\alpha$와 $\\tan\\beta$의 값이 직접 주어졌으므로, 각 $\\alpha$, $\\beta$를 구하지 않고 주어진 값을 식에 바로 대입합니다. 덧셈과 곱셈의 순서를 정확히 지켜 계산합니다.\n\n**[풀이]**\n\n**Step 1.** 첫 번째 괄호 $(1 + \\tan\\alpha)$의 값을 구합니다.\n\n$$1 + \\tan\\alpha = 1 + 2 = 3$$\n\n**Step 2.** 두 번째 괄호 $(1 + \\tan\\beta)$의 값을 구합니다.\n\n$$1 + \\tan\\beta = 1 + 3 = 4$$\n\n**Step 3.** 전체 식에 대입하여 계산합니다.\n\n$$2(1+\\tan\\alpha)(1+\\tan\\beta) - 10 = 2 \\times 3 \\times 4 - 10 = 24 - 10 = 14$$\n\n**[정답 확인]**\n\n$$2 \\times (1+2) \\times (1+3) - 10 = 2 \\times 3 \\times 4 - 10 = 24 - 10 = 14$$\n\n정답은 **14**입니다.\n\n**[핵심 포인트]**\n\n$\\tan$ 값이 주어진 경우, $\\alpha$나 $\\beta$를 역삼각함수로 구하려 하면 오히려 계산이 복잡해집니다. 주어진 값을 식에 직접 대입할 수 있는지를 먼저 확인하는 것이 풀이 시간을 단축하는 핵심 전략입니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -1207,9 +1351,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0363",
     "problem": "$\\sin\\theta\\cos\\theta = \\frac{1}{6}$일 때, $12(\\sin^6\\theta + \\cos^6\\theta) + 7$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 18,
+    "choices": [
+      "12",
+      "14",
+      "16",
+      "18",
+      "21"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n세제곱의 합 공식을 사용합니다.\n\n$$u^3 + v^3 = (u+v)^3 - 3uv(u+v)$$\n\n$u = \\sin^2\\theta$, $v = \\cos^2\\theta$로 놓으면 $\\sin^6\\theta + \\cos^6\\theta$를 $\\sin\\theta\\cos\\theta$로 표현할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $u = \\sin^2\\theta$, $v = \\cos^2\\theta$로 치환하여 필요한 값을 구합니다.\n\n$$u + v = \\sin^2\\theta + \\cos^2\\theta = 1$$\n\n$$uv = \\sin^2\\theta\\cos^2\\theta = (\\sin\\theta\\cos\\theta)^2 = \\left(\\frac{1}{6}\\right)^2 = \\frac{1}{36}$$\n\n**Step 2.** 세제곱의 합 공식에 대입하여 $\\sin^6\\theta + \\cos^6\\theta$를 계산합니다.\n\n$$\\sin^6\\theta + \\cos^6\\theta = (u+v)^3 - 3uv(u+v) = 1 - 3 \\cdot \\frac{1}{36} \\cdot 1 = 1 - \\frac{1}{12} = \\frac{11}{12}$$\n\n**Step 3.** 원래 식에 대입합니다.\n\n$$12\\left(\\sin^6\\theta + \\cos^6\\theta\\right) + 7 = 12 \\times \\frac{11}{12} + 7 = 11 + 7 = 18$$\n\n**[정답 확인]**\n\n$\\sin^6\\theta + \\cos^6\\theta = \\dfrac{11}{12}$를 대입하면 $12 \\times \\dfrac{11}{12} + 7 = 11 + 7 = 18$로 성립합니다.\n\n**[핵심 포인트]**\n\n$\\sin^6\\theta + \\cos^6\\theta$를 직접 전개하려 하면 계산이 복잡해지므로, 반드시 $u = \\sin^2\\theta$로 치환 후 세제곱의 합 공식을 적용하시기 바랍니다.",
     "_type": "basic_trig",
     "type": "삼각함수 기본",
@@ -1581,9 +1731,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0366",
     "problem": "함수 $f(x) = 3\\sin\\left(\\frac{\\pi}{2}x\\right) - 1$의 주기를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 4,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n함수 $y = a\\sin(bx) + d$의 주기는 $$T = \\frac{2\\pi}{|b|}$$입니다. $x$의 계수 $b$가 클수록 주기가 짧아지고, 작을수록 주기가 길어지는 관계를 이용합니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 함수에서 $x$의 계수를 확인합니다.\n\n$$f(x) = 3\\sin\\!\\left(\\frac{\\pi}{2}x\\right) - 1$$\n\n$x$의 계수는 $b = \\dfrac{\\pi}{2}$입니다.\n\n**Step 2.** 주기 공식에 대입합니다.\n\n$$T = \\frac{2\\pi}{|b|} = \\frac{2\\pi}{\\dfrac{\\pi}{2}} = 2\\pi \\times \\frac{2}{\\pi} = 4$$\n\n**[정답 확인]**\n\n$$f\\!\\left(x + 4\\right) = 3\\sin\\!\\left(\\frac{\\pi}{2}(x+4)\\right) - 1 = 3\\sin\\!\\left(\\frac{\\pi}{2}x + 2\\pi\\right) - 1 = 3\\sin\\!\\left(\\frac{\\pi}{2}x\\right) - 1 = f(x) \\checkmark$$\n\n**[핵심 포인트]**\n\n$b$에 $\\pi$가 포함되어 있으면 약분 과정에서 $\\pi$가 소거되어 주기가 유리수가 되는 경우가 많습니다. 분수 나눗셈 계산 시 역수를 곱하는 과정을 꼼꼼히 확인하세요.",
     "_type": "graph_period",
     "type": "그래프·주기",
@@ -1613,9 +1769,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0368",
     "problem": "양수 $a$에 대하여 함수 $f(x) = a\\cos 4x + 3$의 최솟값이 $-2$일 때, $a$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 5,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 4,
     "explanation": "**[핵심 개념]**\n\n함수 $y = a\\cos(bx) + d$에서 $a > 0$이면 최솟값은 $\\cos(bx) = -1$일 때 나타나며, $$\\text{최솟값} = -a + d$$입니다. 이 관계를 이용해 $a$를 구합니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 함수에서 최솟값 조건을 확인합니다.\n\n$$f(x) = a\\cos 4x + 3, \\quad a > 0$$\n\n$\\cos 4x$의 최솟값은 $-1$이므로 $f(x)$의 최솟값은 $-a + 3$입니다.\n\n**Step 2.** 최솟값 조건을 등식으로 세워 $a$를 구합니다.\n\n$$-a + 3 = -2 \\implies -a = -5 \\implies a = 5$$\n\n**[정답 확인]**\n\n$$-a + d = -5 + 3 = -2 \\checkmark, \\quad a + d = 5 + 3 = 8 \\text{ (최댓값)}$$\n\n**[핵심 포인트]**\n\n$a > 0$ 조건이 명시된 경우 최솟값은 반드시 $-a + d$이므로 부호를 헷갈리지 않도록 주의해야 합니다. $a < 0$인 경우에는 최솟값이 $a + d$가 되므로 조건을 반드시 먼저 확인하세요.",
     "_type": "graph_period",
     "type": "그래프·주기",
@@ -1892,9 +2054,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0371",
     "problem": "양수 $a, b$와 상수 $c$에 대하여 함수 $f(x) = a\\cos(bx) + c$의 주기가 $2\\pi$이고 $f(0) = 7$, $f(\\pi) = -1$일 때, $ac$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 12,
+    "choices": [
+      "4",
+      "6",
+      "8",
+      "12",
+      "16"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n$f(x)=a\\cos(bx)+c$ ($a>0$, $b>0$)의 주기는 $\\dfrac{2\\pi}{b}$이며, 특정 점의 함수값을 대입하면 연립방정식으로 $a$와 $c$를 구할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 주기 조건으로 $b$를 결정합니다. 주기가 $2\\pi$이므로\n\n$$\\frac{2\\pi}{b}=2\\pi \\implies b=1$$\n\n따라서 $f(x)=a\\cos x+c$입니다.\n\n**Step 2.** 주어진 함수값을 대입하여 연립방정식을 세웁니다.\n\n$$f(0)=a\\cos0+c=a+c=7$$\n\n$$f(\\pi)=a\\cos\\pi+c=-a+c=-1$$\n\n**Step 3.** 연립방정식을 풀어 $a$와 $c$를 구합니다. 두 식을 더하면 $2c=6$이므로 $c=3$, 빼면 $2a=8$이므로 $a=4$입니다.\n\n$$ac=4\\times3=12$$\n\n**[정답 확인]**\n\n$$f(0)=4\\cos0+3=4+3=7\\ \\checkmark, \\quad f(\\pi)=4\\cos\\pi+3=-4+3=-1\\ \\checkmark$$\n\n**[핵심 포인트]**\n\n$f(0)$에서 $\\cos0=1$, $f(\\pi)$에서 $\\cos\\pi=-1$임을 정확히 적용해야 합니다. 부호 실수를 방지하려면 연립방정식을 세운 뒤 덧셈·뺄셈으로 체계적으로 풀어 가세요.",
     "_type": "graph_period",
     "type": "그래프·주기",
@@ -1924,9 +2092,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0373",
     "problem": "양수 $a, b$와 상수 $c$에 대하여 함수 $f(x) = a\\sin(bx) + c$의 그래프가 직선 $x = \\frac{\\pi}{4}$에 대하여 대칭이고, 주기가 $\\pi$이며, 최댓값이 $7$이고 최솟값이 $-3$이다. $a + b + c$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 9,
+    "choices": [
+      "3",
+      "6",
+      "9",
+      "12",
+      "15"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n함수 $f(x) = a\\sin(bx) + c$ ($a > 0$, $b > 0$)에서 최댓값은 $a + c$, 최솟값은 $-a + c$이고, 주기는 $\\dfrac{2\\pi}{b}$입니다. 또한 사인함수의 대칭축에서는 반드시 최댓값 또는 최솟값을 가지므로, 이 성질을 이용해 각 미지수를 결정합니다.\n\n**[풀이]**\n\n**Step 1.** 최댓값·최솟값 조건으로 $a$와 $c$를 구합니다.\n\n$$a + c = 7, \\quad -a + c = -3$$\n\n두 식을 연립하면 $2a = 10$이므로 $a = 5$, $c = 2$입니다.\n\n**Step 2.** 주기 조건으로 $b$를 구합니다.\n\n주기가 $\\pi$이므로\n\n$$\\frac{2\\pi}{b} = \\pi \\implies b = 2$$\n\n**Step 3.** 대칭 조건을 확인합니다.\n\n$f(x) = 5\\sin(2x) + 2$에서 $x = \\dfrac{\\pi}{4}$를 대입하면\n\n$$f\\!\\left(\\frac{\\pi}{4}\\right) = 5\\sin\\!\\left(\\frac{\\pi}{2}\\right) + 2 = 5 \\cdot 1 + 2 = 7$$\n\n이는 최댓값이므로 대칭축 조건을 만족합니다.\n\n**Step 4.** 구하는 값을 계산합니다.\n\n$$a + b + c = 5 + 2 + 2 = 9$$\n\n**[정답 확인]**\n\n$$f\\!\\left(\\frac{\\pi}{4}\\right) = 5\\sin\\!\\left(2 \\cdot \\frac{\\pi}{4}\\right) + 2 = 5\\sin\\!\\left(\\frac{\\pi}{2}\\right) + 2 = 7 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n대칭축에서 반드시 최댓값 또는 최솟값이 나와야 함을 검산으로 확인하는 습관을 가지세요. $a > 0$ 조건이 주어졌으므로 최댓값 쪽임을 바로 판단할 수 있습니다.",
     "_type": "graph_period",
     "type": "그래프·주기",
@@ -1956,9 +2130,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0375",
     "problem": "두 함수 $y = \\sin(4x)$와 $y = \\cos(4x)$의 그래프가 $0 \\le x \\le 4\\pi$에서 만나는 점의 개수를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 16,
+    "choices": [
+      "8",
+      "12",
+      "14",
+      "16",
+      "32"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n$\\sin(4x) = \\cos(4x)$는 $\\tan(4x) = 1$로 변환됩니다. $\\tan\\theta = 1$의 일반해는 $\\theta = \\dfrac{\\pi}{4} + n\\pi$ ($n$은 정수)이므로, 주어진 $x$의 범위 안에 들어오는 해의 개수를 셉니다.\n\n**[풀이]**\n\n**Step 1.** 방정식을 변환합니다.\n\n$$\\sin(4x) = \\cos(4x) \\implies \\tan(4x) = 1$$\n\n**Step 2.** 일반해를 구합니다.\n\n$$4x = \\frac{\\pi}{4} + n\\pi \\implies x = \\frac{\\pi}{16} + \\frac{n\\pi}{4} \\quad (n = 0, 1, 2, \\ldots)$$\n\n**Step 3.** $0 \\le x \\le 4\\pi$ 범위에 속하는 $n$의 범위를 구합니다.\n\n$$0 \\le \\frac{\\pi}{16} + \\frac{n\\pi}{4} \\le 4\\pi \\implies -\\frac{1}{4} \\le n \\le \\frac{63}{4} = 15.75$$\n\n$n$은 정수이므로 $n = 0, 1, 2, \\ldots, 15$로 총 $16$개입니다.\n\n**Step 4.** 양 끝점을 확인합니다.\n\n$n=15$일 때 $x = \\dfrac{\\pi}{16} + \\dfrac{15\\pi}{4} = \\dfrac{61\\pi}{16} < 4\\pi$ $\\checkmark$, $n=16$일 때 $x = \\dfrac{65\\pi}{16} > 4\\pi$ $\\checkmark$\n\n**[정답 확인]**\n\n$$n=0:\\; x=\\frac{\\pi}{16},\\quad \\sin\\!\\left(\\frac{\\pi}{4}\\right)=\\cos\\!\\left(\\frac{\\pi}{4}\\right)=\\frac{\\sqrt{2}}{2} \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\tan(4x) = 1$의 주기는 $\\dfrac{\\pi}{4}$이므로 $0$부터 $4\\pi$까지 $16$주기가 들어감을 먼저 파악하면 빠르게 개수를 확인할 수 있습니다.",
     "_type": "graph_period",
     "type": "그래프·주기",
@@ -2368,9 +2548,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0219",
     "problem": "예각 $\\alpha$에 대하여 $\\tan\\alpha=\\frac{1}{3}$일 때, $\\tan\\left(\\alpha+\\frac{\\pi}{4}\\right)$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 2,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 1,
     "explanation": "**[핵심 개념]**\n\n탄젠트의 덧셈 공식은 다음과 같습니다.\n\n$$\\tan(\\alpha+\\beta)=\\frac{\\tan\\alpha+\\tan\\beta}{1-\\tan\\alpha\\tan\\beta}$$\n\n$\\tan\\frac{\\pi}{4}=1$이므로 위 공식에 바로 대입하여 $\\tan\\left(\\alpha+\\frac{\\pi}{4}\\right)$를 구할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 덧셈 공식에 $\\tan\\alpha=\\frac{1}{3}$, $\\tan\\frac{\\pi}{4}=1$을 대입합니다.\n\n$$\\tan\\!\\left(\\alpha+\\frac{\\pi}{4}\\right)=\\frac{\\tan\\alpha+\\tan\\frac{\\pi}{4}}{1-\\tan\\alpha\\cdot\\tan\\frac{\\pi}{4}}=\\frac{\\dfrac{1}{3}+1}{1-\\dfrac{1}{3}\\cdot 1}$$\n\n**Step 2.** 분자와 분모를 각각 정리합니다.\n\n$$=\\frac{\\dfrac{4}{3}}{\\dfrac{2}{3}}=\\frac{4}{3}\\times\\frac{3}{2}=2$$\n\n**[정답 확인]**\n\n$\\tan\\alpha=\\frac{1}{3}$이면 예각 $\\alpha$는 $0$과 $\\frac{\\pi}{4}$ 사이의 각이므로 $\\alpha+\\frac{\\pi}{4}$는 $\\frac{\\pi}{4}$와 $\\frac{\\pi}{2}$ 사이에 놓입니다. 이 범위에서 탄젠트값 $2$는 $\\tan\\frac{\\pi}{4}=1$보다 크므로 부호와 크기 모두 타당합니다.\n\n**[핵심 포인트]**\n\n분모 $1-\\tan\\alpha\\tan\\beta$가 $0$이 되면 덧셈 공식을 사용할 수 없으므로, 대입 전에 분모가 $0$인지 반드시 확인하는 습관을 들이세요. $\\tan\\frac{\\pi}{4}=1$은 자주 등장하는 값이므로 암기해 두면 계산 속도가 빨라집니다.",
     "_type": "addition",
     "type": "덧셈정리",
@@ -2495,9 +2681,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0225",
     "problem": "$\\sin(\\alpha+\\beta)=\\frac{1}{2}$이고 $\\sin(\\alpha-\\beta)=\\frac{1}{3}$일 때, $\\frac{\\tan\\alpha}{\\tan\\beta}$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 5,
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n사인의 덧셈·차각 공식을 전개하면 다음과 같습니다.\n\n$$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$$\n$$\\sin(\\alpha-\\beta)=\\sin\\alpha\\cos\\beta-\\cos\\alpha\\sin\\beta$$\n\n두 식을 더하거나 빼면 $\\sin\\alpha\\cos\\beta$와 $\\cos\\alpha\\sin\\beta$를 분리할 수 있고, 이를 이용해 $\\dfrac{\\tan\\alpha}{\\tan\\beta}$를 구합니다.\n\n**[풀이]**\n\n**Step 1.** 두 조건식을 더하고 빼서 필요한 값을 구합니다.\n\n두 식을 더하면\n\n$$2\\sin\\alpha\\cos\\beta=\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6} \\quad\\Rightarrow\\quad \\sin\\alpha\\cos\\beta=\\frac{5}{12}$$\n\n두 식을 빼면\n\n$$2\\cos\\alpha\\sin\\beta=\\frac{1}{2}-\\frac{1}{3}=\\frac{1}{6} \\quad\\Rightarrow\\quad \\cos\\alpha\\sin\\beta=\\frac{1}{12}$$\n\n**Step 2.** $\\dfrac{\\tan\\alpha}{\\tan\\beta}$를 변환합니다. $\\tan\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}$, $\\tan\\beta=\\dfrac{\\sin\\beta}{\\cos\\beta}$이므로\n\n$$\\frac{\\tan\\alpha}{\\tan\\beta}=\\frac{\\sin\\alpha\\cos\\beta}{\\cos\\alpha\\sin\\beta}=\\frac{\\dfrac{5}{12}}{\\dfrac{1}{12}}=5$$\n\n**[정답 확인]**\n\n$\\sin\\alpha\\cos\\beta=\\dfrac{5}{12}$, $\\cos\\alpha\\sin\\beta=\\dfrac{1}{12}$의 비가 $5:1$이므로 $\\dfrac{\\tan\\alpha}{\\tan\\beta}=5$로 확인됩니다.\n\n**[핵심 포인트]**\n\n$\\dfrac{\\tan\\alpha}{\\tan\\beta}=\\dfrac{\\sin\\alpha\\cos\\beta}{\\cos\\alpha\\sin\\beta}$로 변환하는 것이 핵심입니다. 덧셈·차각 공식의 합과 차를 이용하면 개별 삼각함수 값을 구하지 않아도 됩니다.",
     "_type": "addition",
     "type": "덧셈정리",
@@ -2527,9 +2719,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0227",
     "problem": "예각 $\\alpha$, $\\beta$에 대하여 $\\cos\\alpha=\\frac{3}{5}$, $\\cos\\beta=\\frac{5}{13}$일 때, $65\\sin(\\alpha+\\beta)$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 56,
+    "choices": [
+      "48",
+      "52",
+      "54",
+      "56",
+      "60"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n사인의 덧셈 공식은 다음과 같습니다.\n\n$$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$$\n\n예각 조건에서 사인 값은 반드시 양수이므로, $\\cos\\alpha$로부터 $\\sin\\alpha$를 부호 걱정 없이 구할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $\\alpha$, $\\beta$가 예각이므로 $\\sin\\alpha>0$, $\\sin\\beta>0$입니다. 피타고라스 항등식으로 나머지 값을 구합니다.\n\n$$\\sin\\alpha=\\sqrt{1-\\left(\\frac{3}{5}\\right)^2}=\\sqrt{\\frac{16}{25}}=\\frac{4}{5}$$\n\n$$\\sin\\beta=\\sqrt{1-\\left(\\frac{5}{13}\\right)^2}=\\sqrt{\\frac{144}{169}}=\\frac{12}{13}$$\n\n**Step 2.** 덧셈 공식에 대입합니다.\n\n$$\\sin(\\alpha+\\beta)=\\frac{4}{5}\\cdot\\frac{5}{13}+\\frac{3}{5}\\cdot\\frac{12}{13}=\\frac{20}{65}+\\frac{36}{65}=\\frac{56}{65}$$\n\n**Step 3.** 최종 답을 계산합니다.\n\n$$65\\sin(\\alpha+\\beta)=65\\times\\frac{56}{65}=56$$\n\n**[정답 확인]**\n\n$\\dfrac{20}{65}+\\dfrac{36}{65}=\\dfrac{56}{65}$이고, $65\\times\\dfrac{56}{65}=56$으로 확인됩니다.\n\n**[핵심 포인트]**\n\n$3{-}4{-}5$ 직각삼각형과 $5{-}12{-}13$ 직각삼각형은 수능에서 자주 등장하는 피타고라스 쌍입니다. 미리 익혀 두면 계산 시간을 크게 줄일 수 있습니다.",
     "_type": "addition",
     "type": "덧셈정리",
@@ -2616,9 +2814,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0232",
     "problem": "예각 $\\alpha$, $\\beta$에 대하여 $\\sin\\alpha=\\frac{3}{5}$, $\\cos\\beta=\\frac{5}{13}$일 때, $\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)$의 값을 $\\frac{p}{q}$ ($p$, $q$는 서로소인 자연수)로 나타낼 때, $p+q$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 19,
+    "choices": [
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n사인 덧셈정리와 차각 공식을 전개하면 다음 항등식이 성립합니다.\n\n$$\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)=2\\sin\\alpha\\cos\\beta$$\n\n두 식을 각각 전개하여 더하면 $\\cos\\beta$와 $\\sin\\beta$ 항이 소거되어 계산이 간단해집니다.\n\n**[풀이]**\n\n**Step 1.** 항등식을 유도합니다.\n\n$$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$$\n\n$$\\sin(\\alpha-\\beta)=\\sin\\alpha\\cos\\beta-\\cos\\alpha\\sin\\beta$$\n\n두 식을 더하면 $\\cos\\alpha\\sin\\beta$ 항이 소거됩니다.\n\n$$\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)=2\\sin\\alpha\\cos\\beta$$\n\n**Step 2.** 주어진 값을 대입합니다.\n\n$$2\\sin\\alpha\\cos\\beta=2\\cdot\\frac{3}{5}\\cdot\\frac{5}{13}=\\frac{30}{65}=\\frac{6}{13}$$\n\n**Step 3.** $p+q$를 구합니다.\n\n$\\dfrac{6}{13}$에서 $\\gcd(6,13)=1$이므로 $p=6$, $q=13$이고,\n\n$$p+q=6+13=19$$\n\n**[정답 확인]**\n\n$$2\\cdot\\frac{3}{5}\\cdot\\frac{5}{13}=\\frac{2\\times3\\times5}{5\\times13}=\\frac{6}{13}, \\quad p+q=19$$\n\n**[핵심 포인트]**\n\n$\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)=2\\sin\\alpha\\cos\\beta$와 같은 합차 변환 결과를 미리 익혀 두면, 개별 덧셈정리를 두 번 전개하는 것보다 훨씬 빠르게 풀 수 있습니다.",
     "_type": "addition",
     "type": "덧셈정리",
@@ -2629,9 +2833,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0233",
     "problem": "예각 $\\alpha$, $\\beta$에 대하여 $\\sin\\alpha=\\frac{3}{5}$, $\\cos\\beta=\\frac{5}{13}$일 때, $65\\cos(\\alpha+\\beta)$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": -16,
+    "choices": [
+      "-20",
+      "-18",
+      "-16",
+      "-14",
+      "-12"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n삼각함수 덧셈 공식 $$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$$를 사용합니다. 각각의 $\\sin$, $\\cos$ 값을 먼저 구한 뒤 공식에 대입해야 하므로, 피타고라스 항등식 $\\sin^2\\theta+\\cos^2\\theta=1$이 함께 필요합니다.\n\n**[풀이]**\n\n**Step 1.** 나머지 삼각함수 값 구하기\n\n$\\alpha$가 예각이므로 $\\cos\\alpha>0$입니다.\n$$\\cos\\alpha=\\sqrt{1-\\sin^2\\alpha}=\\sqrt{1-\\frac{9}{25}}=\\sqrt{\\frac{16}{25}}=\\frac{4}{5}$$\n\n$\\beta$가 예각이므로 $\\sin\\beta>0$입니다.\n$$\\sin\\beta=\\sqrt{1-\\cos^2\\beta}=\\sqrt{1-\\frac{25}{169}}=\\sqrt{\\frac{144}{169}}=\\frac{12}{13}$$\n\n**Step 2.** 덧셈 공식 적용\n\n$$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta=\\frac{4}{5}\\cdot\\frac{5}{13}-\\frac{3}{5}\\cdot\\frac{12}{13}=\\frac{20}{65}-\\frac{36}{65}=-\\frac{16}{65}$$\n\n**Step 3.** 최종 계산\n\n$$65\\cos(\\alpha+\\beta)=65\\cdot\\left(-\\frac{16}{65}\\right)=-16$$\n\n**[정답 확인]**\n\n$$65\\times\\left(-\\frac{16}{65}\\right)=-16 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n예각 조건을 반드시 먼저 확인하여 $\\cos\\alpha$, $\\sin\\beta$의 부호를 양수로 결정한 뒤 계산해야 합니다. 부호를 틀리면 최종 답의 부호가 바뀌므로 각의 범위 확인을 습관화하세요.",
     "_type": "addition",
     "type": "덧셈정리",
@@ -2642,9 +2852,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0234",
     "problem": "$0<\\alpha<\\frac{\\pi}{2}$, $0<\\beta<\\frac{\\pi}{2}$이고 $\\sin\\alpha=\\frac{3}{5}$, $\\cos\\beta=\\frac{5}{13}$일 때, $\\sin(\\alpha+\\beta)+k\\cos(\\alpha-\\beta)=1$을 만족하는 양수 $k$에 대하여 $28k$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 1,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 0,
     "explanation": "**[핵심 개념]**\n\n덧셈 공식 $$\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta, \\quad \\cos(\\alpha-\\beta)=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta$$를 사용합니다. 두 식의 값을 각각 구한 뒤 주어진 방정식에 대입하여 $k$를 결정합니다.\n\n**[풀이]**\n\n**Step 1.** 나머지 삼각함수 값 구하기\n\n$0<\\alpha<\\frac{\\pi}{2}$이므로 $\\cos\\alpha=\\frac{4}{5}$, $0<\\beta<\\frac{\\pi}{2}$이므로 $\\sin\\beta=\\frac{12}{13}$입니다.\n\n**Step 2.** $\\sin(\\alpha+\\beta)$ 계산\n\n$$\\sin(\\alpha+\\beta)=\\frac{3}{5}\\cdot\\frac{5}{13}+\\frac{4}{5}\\cdot\\frac{12}{13}=\\frac{15}{65}+\\frac{48}{65}=\\frac{63}{65}$$\n\n**Step 3.** $\\cos(\\alpha-\\beta)$ 계산\n\n$$\\cos(\\alpha-\\beta)=\\frac{4}{5}\\cdot\\frac{5}{13}+\\frac{3}{5}\\cdot\\frac{12}{13}=\\frac{20}{65}+\\frac{36}{65}=\\frac{56}{65}$$\n\n**Step 4.** $k$ 결정 및 최종 계산\n\n$$\\frac{63}{65}+k\\cdot\\frac{56}{65}=1 \\implies 63+56k=65 \\implies 56k=2 \\implies k=\\frac{1}{28}$$\n\n$$28k=28\\cdot\\frac{1}{28}=1$$\n\n**[정답 확인]**\n\n$$\\frac{63}{65}+\\frac{1}{28}\\cdot\\frac{56}{65}=\\frac{63}{65}+\\frac{2}{65}=\\frac{65}{65}=1 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\sin(\\alpha+\\beta)$와 $\\cos(\\alpha-\\beta)$는 공식의 부호 구조가 다르므로 혼동하지 않도록 주의하세요. 계산 후 반드시 $k>0$ 조건을 만족하는지 확인하는 습관이 중요합니다.",
     "_type": "addition",
     "type": "덧셈정리",
@@ -2674,9 +2890,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0236",
     "problem": "두 실수 $\\alpha$, $\\beta$에 대하여 $\\cos(\\alpha+\\beta)=\\frac{3}{5}$, $\\cos(\\alpha-\\beta)=\\frac{5}{13}$일 때, $32\\tan\\alpha\\tan\\beta$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": -7,
+    "choices": [
+      "-10",
+      "-9",
+      "-8",
+      "-7",
+      "-6"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n덧셈 공식을 전개하면 $$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta, \\quad \\cos(\\alpha-\\beta)=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta$$이고, 두 식의 합과 차를 이용하면 $\\cos\\alpha\\cos\\beta$와 $\\sin\\alpha\\sin\\beta$를 각각 분리할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha\\cos\\beta$ 구하기\n\n두 식을 더하면 $\\sin\\alpha\\sin\\beta$ 항이 소거됩니다.\n\n$$\\cos(\\alpha+\\beta)+\\cos(\\alpha-\\beta)=2\\cos\\alpha\\cos\\beta$$\n\n$$\\frac{3}{5}+\\frac{5}{13}=\\frac{39}{65}+\\frac{25}{65}=\\frac{64}{65}$$\n\n$$\\therefore\\cos\\alpha\\cos\\beta=\\frac{32}{65}$$\n\n**Step 2.** $\\sin\\alpha\\sin\\beta$ 구하기\n\n두 식을 빼면 $\\cos\\alpha\\cos\\beta$ 항이 소거됩니다.\n\n$$\\cos(\\alpha-\\beta)-\\cos(\\alpha+\\beta)=2\\sin\\alpha\\sin\\beta$$\n\n$$\\frac{5}{13}-\\frac{3}{5}=\\frac{25}{65}-\\frac{39}{65}=-\\frac{14}{65}$$\n\n$$\\therefore\\sin\\alpha\\sin\\beta=-\\frac{7}{65}$$\n\n**Step 3.** 최종 계산\n\n$$\\tan\\alpha\\tan\\beta=\\frac{\\sin\\alpha\\sin\\beta}{\\cos\\alpha\\cos\\beta}=\\frac{-7/65}{32/65}=-\\frac{7}{32}$$\n\n$$32\\tan\\alpha\\tan\\beta=32\\cdot\\left(-\\frac{7}{32}\\right)=-7$$\n\n**[정답 확인]**\n\n$$32\\times\\left(-\\frac{7}{32}\\right)=-7 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\cos(\\alpha+\\beta)$와 $\\cos(\\alpha-\\beta)$의 합·차를 이용해 $\\cos\\alpha\\cos\\beta$와 $\\sin\\alpha\\sin\\beta$를 분리하는 전략은 $\\tan\\alpha\\tan\\beta$, $\\cos 2\\alpha$ 등을 구하는 문제에서 자주 활용되므로 반드시 익혀두세요.",
     "_type": "addition",
     "type": "덧셈정리",
@@ -2972,9 +3194,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0391",
     "problem": "$\\cos\\theta = \\frac{4}{5}$이고 $0 < \\theta < \\frac{\\pi}{2}$일 때, $25\\cos 2\\theta$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 7,
+    "choices": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n이중각 공식 $\\cos 2\\theta = 2\\cos^2\\theta - 1$을 사용합니다. $\\cos\\theta$가 주어진 경우 이 공식을 쓰면 $\\sin\\theta$를 별도로 구하지 않고 바로 계산할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 조건을 확인합니다.\n\n$\\cos\\theta = \\dfrac{4}{5}$, $0 < \\theta < \\dfrac{\\pi}{2}$ (1사분면)\n\n**Step 2.** $\\cos 2\\theta$ 공식에 대입합니다.\n\n$$\\cos^2\\theta = \\left(\\frac{4}{5}\\right)^2 = \\frac{16}{25}$$\n\n$$\\cos 2\\theta = 2\\cos^2\\theta - 1 = 2 \\cdot \\frac{16}{25} - 1 = \\frac{32}{25} - \\frac{25}{25} = \\frac{7}{25}$$\n\n**Step 3.** 최종 값을 계산합니다.\n\n$$25\\cos 2\\theta = 25 \\cdot \\frac{7}{25} = 7$$\n\n**[정답 확인]**\n\n$$25 \\times \\frac{7}{25} = 7 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\cos 2\\theta$를 구한 뒤 $25$를 곱하는 마지막 단계를 빠뜨리지 않도록 주의하고, 문제에서 요구하는 최종 식이 무엇인지 반드시 확인하는 습관을 갖는 것이 중요합니다.",
     "_type": "double_angle",
     "type": "배각·반각",
@@ -2985,9 +3213,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0393",
     "problem": "$\\sin\\theta\\cos\\theta = \\frac{1}{4}$일 때, $4\\sin 2\\theta$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 2,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 1,
     "explanation": "**[핵심 개념]**\n\n이중각 공식 $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$를 사용합니다. 조건이 $\\sin\\theta\\cos\\theta$의 곱으로 주어져 있으므로, 공식의 구조와 직접 연결됩니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 조건과 이중각 공식의 관계를 파악합니다.\n\n$\\sin\\theta\\cos\\theta = \\dfrac{1}{4}$이고, $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$이므로 $\\sin\\theta\\cos\\theta$에 $2$를 곱하면 $\\sin 2\\theta$가 됩니다.\n\n**Step 2.** $\\sin 2\\theta$를 구합니다.\n\n$$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2 \\cdot \\frac{1}{4} = \\frac{1}{2}$$\n\n**Step 3.** 최종 값을 계산합니다.\n\n$$4\\sin 2\\theta = 4 \\cdot \\frac{1}{2} = 2$$\n\n**[정답 확인]**\n\n$$4 \\times \\frac{1}{2} = 2 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$이므로 $\\sin\\theta\\cos\\theta$는 $\\dfrac{\\sin 2\\theta}{2}$와 같습니다. 이 관계를 역으로도 활용할 수 있으면 유사한 변형 문제에서 빠르게 풀이할 수 있습니다.",
     "_type": "double_angle",
     "type": "배각·반각",
@@ -3017,9 +3251,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0395",
     "problem": "$\\sin\\theta = \\frac{3}{5}$이고 $0 < \\theta < \\frac{\\pi}{2}$일 때, $25\\sin 2\\theta$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 24,
+    "choices": [
+      "20",
+      "22",
+      "24",
+      "26",
+      "28"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n배각 공식 $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$를 사용합니다. $\\sin\\theta$만 주어졌을 때, 피타고라스 항등식 $\\sin^2\\theta + \\cos^2\\theta = 1$로 $\\cos\\theta$를 먼저 구한 뒤 대입하는 것이 핵심입니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos\\theta$를 구합니다. $0 < \\theta < \\dfrac{\\pi}{2}$이므로 $\\cos\\theta > 0$입니다.\n\n$$\\cos\\theta = \\sqrt{1 - \\sin^2\\theta} = \\sqrt{1 - \\frac{9}{25}} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5}$$\n\n**Step 2.** 배각 공식에 대입하여 $\\sin 2\\theta$를 계산합니다.\n\n$$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2 \\cdot \\frac{3}{5} \\cdot \\frac{4}{5} = \\frac{24}{25}$$\n\n**Step 3.** 문제에서 요구하는 값을 계산합니다.\n\n$$25\\sin 2\\theta = 25 \\times \\frac{24}{25} = 24$$\n\n**[정답 확인]**\n\n$$25 \\times \\frac{24}{25} = 24 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\cos\\theta$의 부호는 반드시 주어진 범위로 결정해야 하며, $0 < \\theta < \\dfrac{\\pi}{2}$이면 $\\cos\\theta > 0$임을 놓치지 마세요.",
     "_type": "double_angle",
     "type": "배각·반각",
@@ -3182,9 +3422,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0241",
     "problem": "$0 < \\alpha < \\frac{\\pi}{2}$이고 $\\sin\\alpha = \\frac{5}{13}$일 때, $169\\sin 2\\alpha$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 120,
+    "choices": [
+      "60",
+      "90",
+      "120",
+      "130",
+      "150"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n배각 공식 $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$를 사용합니다. $\\sin\\alpha$만 주어졌으므로, 먼저 피타고라스 항등식으로 $\\cos\\alpha$를 구한 뒤 대입합니다.\n\n$$\\sin^2\\alpha + \\cos^2\\alpha = 1$$\n\n**[풀이]**\n\n**Step 1.** $\\cos\\alpha$를 구합니다.\n\n$0 < \\alpha < \\frac{\\pi}{2}$이면 제1사분면이므로 $\\cos\\alpha > 0$입니다.\n\n$$\\cos^2\\alpha = 1 - \\sin^2\\alpha = 1 - \\frac{25}{169} = \\frac{144}{169}$$\n\n$$\\cos\\alpha = \\frac{12}{13}$$\n\n**Step 2.** 배각 공식으로 $\\sin 2\\alpha$를 구합니다.\n\n$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha = 2 \\cdot \\frac{5}{13} \\cdot \\frac{12}{13} = \\frac{120}{169}$$\n\n**Step 3.** 최종 값을 계산합니다.\n\n$$169\\sin 2\\alpha = 169 \\cdot \\frac{120}{169} = 120$$\n\n**[정답 확인]**\n\n피타고라스 정리로 검산합니다.\n\n$$5^2 + 12^2 = 25 + 144 = 169 = 13^2 \\quad \\checkmark$$\n\n$$2 \\times 5 \\times 12 = 120 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$169\\sin 2\\alpha$처럼 계수가 붙은 형태는 $\\sin 2\\alpha$를 분수로 구한 뒤 분모를 소거하는 구조임을 미리 파악하면 계산 실수를 줄일 수 있습니다.",
     "_type": "double_half",
     "type": "배각·반각",
@@ -3252,9 +3498,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0397",
     "problem": "$\\tan\\theta = \\frac{3}{4}$이고 $0 < \\theta < \\frac{\\pi}{2}$일 때, $25(\\sin 2\\theta + \\cos 2\\theta)$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 31,
+    "choices": [
+      "7",
+      "17",
+      "24",
+      "31",
+      "37"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n배각 공식 $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$, $\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta$를 사용합니다. $\\tan\\theta = \\frac{3}{4}$는 $3:4:5$ 직각삼각형을 연상시켜 $\\sin\\theta$, $\\cos\\theta$를 바로 구할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $\\sin\\theta$와 $\\cos\\theta$를 구합니다.\n\n$\\tan\\theta = \\frac{3}{4}$이고 $0 < \\theta < \\frac{\\pi}{2}$이므로, $3:4:5$ 직각삼각형에서\n\n$$\\sin\\theta = \\frac{3}{5}, \\quad \\cos\\theta = \\frac{4}{5}$$\n\n**Step 2.** $\\sin 2\\theta$를 구합니다.\n\n$$\\sin 2\\theta = 2 \\cdot \\frac{3}{5} \\cdot \\frac{4}{5} = \\frac{24}{25}$$\n\n**Step 3.** $\\cos 2\\theta$를 구합니다.\n\n$$\\cos 2\\theta = \\cos^2\\theta - \\sin^2\\theta = \\frac{16}{25} - \\frac{9}{25} = \\frac{7}{25}$$\n\n**Step 4.** 최종 값을 계산합니다.\n\n$$\\sin 2\\theta + \\cos 2\\theta = \\frac{24}{25} + \\frac{7}{25} = \\frac{31}{25}$$\n\n$$25(\\sin 2\\theta + \\cos 2\\theta) = 25 \\cdot \\frac{31}{25} = 31$$\n\n**[정답 확인]**\n\n$3^2 + 4^2 = 9 + 16 = 25 = 5^2$으로 직각삼각형 성립을 확인합니다. $\\checkmark$\n\n$$2 \\times 3 \\times 4 = 24, \\quad 4^2 - 3^2 = 7, \\quad 24 + 7 = 31 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\tan\\theta$가 정수비로 주어지면 피타고라스 수를 활용하여 $\\sin\\theta$, $\\cos\\theta$를 즉시 쓸 수 있습니다. $25(\\cdots)$ 형태의 계수는 분모 $25$를 소거하기 위한 장치임을 미리 파악하면 풀이 방향이 명확해집니다.",
     "_type": "double_angle",
     "type": "배각·반각",
@@ -3303,9 +3555,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0245",
     "problem": "$\\pi < \\alpha < \\frac{5\\pi}{4}$이고 $\\sin\\alpha\\cos\\alpha = \\frac{12}{25}$일 때, $25\\cos 2\\alpha$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 7,
+    "choices": [
+      "-25",
+      "-7",
+      "7",
+      "14",
+      "25"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n배각 공식과 피타고라스 항등식을 이용합니다.\n\n$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha, \\qquad \\sin^2 2\\alpha + \\cos^2 2\\alpha = 1$$\n\n$\\sin\\alpha\\cos\\alpha$가 주어지면 $\\sin 2\\alpha$를 즉시 구할 수 있고, 피타고라스 항등식으로 $\\cos 2\\alpha$의 절댓값을 구한 뒤 주어진 각도 범위로 부호를 결정합니다.\n\n**[풀이]**\n\n**Step 1.** $\\sin 2\\alpha$를 구합니다.\n\n$$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha = 2 \\times \\frac{12}{25} = \\frac{24}{25}$$\n\n**Step 2.** $\\cos^2 2\\alpha$를 구합니다.\n\n$$\\cos^2 2\\alpha = 1 - \\sin^2 2\\alpha = 1 - \\frac{576}{625} = \\frac{49}{625}$$\n\n$$\\cos 2\\alpha = \\pm\\frac{7}{25}$$\n\n**Step 3.** $\\cos 2\\alpha$의 부호를 결정합니다.\n\n$\\pi < \\alpha < \\dfrac{5\\pi}{4}$이면 $2\\alpha \\in \\left(2\\pi,\\, \\dfrac{5\\pi}{2}\\right)$이고,\n\n$$2\\alpha - 2\\pi \\in \\left(0,\\, \\frac{\\pi}{2}\\right)$$\n\n이 구간은 제1사분면이므로 $\\cos(2\\alpha - 2\\pi) > 0$, 즉\n\n$$\\cos 2\\alpha = \\frac{7}{25}$$\n\n**Step 4.** 최종 답을 계산합니다.\n\n$$25\\cos 2\\alpha = 25 \\times \\frac{7}{25} = 7$$\n\n**[정답 확인]**\n\n$\\sin\\alpha = -\\dfrac{3}{5}$, $\\cos\\alpha = -\\dfrac{4}{5}$로 놓으면\n\n$$\\sin\\alpha\\cos\\alpha = \\left(-\\frac{3}{5}\\right)\\!\\left(-\\frac{4}{5}\\right) = \\frac{12}{25} \\checkmark$$\n\n$$\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha = \\frac{16}{25} - \\frac{9}{25} = \\frac{7}{25} \\checkmark$$\n\n**[핵심 포인트]**\n\n$2\\alpha$의 범위가 $2\\pi$를 초과하면 $2\\alpha - 2\\pi$로 옮겨 사분면을 판단해야 합니다. $2\\alpha$ 그대로 사분면을 읽으려 하면 범위 판단에서 혼동이 생기므로 주의하세요.",
     "_type": "double_half",
     "type": "배각·반각",
@@ -3582,9 +3840,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0297",
     "problem": "$0 \\le x \\le \\frac{\\pi}{2}$에서 함수 $f(x) = \\sqrt{3}\\sin x + \\cos x$의 최댓값을 $M$, 최솟값을 $m$이라 할 때, $3M + m$의 값을 구하시오. [3점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 7,
+    "choices": [
+      "3",
+      "5",
+      "7",
+      "8",
+      "10"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n합성 공식 $a\\sin x + b\\cos x = R\\sin(x + \\phi)$를 적용한 뒤, **정의역이 제한된 경우**에는 합성 변수 $x + \\phi$의 범위를 구하고, 그 범위에서 $\\sin$이 실제로 도달하는 최댓값과 최솟값을 별도로 확인해야 합니다.\n\n**[풀이]**\n\n**Step 1.** 삼각함수를 합성합니다. $a = \\sqrt{3}$, $b = 1$이므로\n\n$$R = \\sqrt{3 + 1} = 2, \\quad \\cos\\phi = \\frac{\\sqrt{3}}{2},\\quad \\sin\\phi = \\frac{1}{2} \\implies \\phi = \\frac{\\pi}{6}$$\n\n$$f(x) = 2\\sin\\!\\left(x + \\frac{\\pi}{6}\\right)$$\n\n**Step 2.** $x + \\dfrac{\\pi}{6}$의 범위를 구합니다. $0 \\le x \\le \\dfrac{\\pi}{2}$이므로\n\n$$\\frac{\\pi}{6} \\le x + \\frac{\\pi}{6} \\le \\frac{2\\pi}{3}$$\n\n**Step 3.** 구간 $\\left[\\dfrac{\\pi}{6},\\, \\dfrac{2\\pi}{3}\\right]$에서 $\\sin$의 최댓값과 최솟값을 찾습니다. $\\sin$은 $\\dfrac{\\pi}{2}$에서 최대이고, 이 값은 구간 안에 있습니다.\n\n- 최댓값: $\\sin\\dfrac{\\pi}{2} = 1$ → $M = 2 \\times 1 = 2$\n- 최솟값: 양 끝에서 $\\sin\\dfrac{\\pi}{6} = \\dfrac{1}{2}$, $\\sin\\dfrac{2\\pi}{3} = \\dfrac{\\sqrt{3}}{2}$ 중 더 작은 값 → $m = 2 \\times \\dfrac{1}{2} = 1$\n\n**Step 4.** 구하는 값을 계산합니다.\n\n$$3M + m = 3 \\times 2 + 1 = 7$$\n\n**[정답 확인]**\n\n$$x = \\frac{\\pi}{3}: \\quad f\\!\\left(\\frac{\\pi}{3}\\right) = 2\\sin\\frac{\\pi}{2} = 2 = M \\quad \\checkmark$$\n\n$$x = 0: \\quad f(0) = 2\\sin\\frac{\\pi}{6} = 2 \\times \\frac{1}{2} = 1 = m \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n정의역이 제한된 문제에서는 합성 후 변수의 범위를 먼저 구하고, 그 범위 안에 $\\dfrac{\\pi}{2}$가 포함되는지 반드시 확인한 뒤 최댓값을 결정해야 합니다.",
     "_type": "synthesis",
     "type": "삼각함수 합성",
@@ -3614,9 +3878,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0299",
     "problem": "양의 실수 $a$에 대하여 함수 $f(x) = a\\sin x + \\cos x$가 있다. $0 \\le x \\le \\pi$에서 부등식 $f(x) \\ge 1$의 해의 범위의 길이가 $\\frac{2\\pi}{3}$일 때, $a^2 + 6$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 9,
+    "choices": [
+      "3",
+      "5",
+      "7",
+      "9",
+      "11"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n$a\\sin x + \\cos x$를 합성하면 $\\sqrt{a^2+1}\\sin(x+\\varphi)$ 형태로 변환합니다. 단, $\\cos\\varphi = \\dfrac{a}{\\sqrt{a^2+1}}$, $\\sin\\varphi = \\dfrac{1}{\\sqrt{a^2+1}}$\n\n\n**[풀이]**\n\n**Step 1.** 삼각함수 합성\n\n$$f(x) = \\sqrt{a^2+1}\\sin(x+\\varphi), \\quad \\tan\\varphi = \\frac{1}{a}\\ (0 < \\varphi < \\frac{\\pi}{2})$$\n\n**Step 2.** 부등식 변환\n\n$$\\sqrt{a^2+1}\\sin(x+\\varphi) \\ge 1 \\implies \\sin(x+\\varphi) \\ge \\frac{1}{\\sqrt{a^2+1}}$$\n\n$t = x + \\varphi$로 치환하면 $x \\in [0,\\pi]$이므로 $t \\in [\\varphi,\\ \\pi+\\varphi]$\n\n**Step 3.** 해의 범위 길이 조건 적용\n\n$\\sin t = \\dfrac{1}{\\sqrt{a^2+1}}$의 해를 $t = \\alpha$라 하면 ($0 < \\alpha < \\frac{\\pi}{2}$), 구간 $[\\varphi, \\pi+\\varphi]$에서 $\\sin t \\ge \\dfrac{1}{\\sqrt{a^2+1}}$의 해의 길이는 $(\\pi - 2\\alpha)$입니다.\n\n단, 여기서 $\\sin\\varphi = \\dfrac{1}{\\sqrt{a^2+1}}$이므로 $\\alpha = \\varphi$\n\n따라서 해의 길이 $= \\pi - 2\\varphi = \\dfrac{2\\pi}{3}$\n\n$$2\\varphi = \\frac{\\pi}{3} \\implies \\varphi = \\frac{\\pi}{6}$$\n\n**Step 4.** $a$ 값 계산\n\n$$\\tan\\varphi = \\tan\\frac{\\pi}{6} = \\frac{1}{\\sqrt{3}} = \\frac{1}{a} \\implies a = \\sqrt{3}$$\n\n$$a^2 + 6 = 3 + 6 = 9$$\n\n\n**[정답 확인]**\n\n$a=\\sqrt{3}$이면 $f(x)=2\\sin\\!\\left(x+\\frac{\\pi}{6}\\right)$, $f(x)\\ge1$의 해는 $\\frac{\\pi}{6}\\le t \\le \\frac{5\\pi}{6}$, 즉 $0\\le x\\le\\frac{2\\pi}{3}$로 길이가 $\\dfrac{2\\pi}{3}$. 조건 성립.\n\n\n**[핵심 포인트]**\n\n$\\sin\\varphi = \\dfrac{1}{\\sqrt{a^2+1}}$임을 인식하면, 경계값 $\\alpha$와 $\\varphi$가 일치하여 계산이 단순해집니다. 합성 후 $\\varphi$의 의미를 정확히 파악하는 것이 핵심입니다.",
     "_type": "synthesis",
     "type": "삼각함수 합성",
@@ -3627,9 +3897,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0300",
     "problem": "함수 $f(x) = (\\sqrt{3}\\sin x + \\cos x)^2 + 2\\sqrt{3}\\sin x + 2\\cos x$의 최댓값을 $M$이라 할 때, $2M$의 값을 구하시오. [4점]",
-    "choices": [],
-    "answerType": "short",
-    "answer": 16,
+    "choices": [
+      "8",
+      "12",
+      "16",
+      "18",
+      "24"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n삼각함수 합성 공식 $a\\sin x + b\\cos x = \\sqrt{a^2+b^2}\\sin(x+\\phi)$를 이용하면 복잡한 식을 하나의 변수로 치환하여 이차함수의 최댓값 문제로 변환할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $g(x) = \\sqrt{3}\\sin x + \\cos x$로 치환합니다.\n\n$f(x)$의 구조를 살펴보면 $2\\sqrt{3}\\sin x + 2\\cos x = 2g(x)$이므로, 전체 식을 $g(x)$로 나타낼 수 있습니다.\n\n$$f(x) = [g(x)]^2 + 2g(x)$$\n\n**Step 2.** $g(x)$를 합성하여 치환 범위를 구합니다.\n\n$$g(x) = \\sqrt{3}\\sin x + \\cos x = 2\\sin\\!\\left(x + \\frac{\\pi}{6}\\right)$$\n\n따라서 $t = g(x)$로 놓으면 $-2 \\leq t \\leq 2$입니다.\n\n**Step 3.** $t$에 대한 이차함수의 최댓값을 구합니다.\n\n$$h(t) = t^2 + 2t = (t+1)^2 - 1$$\n\n꼭짓점이 $t = -1$인 아래로 볼록한 포물선이므로, $-2 \\leq t \\leq 2$에서 최댓값은 양 끝점 중 꼭짓점에서 더 먼 쪽인 $t = 2$에서 나타납니다.\n\n$$h(2) = (2+1)^2 - 1 = 9 - 1 = 8$$\n\n따라서 $M = 8$입니다.\n\n**Step 4.** $2M$을 계산합니다.\n\n$$2M = 2 \\times 8 = 16$$\n\n**[정답 확인]**\n\n$t = 2$일 때 $x = \\dfrac{\\pi}{3}$이므로 대입하면,\n\n$$f\\!\\left(\\frac{\\pi}{3}\\right) = \\left(\\frac{3}{2} + \\frac{1}{2}\\right)^2 + 2\\sqrt{3}\\cdot\\frac{\\sqrt{3}}{2} + 2\\cdot\\frac{1}{2} = 4 + 3 + 1 = 8 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$h(t) = (t+1)^2 - 1$은 아래로 볼록하므로 최댓값은 반드시 구간의 끝점에서 발생합니다. 꼭짓점 $t = -1$에서의 값 $h(-1) = -1$을 최솟값으로 혼동하지 않도록 주의하세요.",
     "_type": "synthesis",
     "type": "삼각함수 합성",
@@ -3906,9 +4182,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0379",
     "problem": "$0 \\le \\theta < 3\\pi$에서 방정식 $\\tan\\theta = \\sqrt{3}$의 모든 해의 개수를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 3,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\tan\\theta = k$의 일반해는 $$\\theta = \\alpha + n\\pi \\quad (n \\text{은 정수})$$이며, $\\tan$ 함수의 주기가 $\\pi$임을 이용해 주어진 구간 안의 모든 해를 나열합니다.\n\n**[풀이]**\n\n**Step 1.** $\\tan\\theta = \\sqrt{3}$의 기본 해를 구합니다.\n\n특수각에서 $\\tan\\dfrac{\\pi}{3} = \\sqrt{3}$이므로, 기본 해는 $\\theta = \\dfrac{\\pi}{3}$입니다.\n\n**Step 2.** 일반해를 세웁니다.\n\n$$\\theta = \\frac{\\pi}{3} + n\\pi \\quad (n \\text{은 정수})$$\n\n**Step 3.** $0 \\le \\theta < 3\\pi$를 만족하는 $n$의 값을 찾습니다.\n\n- $n=0$: $\\theta = \\dfrac{\\pi}{3}$ → 해당\n- $n=1$: $\\theta = \\dfrac{\\pi}{3} + \\pi = \\dfrac{4\\pi}{3}$ → 해당\n- $n=2$: $\\theta = \\dfrac{\\pi}{3} + 2\\pi = \\dfrac{7\\pi}{3}$ → 해당\n- $n=3$: $\\theta = \\dfrac{\\pi}{3} + 3\\pi = \\dfrac{10\\pi}{3} > 3\\pi$ → 제외\n\n따라서 해의 개수는 $3$입니다.\n\n**[정답 확인]**\n\n$$\\tan\\frac{\\pi}{3} = \\sqrt{3},\\quad \\tan\\frac{4\\pi}{3} = \\sqrt{3},\\quad \\tan\\frac{7\\pi}{3} = \\sqrt{3} \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\tan$ 함수는 주기가 $\\pi$이므로, 구간의 길이를 $\\pi$로 나누면 해의 개수를 빠르게 가늠할 수 있습니다. $[0, 3\\pi)$의 길이는 $3\\pi$이므로 최대 $3$개임을 미리 예상할 수 있습니다.",
     "_type": "equation",
     "type": "삼각방정식",
@@ -3938,9 +4220,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0381",
     "problem": "$0 \\le \\theta < 2\\pi$에서 방정식 $2\\sin^2\\theta = 1$의 모든 해의 개수를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 4,
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\sin^2\\theta = k$ 형태는 $$\\sin\\theta = \\pm\\sqrt{k}$$ 로 변환하여 풉니다. $0 \\le \\theta < 2\\pi$에서 $\\sin\\theta$의 양수 해와 음수 해가 각각 2개씩 존재함을 이용합니다.\n\n**[풀이]**\n\n**Step 1.** 방정식을 $\\sin\\theta$에 대한 식으로 변환합니다.\n\n$$2\\sin^2\\theta = 1 \\implies \\sin^2\\theta = \\frac{1}{2} \\implies \\sin\\theta = \\pm\\frac{\\sqrt{2}}{2}$$\n\n**Step 2.** $\\sin\\theta = \\dfrac{\\sqrt{2}}{2}$의 해를 구합니다.\n\n$0 \\le \\theta < 2\\pi$에서 제1, 2사분면에 해가 존재합니다.\n\n$$\\theta = \\frac{\\pi}{4}, \\quad \\theta = \\pi - \\frac{\\pi}{4} = \\frac{3\\pi}{4}$$\n\n**Step 3.** $\\sin\\theta = -\\dfrac{\\sqrt{2}}{2}$의 해를 구합니다.\n\n$0 \\le \\theta < 2\\pi$에서 제3, 4사분면에 해가 존재합니다.\n\n$$\\theta = \\pi + \\frac{\\pi}{4} = \\frac{5\\pi}{4}, \\quad \\theta = 2\\pi - \\frac{\\pi}{4} = \\frac{7\\pi}{4}$$\n\n**Step 4.** 해의 개수를 셉니다.\n\n$$\\frac{\\pi}{4},\\quad \\frac{3\\pi}{4},\\quad \\frac{5\\pi}{4},\\quad \\frac{7\\pi}{4} \\implies \\text{총 } 4\\text{개}$$\n\n**[정답 확인]**\n\n$$2\\sin^2\\frac{\\pi}{4} = 2 \\cdot \\frac{1}{2} = 1 \\quad \\checkmark, \\qquad 2\\sin^2\\frac{5\\pi}{4} = 2 \\cdot \\frac{1}{2} = 1 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\sin^2\\theta = k$ 꼴에서 $\\pm$ 부호를 빠뜨리면 해의 절반을 놓칩니다. 반드시 양수와 음수 경우를 모두 나누어 확인하는 습관을 들이세요.",
     "_type": "equation",
     "type": "삼각방정식",
@@ -3970,9 +4258,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0383",
     "problem": "$0 \\le \\theta < 2\\pi$에서 방정식 $\\sin 3\\theta = 0$의 모든 해의 개수를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 6,
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\sin\\theta = 0$의 일반해는 $\\theta = k\\pi$ ($k$는 정수)입니다. 이를 이용하면 $\\sin(n\\theta) = 0$의 일반해는 $n\\theta = k\\pi$, 즉 $\\theta = \\dfrac{k\\pi}{n}$이며, 주어진 구간에 속하는 정수 $k$의 개수가 곧 해의 개수가 됩니다.\n\n**[풀이]**\n\n**Step 1.** 일반해를 구합니다.\n\n$\\sin 3\\theta = 0$이므로 $3\\theta = k\\pi$ ($k$는 정수), 즉\n\n$$\\theta = \\frac{k\\pi}{3}$$\n\n**Step 2.** $0 \\le \\theta < 2\\pi$ 조건에 대입하여 $k$의 범위를 구합니다.\n\n$$0 \\le \\frac{k\\pi}{3} < 2\\pi \\implies 0 \\le k < 6$$\n\n따라서 $k = 0, 1, 2, 3, 4, 5$로 총 6개의 정수값이 존재합니다.\n\n**Step 3.** 각 $k$에 대응하는 $\\theta$를 나열합니다.\n\n$$\\theta = 0,\\; \\frac{\\pi}{3},\\; \\frac{2\\pi}{3},\\; \\pi,\\; \\frac{4\\pi}{3},\\; \\frac{5\\pi}{3}$$\n\n모두 $[0, 2\\pi)$ 안에 속하며, 서로 다른 값입니다.\n\n**[정답 확인]**\n\n$\\theta = \\dfrac{5\\pi}{3}$을 대입하면 $3\\theta = 5\\pi$이고, $\\sin 5\\pi = \\sin(\\pi) = 0$ \n\n가장 마지막 후보인 $k = 6$이면 $\\theta = 2\\pi$로 구간에 포함되지 않으므로 제외됩니다. \n\n**[정답]**: $6$\n\n**[핵심 포인트]**\n\n$\\sin(n\\theta) = 0$에서 해의 개수는 $[0, 2\\pi)$ 구간의 길이 $2\\pi$를 주기 $\\dfrac{\\pi}{n}$으로 나눈 값인 $2n$개임을 공식처럼 기억해 두면 빠르게 풀 수 있습니다. 단, 구간이 열린 구간인지 닫힌 구간인지에 따라 경계값 포함 여부를 반드시 확인해야 합니다.",
     "_type": "equation",
     "type": "삼각방정식",
@@ -4059,9 +4353,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0251",
     "problem": "$0 \\leq x < 2\\pi$에서 방정식 $\\sin 2x = \\frac{\\sqrt{3}}{2}$의 서로 다른 해의 개수를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 4,
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\sin\\theta = k$의 일반해는 한 주기 $[0, 2\\pi)$에서 두 개의 해를 가지며, $x$의 범위로부터 $2x$의 범위를 먼저 설정하는 것이 핵심입니다.\n\n$$\\sin\\theta = \\frac{\\sqrt{3}}{2} \\Rightarrow \\theta = \\frac{\\pi}{3}, \\quad \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3} \\quad (0 \\leq \\theta < 2\\pi)$$\n\n**[풀이]**\n\n**Step 1.** 범위 설정\n\n$0 \\leq x < 2\\pi$이므로 $2x$의 범위는 다음과 같습니다.\n\n$$0 \\leq 2x < 4\\pi$$\n\n$2x$를 하나의 변수로 보고, 이 범위에서 해를 구합니다.\n\n**Step 2.** $\\sin(2x) = \\dfrac{\\sqrt{3}}{2}$의 해 열거\n\n$[0, 4\\pi)$에서 $\\sin\\theta = \\dfrac{\\sqrt{3}}{2}$의 기본각은 $\\dfrac{\\pi}{3}$이므로, 한 주기마다 두 개씩 총 네 개의 해가 존재합니다.\n\n$$2x = \\frac{\\pi}{3},\\quad \\frac{2\\pi}{3},\\quad 2\\pi+\\frac{\\pi}{3}=\\frac{7\\pi}{3},\\quad 2\\pi+\\frac{2\\pi}{3}=\\frac{8\\pi}{3}$$\n\n**Step 3.** $x$로 환원\n\n각 값을 2로 나눕니다.\n\n$$x = \\frac{\\pi}{6},\\quad \\frac{\\pi}{3},\\quad \\frac{7\\pi}{6},\\quad \\frac{4\\pi}{3}$$\n\n네 값 모두 $[0, 2\\pi)$ 안에 있으므로 해의 개수는 **4**입니다.\n\n**[정답 확인]**\n\n$$\\sin\\!\\left(2 \\cdot \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2} \\checkmark$$\n\n$$\\sin\\!\\left(2 \\cdot \\frac{7\\pi}{6}\\right) = \\sin\\frac{7\\pi}{3} = \\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2} \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\sin 2x$의 주기는 $\\pi$이므로 $[0, 2\\pi)$에서 주기가 두 번 반복되어 해가 최대 4개까지 나올 수 있습니다. $2x$의 범위를 $[0, 4\\pi)$로 올바르게 설정하지 않으면 해를 2개만 구하는 실수를 범하기 쉽습니다.",
     "_type": "equation",
     "type": "삼각방정식",
@@ -4110,9 +4410,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0254",
     "problem": "$0 \\leq x < 2\\pi$에서 방정식 $\\sin 3x = 0$의 서로 다른 해의 개수를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 6,
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\sin\\theta = 0$의 해는 $\\theta = k\\pi$ ($k$는 정수)이므로,\n\n$$\\sin 3x = 0 \\implies 3x = k\\pi \\implies x = \\frac{k\\pi}{3}$$\n\n$x$의 범위로부터 $3x$의 범위를 설정한 뒤, 범위 안에 들어가는 정수 $k$의 개수를 셉니다.\n\n**[풀이]**\n\n**Step 1.** 범위 설정\n\n$0 \\leq x < 2\\pi$이므로 $3x$의 범위는 다음과 같습니다.\n\n$$0 \\leq 3x < 6\\pi$$\n\n**Step 2.** $\\sin\\theta = 0$의 해 열거\n\n$[0, 6\\pi)$에서 $\\sin\\theta = 0$이 되는 $\\theta$는 $\\theta = k\\pi$이고, 가능한 정수 $k$는 $0, 1, 2, 3, 4, 5$입니다. ($\\theta = 6\\pi$는 범위 밖)\n\n$$3x = 0,\\; \\pi,\\; 2\\pi,\\; 3\\pi,\\; 4\\pi,\\; 5\\pi$$\n\n**Step 3.** $x$로 환원\n\n$$x = 0,\\; \\frac{\\pi}{3},\\; \\frac{2\\pi}{3},\\; \\pi,\\; \\frac{4\\pi}{3},\\; \\frac{5\\pi}{3}$$\n\n여섯 값 모두 $[0, 2\\pi)$ 안에 있으므로 해의 개수는 **6**입니다.\n\n**[정답 확인]**\n\n$$\\sin\\!\\left(3 \\cdot \\frac{\\pi}{3}\\right) = \\sin\\pi = 0 \\checkmark, \\quad \\sin\\!\\left(3 \\cdot \\frac{5\\pi}{3}\\right) = \\sin 5\\pi = 0 \\checkmark$$\n\n**[핵심 포인트]**\n\n$3x < 6\\pi$이므로 $\\theta = 6\\pi$는 포함되지 않음에 주의하세요. 범위의 등호 조건을 꼼꼼히 확인하지 않으면 해의 개수를 7개로 잘못 세는 실수가 생깁니다.",
     "_type": "equation",
     "type": "삼각방정식",
@@ -4199,9 +4505,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0386",
     "problem": "$0 \\le \\theta < 2\\pi$에서 방정식 $\\cos 2\\theta + 3\\sin\\theta = 2$의 모든 해의 개수를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 3,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$\\cos 2\\theta = 1 - 2\\sin^2\\theta$를 이용하면 $\\sin\\theta$ 하나의 변수로 정리되어 인수분해로 풀 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $\\cos 2\\theta = 1 - 2\\sin^2\\theta$를 대입하여 $\\sin\\theta$에 대한 식으로 변환합니다.\n\n$$(1 - 2\\sin^2\\theta) + 3\\sin\\theta = 2$$\n\n$$2\\sin^2\\theta - 3\\sin\\theta + 1 = 0$$\n\n**Step 2.** 인수분해합니다.\n\n$$(2\\sin\\theta - 1)(\\sin\\theta - 1) = 0$$\n\n$$\\sin\\theta = \\frac{1}{2} \\quad \\text{또는} \\quad \\sin\\theta = 1$$\n\n**Step 3.** $0 \\leq \\theta < 2\\pi$ 범위에서 각 경우의 해를 구합니다.\n\n- $\\sin\\theta = \\dfrac{1}{2}$: $\\theta = \\dfrac{\\pi}{6},\\ \\dfrac{5\\pi}{6}$ (2개)\n- $\\sin\\theta = 1$: $\\theta = \\dfrac{\\pi}{2}$ (1개)\n\n따라서 해의 총 개수는 $3$개입니다.\n\n**[정답 확인]**\n\n$$\\theta = \\frac{\\pi}{2}: \\quad \\cos\\pi + 3\\sin\\frac{\\pi}{2} = -1 + 3 = 2 \\checkmark$$\n\n$$\\theta = \\frac{\\pi}{6}: \\quad \\cos\\frac{\\pi}{3} + 3\\sin\\frac{\\pi}{6} = \\frac{1}{2} + \\frac{3}{2} = 2 \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\cos 2\\theta$를 $\\sin\\theta$로 바꿀 때 $1 - 2\\sin^2\\theta$를 사용하는지, $2\\cos^2\\theta - 1$을 사용하는지는 나머지 항에 어떤 삼각함수가 있는지를 보고 결정해야 합니다.",
     "_type": "equation",
     "type": "삼각방정식",
@@ -4231,9 +4543,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0388",
     "problem": "$0 \\le \\theta < 2\\pi$에서 방정식 $|\\sin 2\\theta| = \\frac{\\sqrt{2}}{2}$의 모든 해의 개수를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 8,
+    "choices": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n절댓값 방정식 $|\\sin 2\\theta| = \\frac{\\sqrt{2}}{2}$는 $\\sin 2\\theta = \\frac{\\sqrt{2}}{2}$ 또는 $\\sin 2\\theta = -\\frac{\\sqrt{2}}{2}$로 분리되며, 치환을 통해 확장된 범위에서 해를 셉니다.\n\n**[풀이]**\n\n**Step 1.** $t = 2\\theta$로 치환합니다. $0 \\le \\theta < 2\\pi$이므로 $0 \\le t < 4\\pi$입니다. 각도를 두 배로 늘리면 범위도 두 배가 된다는 점을 반드시 확인합니다.\n\n**Step 2.** $\\sin t = \\frac{\\sqrt{2}}{2}$의 해를 구합니다. 기본각이 $\\frac{\\pi}{4}$이므로 $0 \\le t < 4\\pi$ 범위에서\n\n$$t = \\frac{\\pi}{4},\\; \\frac{3\\pi}{4},\\; \\frac{9\\pi}{4},\\; \\frac{11\\pi}{4} \\quad \\text{(4개)}$$\n\n**Step 3.** $\\sin t = -\\frac{\\sqrt{2}}{2}$의 해를 구합니다. 기본각이 $\\frac{\\pi}{4}$이고 제3, 4사분면에 해당하므로\n\n$$t = \\frac{5\\pi}{4},\\; \\frac{7\\pi}{4},\\; \\frac{13\\pi}{4},\\; \\frac{15\\pi}{4} \\quad \\text{(4개)}$$\n\n**Step 4.** 두 경우의 해는 겹치지 않으므로 총 해의 개수는 $4 + 4 = 8$개입니다.\n\n**[정답 확인]**\n\n$t = \\frac{\\pi}{4}$일 때, $\\left|\\sin\\frac{\\pi}{4}\\right| = \\frac{\\sqrt{2}}{2}$ \n\n$t = \\frac{5\\pi}{4}$일 때, $\\left|\\sin\\frac{5\\pi}{4}\\right| = \\left|-\\frac{\\sqrt{2}}{2}\\right| = \\frac{\\sqrt{2}}{2}$ \n\n**[정답]** $8$\n\n**[핵심 포인트]**\n\n$t = 2\\theta$로 치환하면 범위가 $4\\pi$까지 늘어나므로, 한 주기 $2\\pi$에서의 해 4개가 두 번 나타나 총 8개임을 기억하세요. 치환 후 범위 설정을 빠뜨리면 해의 개수를 절반만 세는 실수를 하게 됩니다.",
     "_type": "equation",
     "type": "삼각방정식",
@@ -4263,8 +4581,14 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0257",
     "problem": "$0 \\leq x < 2\\pi$에서 방정식 $4\\sin^2 x - 4\\sin x + 1 = 0$의 모든 해의 합을 $\\frac{a}{b}\\pi$라 할 때, $a + b$의 값을 구하시오. (단, $\\frac{a}{b}$는 기약분수이다.)",
-    "choices": [],
-    "answerType": "short",
+    "choices": [
+      "-1",
+      "0",
+      "2",
+      "4",
+      "7"
+    ],
+    "answerType": "choice",
     "answer": 2,
     "explanation": "**[핵심 개념]**\n\n$4\\sin^2 x - 4\\sin x + 1 = (2\\sin x - 1)^2$로 완전제곱식 인수분해를 적용하며, $\\sin x = k$ 꼴의 방정식에서 $0 \\le x < 2\\pi$ 범위의 해를 단위원으로 구합니다.\n\n**[풀이]**\n\n**Step 1.** 좌변을 인수분해합니다. 완전제곱식임을 확인하기 위해 판별식 $D = 16 - 16 = 0$을 먼저 확인할 수 있습니다.\n\n$$(2\\sin x - 1)^2 = 0 \\implies \\sin x = \\frac{1}{2}$$\n\n**Step 2.** $0 \\le x < 2\\pi$에서 $\\sin x = \\frac{1}{2}$의 해를 구합니다. 기본각이 $\\frac{\\pi}{6}$이고 $\\sin$은 제1, 2사분면에서 양수이므로\n\n$$x_1 = \\frac{\\pi}{6}, \\quad x_2 = \\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}$$\n\n**Step 3.** 해의 합을 계산합니다.\n\n$$x_1 + x_2 = \\frac{\\pi}{6} + \\frac{5\\pi}{6} = \\frac{6\\pi}{6} = \\pi = \\frac{1}{1}\\pi$$\n\n따라서 $a = 1$, $b = 1$이므로 $a + b = 2$입니다.\n\n**[정답 확인]**\n\n$$x = \\frac{\\pi}{6}: \\quad 4 \\cdot \\frac{1}{4} - 4 \\cdot \\frac{1}{2} + 1 = 1 - 2 + 1 = 0 \\checkmark$$\n\n$$x = \\frac{5\\pi}{6}: \\quad \\sin\\frac{5\\pi}{6} = \\frac{1}{2} \\text{이므로 동일하게 } 0 \\checkmark$$\n\n**[정답]** $a + b = 2$\n\n**[핵심 포인트]**\n\n$(2\\sin x - 1)^2 = 0$은 중근이므로 해가 하나라고 착각하기 쉽지만, $\\sin x = \\frac{1}{2}$를 만족하는 $x$는 $[0, 2\\pi)$에서 두 개 존재합니다. 대수적 중근과 삼각방정식의 해의 개수를 혼동하지 않도록 주의하세요.",
     "_type": "equation",
@@ -4276,9 +4600,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0258",
     "problem": "함수 $f(x) = 2\\sin^2 x - \\cos 2x - 1$이 있다. $0 \\leq x < 2\\pi$에서 방정식 $f(x) = 0$의 서로 다른 해의 합을 $a\\pi$라 할 때, $a$의 값을 구하시오. (단, $a$는 자연수이다.)",
-    "choices": [],
-    "answerType": "short",
-    "answer": 4,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n이중각 공식 $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$를 이용하면 $f(x)$를 $\\cos 2x$만의 식으로 단순화할 수 있으며, 치환 $u = 2x$로 확장된 범위에서 해를 구합니다.\n\n**[풀이]**\n\n**Step 1.** $f(x)$를 정리합니다. $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$를 대입하는 이유는 $\\cos 2x$ 항과 묶어 식을 단순화하기 위해서입니다.\n\n$$f(x) = 2 \\cdot \\frac{1 - \\cos 2x}{2} - \\cos 2x - 1 = (1 - \\cos 2x) - \\cos 2x - 1 = -2\\cos 2x$$\n\n**Step 2.** 방정식을 세웁니다.\n\n$$-2\\cos 2x = 0 \\implies \\cos 2x = 0$$\n\n**Step 3.** $u = 2x$로 치환합니다. $0 \\le x < 2\\pi$이므로 $0 \\le u < 4\\pi$이고, $\\cos u = 0$의 해는\n\n$$u = \\frac{\\pi}{2},\\; \\frac{3\\pi}{2},\\; \\frac{5\\pi}{2},\\; \\frac{7\\pi}{2}$$\n\n**Step 4.** $x$로 환원합니다.\n\n$$x_1 = \\frac{\\pi}{4},\\; x_2 = \\frac{3\\pi}{4},\\; x_3 = \\frac{5\\pi}{4},\\; x_4 = \\frac{7\\pi}{4}$$\n\n**Step 5.** 해의 합을 계산합니다.\n\n$$\\frac{\\pi}{4} + \\frac{3\\pi}{4} + \\frac{5\\pi}{4} + \\frac{7\\pi}{4} = \\frac{16\\pi}{4} = 4\\pi$$\n\n따라서 $a = 4$입니다.\n\n**[정답 확인]**\n\n$$x = \\frac{\\pi}{4}: \\quad \\cos\\!\\left(2 \\cdot \\frac{\\pi}{4}\\right) = \\cos\\frac{\\pi}{2} = 0 \\implies f(x) = -2(0) = 0 \\checkmark$$\n\n$$x = \\frac{7\\pi}{4}: \\quad \\cos\\!\\left(\\frac{7\\pi}{2}\\right) = 0 \\implies f(x) = 0 \\checkmark$$\n\n**[정답]** $a = 4$\n\n**[핵심 포인트]**\n\n$u = 2x$ 치환 후 범위를 $4\\pi$까지 늘리는 것을 빠뜨리면 해를 절반만 구하게 됩니다. 치환 즉시 범위를 먼저 적어두는 습관을 기르세요.",
     "_type": "equation",
     "type": "삼각방정식",
@@ -4289,9 +4619,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0259",
     "problem": "$0 \\leq x < 2\\pi$에서 방정식 $\\sin x + \\cos x = 1$의 모든 해의 합을 $\\frac{p}{q}\\pi$라 할 때, $p + q$의 값을 구하시오. (단, $\\frac{p}{q}$는 기약분수이다.)",
-    "choices": [],
-    "answerType": "short",
-    "answer": 3,
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answerType": "choice",
+    "answer": 1,
     "explanation": "**[핵심 개념]**\n\n$\\sin x + \\cos x = R\\sin(x + \\phi)$ 형태로 변환하여 삼각방정식을 풉니다.\n\n$$\\sin x + \\cos x = \\sqrt{2}\\sin\\!\\left(x + \\frac{\\pi}{4}\\right)$$\n\n**[풀이]**\n\n**Step 1.** 주어진 방정식을 변환합니다.\n\n$$\\sqrt{2}\\sin\\!\\left(x + \\frac{\\pi}{4}\\right) = 1 \\implies \\sin\\!\\left(x + \\frac{\\pi}{4}\\right) = \\frac{1}{\\sqrt{2}}$$\n\n**Step 2.** $t = x + \\dfrac{\\pi}{4}$로 놓으면, $0 \\leq x < 2\\pi$이므로\n\n$$\\frac{\\pi}{4} \\leq t < \\frac{9\\pi}{4}$$\n\n**Step 3.** $\\sin t = \\dfrac{1}{\\sqrt{2}}$의 해를 구합니다.\n\n$$t = \\frac{\\pi}{4}, \\quad t = \\pi - \\frac{\\pi}{4} = \\frac{3\\pi}{4}$$\n\n(범위 내에서 $t = \\dfrac{\\pi}{4} + 2\\pi = \\dfrac{9\\pi}{4}$는 범위에 포함되지 않습니다.)\n\n**Step 4.** $x$로 환원합니다.\n\n$$x = t - \\frac{\\pi}{4} \\implies x = 0, \\quad x = \\frac{\\pi}{2}$$\n\n**[정답 확인]**\n\n모든 해의 합: $0 + \\dfrac{\\pi}{2} = \\dfrac{1}{2}\\pi$\n\n$\\dfrac{p}{q} = \\dfrac{1}{2}$이므로 $p = 1$, $q = 2$\n\n$$p + q = 1 + 2 = \\boxed{3}$$\n\n**[핵심 포인트]**\n\n$t = x + \\dfrac{\\pi}{4}$로 치환 시 $t$의 범위가 $\\dfrac{\\pi}{4} \\leq t < \\dfrac{9\\pi}{4}$로 바뀌므로, 경계값 처리에 주의해야 합니다. $t = \\dfrac{\\pi}{4}$는 범위에 포함되어 $x = 0$이 해가 됩니다.",
     "_type": "equation",
     "type": "삼각방정식",
@@ -4587,9 +4923,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0400",
     "problem": "삼각형 $ABC$에서 $a = 6$, $b = 8$, $\\sin C = \\frac{1}{2}$일 때, 삼각형 $ABC$의 넓이를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 12,
+    "choices": [
+      "6",
+      "8",
+      "10",
+      "12",
+      "24"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n두 변과 끼인각이 주어졌을 때 삼각형의 넓이를 구하는 공식입니다.\n\n$$S = \\frac{1}{2}ab\\sin C$$\n\n$a$, $b$는 끼인각 $C$를 사이에 둔 두 변이므로, 주어진 값을 바로 대입할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 값을 확인합니다.\n\n$a = 6$, $b = 8$, $\\sin C = \\dfrac{1}{2}$이며, 각 $C$를 사이에 둔 두 변이 $a$와 $b$이므로 넓이 공식을 바로 적용할 수 있습니다.\n\n**Step 2.** 넓이 공식에 대입합니다.\n\n$$S = \\frac{1}{2} \\cdot 6 \\cdot 8 \\cdot \\frac{1}{2} = \\frac{1}{2} \\cdot 48 \\cdot \\frac{1}{2} = 12$$\n\n**[정답 확인]**\n\n$$S = \\frac{1}{2} \\times 6 \\times 8 \\times \\frac{1}{2} = 12 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\sin C$의 값만 주어지면 $C$가 예각인지 둔각인지 알 수 없지만, 넓이 공식은 $\\sin C$ 값 자체만 사용하므로 각도를 특정할 필요가 없습니다.",
     "_type": "sine_cosine_law",
     "type": "사인·코사인법칙",
@@ -4619,9 +4961,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0402",
     "problem": "삼각형 $ABC$에서 $b = 2$, $c = 5$, $\\angle A = 90°$일 때, 삼각형 $ABC$의 넓이를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 5,
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n두 변과 끼인각이 주어졌을 때의 넓이 공식입니다.\n\n$$S = \\frac{1}{2}bc\\sin A$$\n\n$A = 90°$이면 $\\sin 90° = 1$이 되어 넓이 공식이 직각삼각형의 넓이 공식과 일치합니다.\n\n**[풀이]**\n\n**Step 1.** 주어진 값을 확인합니다.\n\n$b = 2$, $c = 5$, $\\angle A = 90°$이며, 각 $A$를 사이에 둔 두 변이 $b$와 $c$입니다.\n\n**Step 2.** $\\sin 90° = 1$임을 이용하여 넓이를 계산합니다.\n\n$$S = \\frac{1}{2} \\cdot b \\cdot c \\cdot \\sin A = \\frac{1}{2} \\cdot 2 \\cdot 5 \\cdot 1 = 5$$\n\n**[정답 확인]**\n\n$$S = \\frac{1}{2} \\times 2 \\times 5 \\times \\sin 90° = \\frac{1}{2} \\times 10 \\times 1 = 5 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\angle A = 90°$일 때 변 $a$는 빗변이며, 넓이를 구하려면 빗변이 아닌 나머지 두 변 $b$, $c$를 이용해야 합니다.",
     "_type": "sine_cosine_law",
     "type": "사인·코사인법칙",
@@ -4670,9 +5018,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0284",
     "problem": "삼각형 $ABC$에서 $\\angle B = 90°$, $a = 6$, $c = 8$이다. 사인법칙을 이용하여 외접원의 반지름 $R$을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 5,
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "10"
+    ],
+    "answerType": "choice",
+    "answer": 1,
     "explanation": "**[핵심 개념]**\n\n사인법칙: $$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R$$\n\n$\\angle B = 90°$이면 $\\sin B = 1$이므로 $b = 2R$이 성립하여, 빗변의 길이만 구하면 외접원의 반지름을 바로 얻을 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 빗변 $b$를 구합니다.\n\n$\\angle B = 90°$이므로 $a$와 $c$는 직각을 낀 두 변이고, $b$가 빗변입니다. 피타고라스 정리를 적용하면\n\n$$b^2 = a^2 + c^2 = 6^2 + 8^2 = 36 + 64 = 100$$\n\n$$b = 10$$\n\n**Step 2.** 사인법칙으로 외접원의 반지름 $R$을 구합니다.\n\n$\\sin B = \\sin 90° = 1$이므로\n\n$$2R = \\frac{b}{\\sin B} = \\frac{10}{1} = 10 \\implies R = 5$$\n\n**[정답 확인]**\n\n$$2R = \\frac{b}{\\sin B} = \\frac{10}{\\sin 90°} = \\frac{10}{1} = 10, \\quad R = 5 \\checkmark$$\n\n**[핵심 포인트]**\n\n직각삼각형에서 외접원의 지름은 반드시 빗변과 같으므로, $\\angle B = 90°$이면 $b = 2R$임을 바로 적용하면 계산이 빠릅니다.",
     "_type": "sine_cosine_law",
     "type": "사인·코사인법칙",
@@ -4683,9 +5037,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0285",
     "problem": "삼각형 $ABC$에서 $\\overline{AB} = 3$, $\\overline{AC} = 5$, $\\cos(\\angle BAC) = -\\frac{1}{5}$일 때, 삼각형 $ABC$의 넓이를 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 3,
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n두 변과 끼인각이 주어졌을 때의 넓이 공식:\n\n$$S = \\frac{1}{2} \\cdot b \\cdot c \\cdot \\sin A$$\n\n$\\cos A$가 주어지면 $\\sin A = \\sqrt{1 - \\cos^2 A}$ ($\\sin A > 0$)로 $\\sin A$를 구한 뒤 넓이 공식에 대입합니다.\n\n**[풀이]**\n\n**Step 1.** $\\sin A$를 구합니다.\n\n$\\cos(\\angle BAC) = -\\dfrac{1}{5}$이므로\n\n$$\\sin^2 A = 1 - \\cos^2 A = 1 - \\frac{1}{25} = \\frac{24}{25}$$\n\n삼각형의 내각이므로 $\\sin A > 0$이고,\n\n$$\\sin A = \\frac{\\sqrt{24}}{5} = \\frac{2\\sqrt{6}}{5}$$\n\n**Step 2.** 넓이를 계산합니다.\n\n$\\overline{AB} = c = 3$, $\\overline{AC} = b = 5$이므로\n\n$$S = \\frac{1}{2} \\cdot 3 \\cdot 5 \\cdot \\frac{2\\sqrt{6}}{5} = \\frac{1}{2} \\cdot 3 \\cdot 2\\sqrt{6} = 3\\sqrt{6}$$\n\n**[정답 확인]**\n\n$$S = \\frac{1}{2} \\times 15 \\times \\frac{2\\sqrt{6}}{5} = \\frac{30\\sqrt{6}}{10} = 3\\sqrt{6} \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\cos A < 0$이어도 삼각형의 내각은 $0° < A < 180°$이므로 $\\sin A$는 항상 양수입니다. 부호 실수에 주의하세요.",
     "_type": "sine_cosine_law",
     "type": "사인·코사인법칙",
@@ -4886,9 +5246,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0292",
     "problem": "삼각형 $ABC$에서 $\\angle A = 60°$이고, $b + c = 10$, $bc = 21$일 때, $a^2 + bc$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 58,
+    "choices": [
+      "37",
+      "46",
+      "52",
+      "58",
+      "64"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n$\\angle A = 60°$일 때 코사인법칙은 $a^2 = b^2 + c^2 - 2bc\\cos 60° = b^2 + c^2 - bc$입니다. 여기서 $b^2 + c^2 = (b+c)^2 - 2bc$로 치환하면 $b+c$와 $bc$만으로 $a^2$을 바로 구할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $b^2 + c^2$을 $b+c$와 $bc$로 나타냅니다. 직접 $b$, $c$를 구하지 않아도 되므로 이 방법이 더 효율적입니다.\n\n$$b^2 + c^2 = (b+c)^2 - 2bc = 10^2 - 2 \\cdot 21 = 100 - 42 = 58$$\n\n**Step 2.** 코사인법칙으로 $a^2$을 구합니다.\n\n$$a^2 = b^2 + c^2 - 2bc\\cos 60° = 58 - 2 \\cdot 21 \\cdot \\frac{1}{2} = 58 - 21 = 37$$\n\n**Step 3.** 구하는 값을 계산합니다.\n\n$$a^2 + bc = 37 + 21 = 58$$\n\n**[정답 확인]**\n\n$b + c = 10$, $bc = 21$이면 $b = 3$, $c = 7$이므로 직접 대입하면\n\n$$a^2 = 9 + 49 - 2(3)(7) \\cdot \\frac{1}{2} = 58 - 21 = 37 \\checkmark$$\n\n$$a^2 + bc = 37 + 21 = 58 \\checkmark$$\n\n**[핵심 포인트]**\n\n$b+c$와 $bc$가 주어진 경우 $b$, $c$를 개별적으로 구하지 않고 $b^2 + c^2 = (b+c)^2 - 2bc$를 바로 사용하는 것이 훨씬 빠릅니다. 이 변환 공식은 반드시 자동화될 수 있도록 반복 연습해 두어야 합니다.",
     "_type": "sine_cosine_law",
     "type": "사인·코사인법칙",
@@ -4899,9 +5265,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0293",
     "problem": "삼각형 $ABC$에서 $b = 6$, $c = 10$, $\\cos A = \\frac{3}{5}$이다. 변 $a$의 길이와 외접원의 반지름 $R$을 구하고, $a + 2R$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 18,
+    "choices": [
+      "14",
+      "16",
+      "18",
+      "20",
+      "22"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n두 변과 끼인각이 주어졌을 때 코사인법칙 $a^2 = b^2 + c^2 - 2bc\\cos A$로 나머지 변을 구하고, $\\sin A = \\sqrt{1 - \\cos^2 A}$를 이용해 사인법칙 $2R = \\dfrac{a}{\\sin A}$로 외접원 반지름을 구합니다.\n\n**[풀이]**\n\n**Step 1.** 코사인법칙으로 $a^2$을 계산합니다.\n\n$$a^2 = b^2 + c^2 - 2bc\\cos A = 36 + 100 - 2(6)(10) \\cdot \\frac{3}{5} = 136 - 72 = 64$$\n\n$$a = 8$$\n\n**Step 2.** $\\cos A = \\dfrac{3}{5}$로부터 $\\sin A$를 구합니다. $A$는 삼각형의 내각이므로 $\\sin A > 0$입니다.\n\n$$\\sin A = \\sqrt{1 - \\cos^2 A} = \\sqrt{1 - \\frac{9}{25}} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5}$$\n\n**Step 3.** 사인법칙으로 $2R$을 구합니다.\n\n$$2R = \\frac{a}{\\sin A} = \\frac{8}{\\dfrac{4}{5}} = 8 \\cdot \\frac{5}{4} = 10 \\implies R = 5$$\n\n**Step 4.** 최종 값을 계산합니다.\n\n$$a + 2R = 8 + 10 = 18$$\n\n**[정답 확인]**\n\n$$a^2 = 36 + 100 - 120 \\cdot \\frac{3}{5} = 136 - 72 = 64 \\implies a = 8 \\checkmark$$\n\n$$2R = \\frac{8}{\\frac{4}{5}} = 10 \\implies a + 2R = 8 + 10 = 18 \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\cos A$가 주어졌을 때 $\\sin A$를 구하면 사인법칙을 바로 적용할 수 있으므로, 코사인법칙과 사인법칙을 순서대로 연결하는 흐름을 익혀 두어야 합니다. $2R = \\dfrac{a}{\\sin A}$ 형태로 처리하면 $R$을 별도로 계산하지 않아도 됩니다.",
     "_type": "sine_cosine_law",
     "type": "사인·코사인법칙",
@@ -4931,9 +5303,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0404",
     "problem": "함수 $f(x) = \\sin^2 x + \\cos 2x + 3$의 최댓값을 $M$이라 할 때, $12M$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 48,
+    "choices": [
+      "36",
+      "40",
+      "44",
+      "48",
+      "52"
+    ],
+    "answerType": "choice",
+    "answer": 3,
     "explanation": "**[핵심 개념]**\n\n$$\\sin^2 x = \\frac{1 - \\cos 2x}{2}$$\n\n이 항등식을 이용하면 $f(x)$를 $\\cos 2x$에 대한 일차식으로 변환하여 최댓값을 쉽게 구할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** $\\sin^2 x$를 $\\cos 2x$로 치환합니다.\n\n$\\sin^2 x = \\frac{1 - \\cos 2x}{2}$를 대입하면\n\n$$f(x) = \\frac{1 - \\cos 2x}{2} + \\cos 2x + 3$$\n\n**Step 2.** 식을 정리하여 $\\cos 2x$의 계수를 확인합니다.\n\n$$f(x) = \\frac{1}{2} - \\frac{\\cos 2x}{2} + \\cos 2x + 3 = \\frac{\\cos 2x}{2} + \\frac{7}{2}$$\n\n$\\cos 2x$의 계수가 양수이므로, $f(x)$는 $\\cos 2x$가 최대일 때 최대입니다.\n\n**Step 3.** $\\cos 2x$의 최댓값은 $1$이므로\n\n$$M = \\frac{1}{2} + \\frac{7}{2} = 4$$\n\n$$12M = 12 \\times 4 = 48$$\n\n**[정답 확인]**\n\n$\\cos 2x = 1$, 즉 $x = 0$을 대입하면\n\n$$f(0) = \\sin^2 0 + \\cos 0 + 3 = 0 + 1 + 3 = 4 = M \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\sin^2 x$가 보이면 반각공식으로 $\\cos 2x$로 바꾸는 것이 첫 번째 반사 행동이어야 합니다. 최댓값을 구할 때 $\\cos 2x$의 계수 부호를 반드시 확인하여 최댓값 $1$을 대입할지 최솟값 $-1$을 대입할지 결정하세요.",
     "_type": "synthesis",
     "type": "종합",
@@ -4944,9 +5322,15 @@ const QUESTION_BANK = [
   {
     "_qid": "T-0405",
     "problem": "삼각형 $ABC$에서 $\\sin A : \\sin B : \\sin C = 3 : 4 : 5$이고 넓이가 $S$일 때, $\\frac{6c^2}{S}$의 값을 구하시오.",
-    "choices": [],
-    "answerType": "short",
-    "answer": 25,
+    "choices": [
+      "16",
+      "20",
+      "25",
+      "30",
+      "36"
+    ],
+    "answerType": "choice",
+    "answer": 2,
     "explanation": "**[핵심 개념]**\n\n사인법칙 $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$에 의해 $\\sin A : \\sin B : \\sin C = a : b : c$가 성립합니다. 변의 비가 $3 : 4 : 5$이면 피타고라스 정리로 직각삼각형임을 판별할 수 있습니다.\n\n**[풀이]**\n\n**Step 1.** 사인법칙을 적용하여 변의 비를 구합니다.\n\n$$\\sin A : \\sin B : \\sin C = 3 : 4 : 5 \\implies a : b : c = 3 : 4 : 5$$\n\n양의 실수 $k$를 이용해 $a = 3k$, $b = 4k$, $c = 5k$로 놓습니다.\n\n**Step 2.** 삼각형의 종류를 판별합니다.\n\n$$a^2 + b^2 = 9k^2 + 16k^2 = 25k^2 = c^2$$\n\n피타고라스 정리가 성립하므로 $C = 90°$인 직각삼각형입니다.\n\n**Step 3.** 넓이 $S$를 구합니다.\n\n$$S = \\frac{1}{2} \\cdot a \\cdot b = \\frac{1}{2} \\cdot 3k \\cdot 4k = 6k^2$$\n\n**Step 4.** $\\dfrac{6c^2}{S}$를 계산합니다.\n\n$$\\frac{6c^2}{S} = \\frac{6 \\times 25k^2}{6k^2} = 25$$\n\n**[정답 확인]**\n\n$k = 1$로 놓으면 $a = 3$, $b = 4$, $c = 5$, $S = 6$이고\n\n$$\\frac{6 \\times 25}{6} = 25 \\quad \\checkmark$$\n\n**[핵심 포인트]**\n\n$\\sin$의 비가 주어지면 사인법칙으로 즉시 변의 비로 바꾸고, $3 : 4 : 5$처럼 피타고라스 수가 나타나면 직각삼각형을 의심하여 넓이 공식 $S = \\frac{1}{2}ab$를 간단히 적용하세요.",
     "_type": "synthesis",
     "type": "종합",
