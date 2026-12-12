@@ -701,7 +701,7 @@ body {
       <div>✅ <strong>수능영어</strong> AI 문제 무제한</div>
       <div>✅ <strong>수능수학 2과목</strong> 매월 선택 (8개 중 택2)</div>
       <div>✅ 전 레벨 · AI 해설 무제한</div>
-      <div style="margin-top:8px; color:var(--sub);">현재: 무료 회원 (수학 전체 하루 5문제)</div>
+      <div style="margin-top:8px; color:var(--sub);">현재: 무료 회원 (수학 전체 하루 3문제)</div>
     </div>
     <a href="https://suneung-english-ai.onrender.com/hub.html" class="submit-btn primary" style="display:block;text-align:center;font-size:15px;padding:14px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:12px;font-weight:700;">🏠 Prof.AI 허브에서 구독하기</a>
     <button class="submit-btn" style="background:var(--border); color:var(--text); margin-top:8px;" onclick="document.getElementById('paymentModal').classList.remove('active')">닫기</button>
@@ -866,6 +866,23 @@ function renderKaTeX(element) {
 }
 
 // ═══════════════════════════════════════
+// 한국시간(KST) 기준 오늘 날짜
+// ═══════════════════════════════════════
+function getKSTToday() {
+  const now = new Date();
+  const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
+function getKSTDate(date) {
+  const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateFreeLimitStatus();
+});
+
+// ═══════════════════════════════════════
 // 상태 관리
 // ═══════════════════════════════════════
 let state = {
@@ -914,7 +931,7 @@ const BADGES = [
   // 특별
   {id:'first',      icon:'🌱', name:'첫 걸음',     desc:'첫 문제 풀기', check: s => s.stats.total >= 1},
   {id:'perfect_5',  icon:'✨', name:'5연속 정답',  desc:'연속 5문제 정답', check: s => s._consecutiveCorrect >= 5},
-  {id:'daily_10',   icon:'📅', name:'오늘 10문제', desc:'하루에 10문제 풀기', check: s => { const t=new Date().toISOString().slice(0,10); return s.stats.daily?.[t]?.total >= 10; }},
+  {id:'daily_10',   icon:'📅', name:'오늘 10문제', desc:'하루에 10문제 풀기', check: s => { const t=getKSTToday(); return s.stats.daily?.[t]?.total >= 10; }},
 ];
 
 function checkBadges() {
@@ -923,7 +940,7 @@ function checkBadges() {
   let newBadges = [];
   BADGES.forEach(b => {
     if (!state.badges[b.id] && b.check(state)) {
-      state.badges[b.id] = new Date().toISOString().slice(0, 10);
+      state.badges[b.id] = getKSTToday();
       newBadges.push(b);
     }
   });
@@ -972,10 +989,35 @@ function initFirebase() {
   }
   document.getElementById('loginBtn').style.display = 'block';
 
+  // SSO: 허브에서 전달받은 auth_token으로 자동 로그인
+  (async function ssoAutoLogin() {
+    const params = new URLSearchParams(window.location.search);
+    const authToken = params.get('auth_token');
+    if (authToken && auth && !auth.currentUser) {
+      try {
+        const res = await fetch('/api/auth-exchange', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_token: authToken })
+        });
+        if (res.ok) {
+          const { custom_token } = await res.json();
+          await auth.signInWithCustomToken(custom_token);
+          // URL에서 token 파라미터 제거 (보안)
+          const cleanUrl = window.location.origin + window.location.pathname;
+          window.history.replaceState({}, '', cleanUrl);
+        }
+      } catch(e) {
+        console.error('SSO 자동 로그인 실패:', e);
+      }
+    }
+  })();
+
   auth.onAuthStateChanged(user => {
     fbUser = user;
+    isMaster = user && MASTER_EMAILS.includes(user.email);
     if (user) {
-      isMaster = MASTER_EMAILS.includes(user.email);
+      if (isMaster) { state.isPremium = true; }
       document.getElementById('loginBtn').style.display = 'none';
       document.getElementById('userBadge').style.display = 'block';
       const name = user.displayName || user.email;
@@ -983,7 +1025,6 @@ function initFirebase() {
       loadUserLocalData();
       loadFromFirestore();
       loadSolvedFromFirestore();
-      if (isMaster) { state.isPremium = true; }
       checkPremiumStatus();
       setTimeout(() => {
         ALL_TYPES.forEach(t => prefetchNextQuestion(t));
@@ -991,7 +1032,7 @@ function initFirebase() {
     } else {
       document.getElementById('loginBtn').style.display = 'block';
       document.getElementById('userBadge').style.display = 'none';
-      isMaster = false;
+
 
     }
   });
@@ -1001,6 +1042,7 @@ async function handleLogin() {
   if (!auth) return alert('Firebase가 설정되지 않았습니다');
   try {
     const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
     await auth.signInWithPopup(provider);
   } catch(e) {
     alert('로그인 실패: ' + e.message);
@@ -1012,6 +1054,7 @@ async function handleLogout() {
   if (confirm('로그아웃 하시겠습니까?')) {
     await auth.signOut();
     fbUser = null;
+    isMaster = false;
     state.stats = {total:0,correct:0,types:{},daily:{}};
     state.streak = 0;
     state.lastDate = '';
@@ -1171,7 +1214,7 @@ function updateReferralUI() {
 async function syncToFirestore() {
   if (!db || !fbUser) return;
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getKSTToday();
     const daily = state.stats.daily || {};
     const todayData = daily[today] || { total: 0, correct: 0 };
 
@@ -1294,7 +1337,7 @@ async function loadFromFirestore() {
         updateStreak();
       }
       // 오늘의 daily 데이터 복원 (카운터 리셋 방지)
-      const today = new Date().toISOString().slice(0, 10);
+      const today = getKSTToday();
       if (d.todayTotal && d.todayTotal > 0) {
         if (!state.stats.daily) state.stats.daily = {};
         const localToday = state.stats.daily[today] || { total: 0, correct: 0 };
@@ -1374,7 +1417,7 @@ function switchPage(pageId) {
   document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + pageId).classList.add('active');
   if (event && event.currentTarget) event.currentTarget.classList.add('active');
-  if (pageId === 'home') { updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); }
+  if (pageId === 'home') { state._typeTrainingMode = null; updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); }
   if (pageId === 'stats') { updateStatsDisplay(); renderBadges(); updateReferralUI(); }
   if (pageId === 'wrong') renderWrongNotes();
   if (pageId === 'rank') loadLeaderboard();
@@ -1433,6 +1476,7 @@ async function callClaude(prompt) {
   }
   if (fbUser) {
     headers['x-user-id'] = fbUser.uid;
+    headers['x-user-email'] = fbUser.email || '';
   }
 
   const response = await fetch('/api/claude', {
@@ -1638,7 +1682,7 @@ function getDifficultyPrompt(type) {
 let solvedQuestions = JSON.parse(localStorage.getItem('solvedQ') || '[]');
 
 function getQuestionId(q) {
-  return ((q.problem || q.passage || '') + '').substring(0, 80).replace(/\s+/g, ' ').trim();
+  return q._qid || '';
 }
 
 async function loadSolvedFromFirestore() {
@@ -1665,6 +1709,39 @@ function saveSolvedQuestion(q) {
   }
 }
 
+// ═══════════════════════════════════════
+// 적응형 난이도 자동 조절
+// ═══════════════════════════════════════
+function getAdaptiveDifficulty(type) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  var recent = (history[type] || []).slice(-10);
+  if (recent.length < 3) return 'lv2';
+  var correct = recent.filter(function(x){ return x === 1; }).length;
+  var pct = Math.round(correct / recent.length * 100);
+  if (pct >= 80) return 'lv3';
+  if (pct <= 50) return 'lv1';
+  return 'lv2';
+}
+
+function recordAdaptiveHistory(type, correct) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  if (!history[type]) history[type] = [];
+  history[type].push(correct ? 1 : 0);
+  if (history[type].length > 30) history[type] = history[type].slice(-30);
+  localStorage.setItem('adaptiveHistory', JSON.stringify(history));
+}
+
+function getAdaptiveLabel(type) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  var recent = (history[type] || []).slice(-10);
+  if (recent.length < 3) return { diff: 'lv2', label: '🟠 중 (데이터 수집 중)', pct: 0, total: recent.length };
+  var correct = recent.filter(function(x){ return x === 1; }).length;
+  var pct = Math.round(correct / recent.length * 100);
+  var diff = getAdaptiveDifficulty(type);
+  var labels = { lv1: '🟢 하', lv2: '🟠 중', lv3: '🔴 상' };
+  return { diff: diff, label: labels[diff] + ' (최근 ' + recent.length + '문제 ' + pct + '%)', pct: pct, total: recent.length };
+}
+
 async function getFromBank(type) {
   try {
     const uid = fbUser ? fbUser.uid : '';
@@ -1675,7 +1752,7 @@ async function getFromBank(type) {
       body: JSON.stringify({
         type: type, count: 1, uid: uid,
         exclude: solvedQuestions.slice(-500),
-        difficulty: state.currentLevel || '',
+        difficulty: state.currentLevel || getAdaptiveDifficulty(type),
       }),
     });
     if (res.ok) {
@@ -1765,7 +1842,7 @@ let quizQueue = [];
 
 function getTodayQuizCount() {
   // 로컬 카운트 (앱별)
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getKSTToday();
   const daily = state.stats.daily || {};
   return daily[today]?.total || 0;
 }
@@ -1774,7 +1851,7 @@ function getTodayQuizCount() {
 async function getMathDailyTotal() {
   if (!db || !fbUser) return getTodayQuizCount();
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getKSTToday();
     const doc = await db.collection('users').doc(fbUser.uid).get();
     if (doc.exists) {
       const d = doc.data();
@@ -1788,7 +1865,7 @@ async function getMathDailyTotal() {
 async function incrementMathDaily() {
   if (!db || !fbUser) return;
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getKSTToday();
     const doc = await db.collection('users').doc(fbUser.uid).get();
     let current = 0;
     if (doc.exists) {
@@ -1801,29 +1878,33 @@ async function incrementMathDaily() {
   } catch(e) {}
 }
 
-const FREE_DAILY_LIMIT = 5;    // 무료: 수학 전체 하루 5문제 (Firebase 공유)
-const PREMIUM_DAILY_LIMIT = 20; // 프리미엄: 수능대비+단원학습, 하루 20문제
+const FREE_DAILY_LIMIT = 3;
+const PREMIUM_DAILY_LIMIT = 9999;
 
 async function checkFreeLimit() {
+  if (!fbUser) return false;
   if (isMaster) return true;
-  const todayCount = state.isPremium ? getTodayQuizCount() : await getMathDailyTotal();
-  const limit = state.isPremium ? PREMIUM_DAILY_LIMIT : FREE_DAILY_LIMIT;
-  if (todayCount >= limit) {
-    if (state.isPremium) {
-      alert('오늘의 학습 한도(20문제)에 도달했습니다.\n내일 다시 도전하세요!');
-    } else {
-      alert('오늘의 무료 수학 문제(5문제)를 모두 풀었습니다.\n프리미엄 구독(월 5,500원)으로 무제한 이용하세요!');
-      document.getElementById('paymentModal').classList.add('active');
-    }
+  if (state.isPremium) return true;
+  const todayCount = getTodayQuizCount();
+  if (todayCount >= FREE_DAILY_LIMIT) {
+    document.getElementById('paymentModal').classList.add('active');
     return false;
   }
-  if (!state.isPremium) { await incrementMathDaily(); }
   return true;
 }
 
 function updateFreeLimitStatus() {
   const el = document.getElementById('freeLimitStatus');
   if (!el) return;
+  if (isMaster) {
+    el.innerHTML = '<div style="background:linear-gradient(135deg,rgba(255,215,0,0.15),rgba(255,100,0,0.1));border:1.5px solid rgba(255,215,0,0.4);border-radius:14px;padding:14px 16px;">'
+      + '<div style="display:flex;align-items:center;gap:10px;">'
+      + '<span style="font-size:24px;">🔑</span>'
+      + '<div><div style="font-size:14px;font-weight:800;color:#ffd700;">Master | 무제한</div>'
+      + '<div style="font-size:12px;color:#999;">관리자 계정</div>'
+      + '</div></div></div>';
+    return;
+  }
   const todayCount = getTodayQuizCount();
   const limit = state.isPremium ? PREMIUM_DAILY_LIMIT : FREE_DAILY_LIMIT;
   const remain = Math.max(0, limit - todayCount);
@@ -1832,7 +1913,7 @@ function updateFreeLimitStatus() {
       + '<div style="display:flex;align-items:center;gap:10px;">'
       + '<span style="font-size:24px;">💎</span>'
       + '<div><div style="font-size:14px;font-weight:800;color:#ffd700;">프리미엄 회원</div>'
-      + '<div style="font-size:12px;color:#999;">오늘 ' + remain + '/' + limit + '문제 남음</div>'
+      + '<div style="font-size:12px;color:#999;">무제한</div>'
       + '</div></div></div>';
   } else {
     el.innerHTML = '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:14px 16px;">'
@@ -1840,7 +1921,7 @@ function updateFreeLimitStatus() {
       + '<div style="display:flex;align-items:center;gap:10px;">'
       + '<span style="font-size:20px;">📝</span>'
       + '<div><div style="font-size:13px;font-weight:600;color:#ccc;">수학 전체 ' + remain + '/' + limit + '문제 남음</div>'
-      + '<div style="font-size:11px;color:#888;">무료 · 수학 전과목 하루 5문제</div></div></div>'
+      + '<div style="font-size:11px;color:#888;">무료 · 수학 전과목 하루 3문제</div></div></div>'
       + '<a href="https://suneung-english-ai.onrender.com/hub.html" style="font-size:11px;color:#a855f7;text-decoration:none;padding:6px 12px;border:1px solid rgba(168,85,247,0.3);border-radius:8px;">💎 구독</a>'
       + '</div></div>';
   }
@@ -1855,7 +1936,7 @@ function requireLogin() {
 // 수능 대비: 프리미엄만 가능
 async function tryStartExam() {
   if (requireLogin()) return;
-  if (!state.isPremium) {
+  if (!state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
@@ -1954,7 +2035,8 @@ function renderMasterCurriculum() {
 async function startMasterUnit(type) {
   if (!checkFreeLimit()) return;
   const lv = getUnitLevel(type);
-  const targetLv = lv === 'done' ? 'lv1' : lv;
+  const adaptiveLv = getAdaptiveDifficulty(type);
+  const targetLv = lv === 'done' ? adaptiveLv : lv;
   // lv3, lv4는 프리미엄 필요
   if ((targetLv === 'lv3' || targetLv === 'lv4') && !state.isPremium) {
     document.getElementById('paymentModal').classList.add('active');
@@ -2068,7 +2150,8 @@ async function startDailyRandom(n) {
 async function startDailyQuiz() { await startDailyRandom(5); }
 
 async function startTypeTraining(type) {
-  quizQueue = [type, type, type, type, type];
+  state._typeTrainingMode = type;
+  quizQueue = [type];
   state.currentQuestionIndex = 0;
   state._masterType = null; state._masterQuestions = null;
   switchToQuizPage();
@@ -2464,9 +2547,10 @@ function submitAnswer() {
     state.selectedChoice = parseInt(input.value);
     state.answered = true;
     stopTimer();
-    if (state.currentQuiz) saveSolvedQuestion(state.currentQuiz);
 
     const correct = state.selectedChoice === q.answer;
+    // 정답인 경우만 푼 문제 이력 저장 (틀린 문제는 다시 출제)
+    if (correct && q) saveSolvedQuestion(q);
     input.disabled = true;
     input.style.borderColor = correct ? 'var(--correct)' : 'var(--wrong)';
     input.style.background = correct ? '#edf7ed' : '#fdecea';
@@ -2488,15 +2572,17 @@ function submitAnswer() {
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
     document.getElementById('nextBtn').textContent =
+      state._typeTrainingMode ? '다음 문제 →' :
       state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
   } else {
     // 객관식
     if (state.answered || state.selectedChoice < 0) return;
     state.answered = true;
     stopTimer();
-    if (state.currentQuiz) saveSolvedQuestion(state.currentQuiz);
 
     const correct = state.selectedChoice === q.answer;
+    // 정답인 경우만 푼 문제 이력 저장 (틀린 문제는 다시 출제)
+    if (correct && q) saveSolvedQuestion(q);
 
     document.querySelectorAll('.choice-btn').forEach((btn, i) => {
       btn.classList.remove('selected');
@@ -2520,13 +2606,19 @@ function submitAnswer() {
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
     document.getElementById('nextBtn').textContent =
+      state._typeTrainingMode ? '다음 문제 →' :
       state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
   }
 }
 
 async function nextQuestion() {
-  if (!state._diagMode && !checkFreeLimit()) return;
+  if (!state._diagMode && !state._typeTrainingMode && !checkFreeLimit()) return;
   state.currentQuestionIndex++;
+  // 단원학습: 무제한 계속
+  if (state._typeTrainingMode) {
+    await loadQuestion(state._typeTrainingMode);
+    return;
+  }
   if (state.currentQuestionIndex < quizQueue.length) {
     if (state._diagMode) {
       showDiagTypeIntro(state._diagRound, state.currentQuestionIndex);
@@ -2877,6 +2969,7 @@ async function generateSimilarQuestion() {
 const DIFFICULTY_SCORE = { lv1: 1, lv2: 2, lv3: 3, lv4: 5 };
 
 function updateStats(type, correct) {
+  recordAdaptiveHistory(type, correct);
   recordDiagResult(type, correct);
   state.stats.total++;
   if (correct) state.stats.correct++;
@@ -2902,7 +2995,7 @@ function updateStats(type, correct) {
     recordMasterResult(state._masterType, qLevel, correct);
   }
   if (!state.stats.daily) state.stats.daily = {};
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getKSTToday();
   if (!state.stats.daily[today]) state.stats.daily[today] = { total: 0, correct: 0, types: {} };
   state.stats.daily[today].total++;
   if (correct) state.stats.daily[today].correct++;
@@ -2966,7 +3059,7 @@ function updateStatsDisplay() {
   const days = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date(Date.now() - i * 86400000);
-    days.push(d.toISOString().slice(0, 10));
+    days.push(getKSTDate(d));
   }
   const daily = state.stats.daily || {};
   const dayNames = ['일','월','화','수','목','금','토'];
@@ -2978,7 +3071,7 @@ function updateStatsDisplay() {
     const cnt = daily[d]?.total || 0;
     const h = cnt > 0 ? Math.max(cnt / maxTotal * 100, 8) : 0;
     const dow = dayNames[new Date(d).getDay()];
-    const isToday = d === new Date().toISOString().slice(0, 10);
+    const isToday = d === getKSTToday();
     return `<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
       <span style="font-size:11px; font-weight:700; color:var(--primary);">${cnt || ''}</span>
       <div style="width:100%; max-width:32px; height:${h}%; background:${isToday ? 'var(--primary)' : '#b0c4de'}; border-radius:6px 6px 0 0; min-height:${cnt > 0 ? '4px' : '0'};"></div>
@@ -2994,7 +3087,7 @@ function updateStatsDisplay() {
     const h = pct >= 0 ? Math.max(pct, 8) : 0;
     const color = pct >= 70 ? 'var(--correct)' : pct >= 50 ? 'var(--accent)' : pct >= 0 ? 'var(--wrong)' : '#ddd';
     const dow = dayNames[new Date(d).getDay()];
-    const isToday = d === new Date().toISOString().slice(0, 10);
+    const isToday = d === getKSTToday();
     return `<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
       <span style="font-size:11px; font-weight:700; color:${color};">${pct >= 0 ? pct + '%' : ''}</span>
       <div style="width:100%; max-width:32px; height:${h}%; background:${color}; border-radius:6px 6px 0 0; min-height:${pct >= 0 ? '4px' : '0'};"></div>
@@ -3028,7 +3121,7 @@ function updateStatsDisplay() {
 
   // 오늘 학습 상세
   const todayDiv = document.getElementById('todayDetail');
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getKSTToday();
   const td = daily[today];
   if (td && td.total > 0) {
     const tAcc = Math.round(td.correct / td.total * 100);
@@ -3053,9 +3146,9 @@ function updateStatsDisplay() {
 }
 
 function updateStreak() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getKSTToday();
   if (state.lastDate !== today && state.stats.total > 0) {
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const yesterday = getKSTDate(new Date(Date.now() - 86400000));
     if (state.lastDate === yesterday) {
       state.streak++;
     } else if (state.lastDate !== today) {
@@ -3246,7 +3339,7 @@ function updateMembershipUI() {
     info.innerHTML = `
       <div style="background:#fff8e1; border-radius:10px; padding:14px; font-size:13px; line-height:1.7;">
         <div style="font-weight:700; margin-bottom:4px;">💎 프리미엄 회원</div>
-        <div>✅ 수능 대비 + 단원 학습 하루 20문제</div>
+        <div>✅ 수능 대비 + 단원 학습 하루 30문제</div>
         <div>✅ Lv.1~4 전 레벨 사용권</div>
       </div>`;
   } else {
@@ -3262,7 +3355,7 @@ function updateMembershipUI() {
         <div style="background:#e3f2fd; border-radius:8px; padding:12px; margin-bottom:12px;">
           <div style="font-weight:700; color:#0055d4; margin-bottom:6px;">💎 프리미엄으로 업그레이드하면</div>
           <div>✅ 🎯 수능 대비 모드 사용권</div>
-          <div>✅ 하루 <strong>20문제</strong>로 확장</div>
+          <div>✅ <strong>무제한</strong> 문제 풀기</div>
           <div>✅ 🟠 Lv.3 수능급 + 🔴 Lv.4 동경대급 사용권</div>
           <div style="margin-top:6px; font-size:12px; color:var(--sub);">월 5,500원 · 허브에서 구독</div>
         </div>
@@ -3280,7 +3373,7 @@ function updatePremiumBanner() {
     + '<span style="font-size:24px;">💎</span>'
     + '<div style="flex:1;">'
     + '<div style="font-size:13px;font-weight:700;color:#fb923c;margin-bottom:2px;">프리미엄 · 월 5,500원 (허브에서 구독)</div>'
-    + '<div style="font-size:11px;color:var(--sub);line-height:1.5;">수능 대비 + 하루 20문제 + 전 레벨 · <span style="color:#f97316;">허브에서 구독</span></div>'
+    + '<div style="font-size:11px;color:var(--sub);line-height:1.5;">수능 대비 + 하루 30문제 + 전 레벨 · <span style="color:#f97316;">허브에서 구독</span></div>'
     + '</div>'
     + '</div></div>';
 }
