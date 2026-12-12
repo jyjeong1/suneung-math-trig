@@ -2122,7 +2122,7 @@ function closePanel() {
 
 function setDailyLevel(lv) {
   // lv3, lv4는 프리미엄 필요
-  if ((lv === 'lv3' || lv === 'lv4') && !state.isPremium) {
+  if ((lv === 'lv3' || lv === 'lv4') && !state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
