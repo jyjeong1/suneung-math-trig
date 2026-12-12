@@ -2576,7 +2576,7 @@ function submitAnswer() {
     document.getElementById('afterAnswerBtns').style.display = 'flex';
     document.getElementById('nextBtn').textContent =
       state._typeTrainingMode ? '다음 문제 →' :
-      state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
+      state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '다음 문제 →';
   } else {
     // 객관식
     if (state.answered || state.selectedChoice < 0) return;
@@ -2610,7 +2610,7 @@ function submitAnswer() {
     document.getElementById('afterAnswerBtns').style.display = 'flex';
     document.getElementById('nextBtn').textContent =
       state._typeTrainingMode ? '다음 문제 →' :
-      state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
+      state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '다음 문제 →';
   }
 }
 
