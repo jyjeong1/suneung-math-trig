@@ -9,6 +9,8 @@ import threading
 import time
 import random
 from datetime import date, datetime
+import firebase_admin
+from firebase_admin import credentials, auth as fb_auth
 
 PORT = int(os.environ.get('PORT', 8080))
 SERVER_API_KEY = os.environ.get('CLAUDE_API_KEY', '')
@@ -25,7 +27,7 @@ question_ids = {}  # {qid: index} 미리 계산
 question_by_type = {}  # {type: [questions]} 미리 분류
 
 def get_qid(q):
-    return (q.get('problem', '') or '')[:80].strip()
+    return q.get('_qid', '')
 
 def load_question_bank():
     global question_bank, question_ids, question_by_type
@@ -58,6 +60,17 @@ load_question_bank()
 # 사용자별 푼 문제 이력 {uid: set(인덱스)}
 user_question_history = {}
 
+# Firebase Admin SDK 초기화 (SSO용)
+_fb_cred_json = os.environ.get('FIREBASE_SERVICE_ACCOUNT', '')
+if _fb_cred_json:
+    try:
+        import json as _json
+        _cred = credentials.Certificate(_json.loads(_fb_cred_json))
+        firebase_admin.initialize_app(_cred)
+        print("✅ Firebase Admin SDK 초기화 완료")
+    except Exception as e:
+        print(f"⚠️ Firebase Admin SDK 초기화 실패: {e}")
+
 def check_rate_limit(uid):
     """일일 사용량 체크. True면 허용, False면 초과"""
     if not uid or not SERVER_API_KEY:
@@ -77,7 +90,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         self.send_response(200)
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type, x-api-key, x-user-id, anthropic-version, anthropic-dangerous-direct-browser-access')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type, x-api-key, x-user-id, x-user-email, anthropic-version, anthropic-dangerous-direct-browser-access')
         self.end_headers()
 
     def do_GET(self):
@@ -86,21 +99,10 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
-            # 유형별 문항 수 계산
-            type_counts = {}
-            qid_type_map = {}
-            for q in question_bank:
-                t = q.get('_type', '')
-                type_counts[t] = type_counts.get(t, 0) + 1
-                qid = q.get('_qid', '')
-                if qid:
-                    qid_type_map[qid] = {'_type': t}
             self.wfile.write(json.dumps({
                 'hasServerKey': bool(SERVER_API_KEY),
                 'dailyLimit': DAILY_LIMIT,
                 'questionCount': len(question_bank),
-                'typeCounts': type_counts,
-                'qidTypeMap': qid_type_map,
             }).encode())
             return
         if self.path.startswith('/api/questions'):
@@ -120,13 +122,10 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                 exclude_list = []
             exclude_set = set(exclude_list)
 
-            def get_qid_local(q):
-                return (q.get('problem', '') or '')[:80].replace('  ', ' ').strip()
-
             available = [q for q in question_bank
                         if (not q_type or q.get('_type') == q_type)
                         and (not difficulty or q.get('difficulty', '') == difficulty)
-                        and get_qid_local(q) not in exclude_set]
+                        and get_qid(q) not in exclude_set]
 
             # 부족하면 난이도 제한 해제 (exclude는 유지)
             if len(available) < count and exclude_set:
@@ -145,6 +144,28 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        if self.path == '/api/auth-exchange':
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length)
+            data = json.loads(body) if body else {}
+            id_token = data.get('id_token', '')
+            try:
+                decoded = fb_auth.verify_id_token(id_token)
+                uid = decoded['uid']
+                custom_token = fb_auth.create_custom_token(uid)
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.end_headers()
+                self.wfile.write(json.dumps({'custom_token': custom_token.decode('utf-8') if isinstance(custom_token, bytes) else custom_token}).encode())
+            except Exception as e:
+                self.send_response(401)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.end_headers()
+                self.wfile.write(json.dumps({'error': str(e)}).encode())
+            return
+
         if self.path == '/api/questions':
             content_length = int(self.headers.get('Content-Length', 0))
             body = self.rfile.read(content_length)
@@ -281,7 +302,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             body = self.rfile.read(content_length)
             data = json.loads(body)
 
-            # 서버 키 사용 시 rate limit 체크
+            # 서버 키 사용 시 rate limit 체크 (마스터 이메일 제외)
             uid = self.headers.get('x-user-id', '')
             user_email = self.headers.get('x-user-email', '')
             if SERVER_API_KEY and user_email not in MASTER_EMAILS and not check_rate_limit(uid):
