@@ -128,11 +128,11 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                         and (not difficulty or q.get('difficulty', '') == difficulty)
                         and get_qid_local(q) not in exclude_set]
 
-            # 부족하면 전체에서 (이력 무시)
-            if len(available) < count:
+            # 부족하면 난이도 제한 해제 (exclude는 유지)
+            if len(available) < count and exclude_set:
                 available = [q for q in question_bank
                             if (not q_type or q.get('_type') == q_type)
-                            and (not difficulty or q.get('difficulty', '') == difficulty)]
+                            and get_qid(q) not in exclude_set]
 
             selected = random.sample(available, min(count, len(available)))
 
@@ -164,8 +164,10 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             else:
                 available = pool
 
-            if len(available) < count:
-                available = pool
+            if len(available) < count and exclude_set:
+                # exclude 유지하되 난이도 제한 해제
+                available = [q for q in (question_by_type.get(q_type, question_bank) if q_type else question_bank)
+                            if get_qid(q) not in exclude_set and not q.get('_disabled')]
 
             # 비활성화 문제 제외
             available = [q for q in available if not q.get('_disabled')]
