@@ -1643,7 +1643,7 @@ function updateWeakTypeCard() {
     </div>
     ${top.map(w => `<div style="display:flex; align-items:center; gap:8px; padding:6px 0;">
       <span style="font-size:16px;">${typeEmojis[w.type] || '📝'}</span>
-      <span style="font-size:13px; font-weight:600; flex:1;">${TYPE_NAMES[w.type]}</span>
+      <span style="font-size:13px; font-weight:600; flex:1; color:#e0e0e0;">${TYPE_NAMES[w.type] || w.type}</span>
       <span style="font-size:13px; font-weight:700; color:${w.pct < 50 ? 'var(--wrong)' : '#e65100'};">${w.pct}%</span>
       <span style="font-size:11px; color:var(--sub);">(${w.correct}/${w.total})</span>
     </div>`).join('')}
