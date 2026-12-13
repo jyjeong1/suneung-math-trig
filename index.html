@@ -2663,6 +2663,14 @@ async function nextQuestion() {
         </div>`;
       return;
     }
+    // 수능대비 모드: 유형 순환하며 계속 출제
+    if (!state._diagMode && !state._typeTrainingMode) {
+      const allTypes = ALL_TYPES;
+      const nextType = allTypes[state.currentQuestionIndex % allTypes.length];
+      quizQueue.push(nextType);
+      await loadQuestion(nextType);
+      return;
+    }
     switchPage('home');
     document.querySelectorAll('.tab-bar button')[0].classList.add('active');
   }
