@@ -2046,15 +2046,13 @@ function renderMasterCurriculum() {
 
 async function startMasterUnit(type) {
   if (!(await checkFreeLimit())) return;
-  const lv = getUnitLevel(type);
   const adaptiveLv = getAdaptiveDifficulty(type);
-  const targetLv = lv === 'done' ? adaptiveLv : lv;
   // lv3, lv4는 프리미엄 필요
-  if ((targetLv === 'lv3' || targetLv === 'lv4') && !state.isPremium && !isMaster) {
+  if ((adaptiveLv === 'lv3' || adaptiveLv === 'lv4') && !state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
-  state.currentLevel = targetLv;
+  state.currentLevel = adaptiveLv;
   localStorage.setItem('currentLevel', state.currentLevel);
   state._masterType = type;
   state._masterNoExclude = true; // 단원학습은 exclude 없이 (문제 수 적으므로)
@@ -2069,7 +2067,7 @@ async function startMasterUnit(type) {
     const res = await fetch('/api/questions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: type, count: 10, difficulty: targetLv }),
+      body: JSON.stringify({ type: type, count: 10, difficulty: adaptiveLv }),
     });
     let questions = [];
     if (res.ok) questions = await res.json();
