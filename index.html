@@ -1762,7 +1762,7 @@ async function getFromBank(type) {
       body: JSON.stringify({
         type: type, count: 1, uid: uid,
         exclude: solvedQuestions.slice(-500),
-        difficulty: state.currentLevel || getAdaptiveDifficulty(type),
+        difficulty: state.currentLevel || (state._masterType ? getAdaptiveDifficulty(type) : getOverallAdaptiveDifficulty()),
       }),
     });
     if (res.ok) {
