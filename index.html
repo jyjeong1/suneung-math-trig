@@ -2045,7 +2045,7 @@ function renderMasterCurriculum() {
 }
 
 async function startMasterUnit(type) {
-  if (!checkFreeLimit()) return;
+  if (!(await checkFreeLimit())) return;
   const lv = getUnitLevel(type);
   const adaptiveLv = getAdaptiveDifficulty(type);
   const targetLv = lv === 'done' ? adaptiveLv : lv;
