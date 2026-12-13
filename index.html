@@ -2051,7 +2051,7 @@ function renderMasterCurriculum() {
       const label = done ? '✅ 완료' : (lvN[adaptLv] || '시작');
       const emoji = done ? '✅' : u.emoji;
 
-      const reviewBtn = prog2.solved > 0 ? '<span onclick="event.stopPropagation();resetTypeSolved(\'' + u.type + '\')" style="font-size:11px;color:#f97316;cursor:pointer;padding:2px 8px;border:1px solid rgba(249,115,22,0.3);border-radius:6px;margin-left:6px;">복습</span>' : '';
+      const reviewBtn = true ? '<span onclick="event.stopPropagation();resetTypeSolved(\'' + u.type + '\')" style="font-size:11px;color:#f97316;cursor:pointer;padding:2px 8px;border:1px solid rgba(249,115,22,0.3);border-radius:6px;margin-left:6px;">복습</span>' : '';
 
       html += '<button onclick="startMasterUnit(\'' + u.type + '\')" style="width:100%;padding:14px 16px;border:none;border-radius:14px;background:var(--card);text-align:left;cursor:pointer;box-shadow:var(--shadow);border-left:4px solid ' + col + ';">'
         + '<div style="display:flex;align-items:center;gap:10px;">'
