@@ -2152,6 +2152,7 @@ async function startDailyRandom(n) {
   quizQueue = [];
   for (let i = 0; i < n; i++) quizQueue.push(pool[Math.floor(Math.random()*pool.length)]);
   state.currentQuestionIndex = 0;
+  state.currentLevel = '';  // 적응형 난이도 사용
   state._masterType = null; state._masterQuestions = null;
   switchToQuizPage();
   await loadQuestion(quizQueue[0]);
@@ -2163,6 +2164,7 @@ async function startTypeTraining(type) {
   state._typeTrainingMode = type;
   quizQueue = [type];
   state.currentQuestionIndex = 0;
+  state.currentLevel = '';  // 적응형 난이도 사용
   state._masterType = null; state._masterQuestions = null;
   switchToQuizPage();
   await loadQuestion(type);
