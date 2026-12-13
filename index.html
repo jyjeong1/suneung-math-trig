@@ -1397,8 +1397,6 @@ async function init() {
     const status = await res.json();
     state.hasServerKey = status.hasServerKey || false;
     state.questionCount = status.questionCount || 0;
-    window._questionCounts = status.typeCounts || {};
-    window._questionMap = status.qidTypeMap || {};
   } catch(e) {
     state.hasServerKey = false;
   }
@@ -1727,13 +1725,12 @@ function saveSolvedQuestion(q) {
 function getAdaptiveDifficulty(type) {
   var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
   var recent = (history[type] || []).slice(-10);
-  if (recent.length < 3) return 'lv1';
+  if (recent.length < 3) return 'lv2';
   var correct = recent.filter(function(x){ return x === 1; }).length;
   var pct = Math.round(correct / recent.length * 100);
-  if (pct >= 90) return 'lv4';
-  if (pct >= 70) return 'lv3';
-  if (pct >= 50) return 'lv2';
-  return 'lv1';
+  if (pct >= 80) return 'lv3';
+  if (pct <= 50) return 'lv1';
+  return 'lv2';
 }
 
 function recordAdaptiveHistory(type, correct) {
@@ -1971,7 +1968,9 @@ const MASTER_UNITS = [
   { type:'basic_trig', emoji:'📐', name:'삼각함수 기본', desc:'삼각비·항등식·특수각' },
   { type:'graph_period', emoji:'📈', name:'그래프·주기', desc:'진폭·주기·최대최소' },
   { type:'addition_formula', emoji:'➕', name:'덧셈정리', desc:'sin(α±β)·cos(α±β)' },
-  { type:'double_angle', emoji:'🔄', name:'배각·반각', desc:'sin2α·cos2α·반각' },
+  { type:'addition', emoji:'📝', name:'덧셈정리 응용', desc:'덧셈정리 활용 계산' },
+  { type:'double_angle', emoji:'🔄', name:'배각', desc:'sin2α·cos2α' },
+  { type:'double_half', emoji:'½', name:'반각', desc:'반각 공식 활용' },
   { type:'synthesis', emoji:'🔗', name:'삼각함수 합성', desc:'asinθ+bcosθ 합성' },
   { type:'equation', emoji:'🎯', name:'삼각방정식', desc:'방정식·부등식 풀기' },
   { type:'sine_cosine_law', emoji:'📏', name:'사인·코사인법칙', desc:'삼각형·넓이' },
@@ -1985,24 +1984,12 @@ function saveMasterProg(p) {
 }
 
 function getUnitLevel(type) {
-  // 해당 유형의 풀은 문제 수 vs 전체 문제 수로 완료 판정
-  const totalByType = (window._questionCounts || {})[type] || 0;
-  const solvedByType = solvedQuestions.filter(qid => {
-    const q = (window._questionMap || {})[qid];
-    return q && q._type === type;
-  }).length;
-  if (totalByType > 0 && solvedByType >= totalByType) return 'done';
-  // 현재 난이도는 적응형으로 결정
-  return getAdaptiveDifficulty(type);
-}
-
-function getUnitProgress(type) {
-  const totalByType = (window._questionCounts || {})[type] || 0;
-  const solvedByType = solvedQuestions.filter(qid => {
-    const q = (window._questionMap || {})[qid];
-    return q && q._type === type;
-  }).length;
-  return { solved: solvedByType, total: totalByType };
+  const p = getMasterProg()[type] || {};
+  for (const lv of ['lv1','lv2','lv3','lv4']) {
+    const d = p[lv] || {t:0,c:0};
+    if (d.t < 3 || d.c/d.t < 0.8) return lv;
+  }
+  return 'done';
 }
 
 function renderMasterCurriculum() {
@@ -2019,14 +2006,24 @@ function renderMasterCurriculum() {
       const u = MASTER_UNITS[i];
       const curLv = getUnitLevel(u.type);
       const done = curLv === 'done';
-      const prog2 = getUnitProgress(u.type);
-      const pct = prog2.total > 0 ? Math.round(prog2.solved / prog2.total * 100) : 0;
+      const ud = prog[u.type] || {};
 
-      let dots = '<span style="font-size:11px;color:#aaa;">' + prog2.solved + '/' + prog2.total + ' (' + pct + '%)</span>';
+      let dots = '';
+      const lvList = ['lv1','lv2','lv3','lv4'];
+      for (let j = 0; j < lvList.length; j++) {
+        const lv = lvList[j];
+        const d = ud[lv] || {t:0,c:0};
+        const ok = d.t >= 3 && (d.t > 0 ? d.c/d.t : 0) >= 0.8;
+        const cur = lv === curLv;
+        let style = 'display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:10px;margin-right:2px;';
+        if (ok) style += 'background:' + lvC[lv] + ';color:#fff;';
+        else if (cur) style += 'border:2px solid ' + lvC[lv] + ';color:' + lvC[lv] + ';background:#fff;';
+        else style += 'background:#eee;color:#ccc;';
+        dots += '<span style="' + style + '">' + (ok ? '✓' : lvI[lv]) + '</span>';
+      }
 
-      const adaptLv = done ? 'lv1' : curLv;
-      const col = done ? '#2e7d32' : (lvC[adaptLv] || '#0055d4');
-      const label = done ? '✅ 완료' : (lvN[adaptLv] || '시작');
+      const col = done ? '#2e7d32' : (lvC[curLv] || '#0055d4');
+      const label = done ? '복습' : (lvN[curLv] || '시작');
       const emoji = done ? '✅' : u.emoji;
 
       html += '<button onclick="startMasterUnit(\'' + u.type + '\')" style="width:100%;padding:14px 16px;border:none;border-radius:14px;background:var(--card);text-align:left;cursor:pointer;box-shadow:var(--shadow);border-left:4px solid ' + col + ';">'
@@ -2049,13 +2046,15 @@ function renderMasterCurriculum() {
 
 async function startMasterUnit(type) {
   if (!checkFreeLimit()) return;
+  const lv = getUnitLevel(type);
   const adaptiveLv = getAdaptiveDifficulty(type);
+  const targetLv = lv === 'done' ? adaptiveLv : lv;
   // lv3, lv4는 프리미엄 필요
-  if ((adaptiveLv === 'lv3' || adaptiveLv === 'lv4') && !state.isPremium && !isMaster) {
+  if ((targetLv === 'lv3' || targetLv === 'lv4') && !state.isPremium && !isMaster) {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
-  state.currentLevel = adaptiveLv;
+  state.currentLevel = targetLv;
   localStorage.setItem('currentLevel', state.currentLevel);
   state._masterType = type;
   state._masterNoExclude = true; // 단원학습은 exclude 없이 (문제 수 적으므로)
