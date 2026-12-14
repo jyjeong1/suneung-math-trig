@@ -711,6 +711,22 @@ body {
 
   <!-- ═══ 통계 페이지 ═══ -->
 <div class="page" id="page-stats">
+  <h2 style="font-size:20px; font-weight:700; margin-bottom:16px;">내 성적</h2>
+  <div style="display:flex;gap:10px;margin-bottom:16px;">
+    <div class="stat-card" style="flex:1;text-align:center;">
+      <h3>총 문제</h3>
+      <div style="font-size:28px;font-weight:900;color:var(--primary);margin-top:6px;" id="statTotal">0</div>
+    </div>
+    <div class="stat-card" style="flex:1;text-align:center;">
+      <h3>정답률</h3>
+      <div style="font-size:28px;font-weight:900;color:var(--correct);margin-top:6px;" id="statAccuracy">0%</div>
+    </div>
+    <div class="stat-card" style="flex:1;text-align:center;">
+      <h3>종합 점수</h3>
+      <div style="font-size:28px;font-weight:900;margin-top:6px;" id="statScore">0</div>
+      <div id="lpRpDetail" style="font-size:12px;color:var(--sub);margin-top:4px;">LP 0 + RP 0</div>
+    </div>
+  </div>
   <!-- 점수 안내 -->
   <div class="stat-card" style="margin-bottom:12px;">
     <h3>점수 안내</h3>
