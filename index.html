@@ -1969,7 +1969,7 @@ async function checkFreeLimit() {
   if (!fbUser) return false;
   if (isMaster) return true;
   if (state.isPremium) return true;
-  const todayCount = getTodayQuizCount();
+  const todayCount = await getMathDailyTotal();
   if (todayCount >= FREE_DAILY_LIMIT) {
     document.getElementById('paymentModal').classList.add('active');
     return false;
@@ -1977,7 +1977,7 @@ async function checkFreeLimit() {
   return true;
 }
 
-function updateFreeLimitStatus() {
+async function updateFreeLimitStatus() {
   const el = document.getElementById('freeLimitStatus');
   if (!el) return;
   if (isMaster) {
@@ -1989,7 +1989,7 @@ function updateFreeLimitStatus() {
       + '</div></div></div>';
     return;
   }
-  const todayCount = getTodayQuizCount();
+  const todayCount = await getMathDailyTotal();
   const limit = state.isPremium ? PREMIUM_DAILY_LIMIT : FREE_DAILY_LIMIT;
   const remain = Math.max(0, limit - todayCount);
   if (state.isPremium) {
