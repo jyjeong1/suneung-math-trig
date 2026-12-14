@@ -585,12 +585,23 @@ body {
   </div>
 
   <!-- 나의 통계 요약 카드 -->
+  <!-- 나의 통계 요약 카드 -->
   <div id="homeStatsCard" style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:14px;cursor:pointer;" onclick="goToStats()">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h3 style="font-size:15px;font-weight:700;">📊 나의 통계</h3>
+      <h3 style="font-size:15px;font-weight:700;">📊 오늘의 학습</h3>
       <span style="font-size:12px;color:var(--primary);font-weight:600;">자세히 보기 →</span>
     </div>
-    <div id="homeStatsLevels"></div>
+    <div style="display:flex;justify-content:space-around;text-align:center;">
+      <div>
+        <div id="homeTodayCount" style="font-size:32px;font-weight:900;color:var(--primary);">0</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:2px;">오늘 푼 문제</div>
+      </div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div>
+        <div id="homeTodayAcc" style="font-size:32px;font-weight:900;color:var(--sub);">-</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:2px;">오늘 정답률</div>
+      </div>
+    </div>
   </div>
 
   <!-- 취약 유형 추천 -->
@@ -3122,54 +3133,26 @@ function goToStats() {
 }
 
 function updateHomeStats() {
-  const div = document.getElementById('homeStatsLevels');
-  if (!div) return;
   const today = getKSTToday();
-  const td = (state.stats.daily || {})[today] || {};
-  const todayLevels = td.levels || {};
-  const cumulLevels = state.stats.appLevels || {};
-
-  const LEVELS = [
-    { id: 'lv1', name: '개념 확인', icon: '🟢', color: '#2e7d32' },
-    { id: 'lv2', name: '기초 적용', icon: '🔵', color: '#1565c0' },
-    { id: 'lv3', name: '수능 2등급', icon: '🟠', color: '#e65100' },
-    { id: 'lv4', name: '동경대급', icon: '🔴', color: '#c62828' }
-  ];
-
-  let html = '<table style="width:100%;border-collapse:collapse;font-size:13px;">';
-  html += '<tr style="border-bottom:1px solid var(--border);">';
-  html += '<th style="text-align:left;padding:6px 4px;font-weight:600;color:var(--sub);font-size:11px;">난이도</th>';
-  html += '<th style="text-align:center;padding:6px 4px;font-weight:600;color:var(--sub);font-size:11px;">오늘 정답률</th>';
-  html += '<th style="text-align:center;padding:6px 4px;font-weight:600;color:var(--sub);font-size:11px;">누적 정답률</th>';
-  html += '</tr>';
-
-  LEVELS.forEach(lv => {
-    const tData = todayLevels[lv.id] || { total: 0, correct: 0 };
-    const cData = cumulLevels[lv.id] || { total: 0, correct: 0 };
-    const tPct = tData.total > 0 ? Math.round(tData.correct / tData.total * 100) : -1;
-    const cPct = cData.total > 0 ? Math.round(cData.correct / cData.total * 100) : -1;
-    const tColor = tPct < 0 ? 'var(--sub)' : tPct >= 70 ? '#2e7d32' : tPct >= 50 ? '#1565c0' : '#c62828';
-    const cColor = cPct < 0 ? 'var(--sub)' : cPct >= 70 ? '#2e7d32' : cPct >= 50 ? '#1565c0' : '#c62828';
-
-    html += `<tr style="border-bottom:1px solid var(--border);">`;
-    html += `<td style="padding:8px 4px;"><span style="color:${lv.color};font-weight:600;">${lv.icon} ${lv.name}</span></td>`;
-    html += `<td style="text-align:center;padding:8px 4px;">`;
-    if (tPct >= 0) {
-      html += `<span style="font-weight:700;color:${tColor};">${tPct}%</span> <span style="font-size:10px;color:var(--sub);">(${tData.correct}/${tData.total})</span>`;
-    } else {
-      html += `<span style="color:var(--sub);">-</span>`;
+  const daily = state.stats.daily || {};
+  const dd = daily[today];
+  const APP_TYPES = new Set(MASTER_UNITS.map(u => u.type));
+  let todayTotal = 0, todayCorrect = 0;
+  if (dd && dd.types) {
+    for (const [tp, d] of Object.entries(dd.types)) {
+      if (APP_TYPES.has(tp)) { todayTotal += d.total || 0; todayCorrect += d.correct || 0; }
     }
-    html += `</td>`;
-    html += `<td style="text-align:center;padding:8px 4px;">`;
-    if (cPct >= 0) {
-      html += `<span style="font-weight:700;color:${cColor};">${cPct}%</span> <span style="font-size:10px;color:var(--sub);">(${cData.correct}/${cData.total})</span>`;
-    } else {
-      html += `<span style="color:var(--sub);">-</span>`;
-    }
-    html += `</td></tr>`;
-  });
-  html += '</table>';
-  div.innerHTML = html;
+  } else if (dd) {
+    todayTotal = dd.total || 0; todayCorrect = dd.correct || 0;
+  }
+  const acc = todayTotal > 0 ? Math.round(todayCorrect / todayTotal * 100) : -1;
+  const el1 = document.getElementById('homeTodayCount');
+  if (el1) el1.textContent = todayTotal;
+  const el2 = document.getElementById('homeTodayAcc');
+  if (el2) {
+    el2.textContent = acc >= 0 ? acc + '%' : '-';
+    el2.style.color = acc < 0 ? 'var(--sub)' : acc >= 70 ? '#2e7d32' : acc >= 50 ? '#1565c0' : '#c62828';
+  }
 }
 
 function updateLevelProgress() {
