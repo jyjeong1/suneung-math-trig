@@ -584,24 +584,6 @@ body {
     <div id="masterCurriculum" style="display:flex;flex-direction:column;gap:10px;"></div>
   </div>
 
-  <!-- 나의 통계 요약 카드 -->
-  <div id="homeStatsCard" style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:14px;cursor:pointer;" onclick="goToStats()">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h3 style="font-size:15px;font-weight:700;">📊 나의 학습</h3>
-      <span style="font-size:12px;color:var(--primary);font-weight:600;">자세히 보기 →</span>
-    </div>
-    <div style="display:flex;justify-content:space-around;text-align:center;">
-      <div>
-        <div id="homeCumulCount" style="font-size:32px;font-weight:900;color:var(--primary);">0</div>
-        <div style="font-size:11px;color:var(--sub);margin-top:2px;">누적 문제수</div>
-      </div>
-      <div style="width:1px;background:var(--border);"></div>
-      <div>
-        <div id="homeCumulAcc" style="font-size:32px;font-weight:900;color:var(--sub);">-</div>
-        <div style="font-size:11px;color:var(--sub);margin-top:2px;">누적 정답률</div>
-      </div>
-    </div>
-  </div>
 
   <!-- 취약 유형 추천 -->
   <div id="weakTypeCard" style="display:none; margin-top:16px;"></div>
@@ -872,7 +854,7 @@ body {
   <button onclick="switchPage('wrong')"><span class="icon">❌</span>오답</button>
   <button onclick="switchPage('formulas')"><span class="icon">📐</span>공식집</button>
   <button onclick="switchPage('rank')"><span class="icon">🏆</span>랭킹</button>
-
+  <button onclick="switchPage('stats')"><span class="icon">📊</span>통계</button>
   <button onclick="switchPage('settings')"><span class="icon">⚙️</span>설정</button>
 </div>
 
