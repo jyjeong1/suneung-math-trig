@@ -1965,11 +1965,13 @@ async function incrementMathDaily() {
 const FREE_DAILY_LIMIT = 3;
 const PREMIUM_DAILY_LIMIT = 9999;
 
-async function checkFreeLimit() {
+function checkFreeLimit() {
   if (!fbUser) return false;
   if (isMaster) return true;
   if (state.isPremium) return true;
-  const todayCount = await getMathDailyTotal();
+  const today = getKSTToday();
+  const dd = state.stats.daily && state.stats.daily[today];
+  const todayCount = dd ? dd.total || 0 : 0;
   if (todayCount >= FREE_DAILY_LIMIT) {
     document.getElementById('paymentModal').classList.add('active');
     return false;
@@ -1977,7 +1979,7 @@ async function checkFreeLimit() {
   return true;
 }
 
-async function updateFreeLimitStatus() {
+function updateFreeLimitStatus() {
   const el = document.getElementById('freeLimitStatus');
   if (!el) return;
   if (isMaster) {
@@ -1989,7 +1991,9 @@ async function updateFreeLimitStatus() {
       + '</div></div></div>';
     return;
   }
-  const todayCount = await getMathDailyTotal();
+  const today = getKSTToday();
+  const dd = state.stats.daily && state.stats.daily[today];
+  const todayCount = dd ? dd.total || 0 : 0;
   const limit = state.isPremium ? PREMIUM_DAILY_LIMIT : FREE_DAILY_LIMIT;
   const remain = Math.max(0, limit - todayCount);
   if (state.isPremium) {
@@ -2024,14 +2028,14 @@ async function tryStartExam() {
     document.getElementById('paymentModal').classList.add('active');
     return;
   }
-  if (!(await checkFreeLimit())) return;
+  if (!(checkFreeLimit())) return;
   startDailyRandom(5);
 }
 
 // 단원 학습: 무료 가능 (일일 제한)
 async function tryStartUnit() {
   if (requireLogin()) return;
-  if (!(await checkFreeLimit())) return;
+  if (!(checkFreeLimit())) return;
   startUnitMode();
 }
 
@@ -2121,7 +2125,7 @@ function renderMasterCurriculum() {
 }
 
 async function startMasterUnit(type) {
-  if (!(await checkFreeLimit())) return;
+  if (!(checkFreeLimit())) return;
   const adaptiveLv = getAdaptiveDifficulty(type);
   // lv3, lv4는 프리미엄 필요
   if ((adaptiveLv === 'lv3' || adaptiveLv === 'lv4') && !state.isPremium && !isMaster) {
@@ -2700,7 +2704,7 @@ function submitAnswer() {
 }
 
 async function nextQuestion() {
-  if (!state._diagMode && !(await checkFreeLimit())) return;
+  if (!state._diagMode && !(checkFreeLimit())) return;
   state.currentQuestionIndex++;
   // 단원학습: 무제한 계속
   if (state._typeTrainingMode) {
