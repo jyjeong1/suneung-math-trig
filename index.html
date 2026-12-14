@@ -1969,14 +1969,8 @@ function checkFreeLimit() {
   if (!fbUser) return false;
   if (isMaster) return true;
   if (state.isPremium) return true;
-  const today = getKSTToday();
-  const dd = state.stats.daily && state.stats.daily[today];
-  const todayCount = dd ? dd.total || 0 : 0;
-  if (todayCount >= FREE_DAILY_LIMIT) {
-    document.getElementById('paymentModal').classList.add('active');
-    return false;
-  }
-  return true;
+  document.getElementById('paymentModal').classList.add('active');
+  return false;
 }
 
 function updateFreeLimitStatus() {
@@ -2008,8 +2002,8 @@ function updateFreeLimitStatus() {
       + '<div style="display:flex;align-items:center;justify-content:space-between;">'
       + '<div style="display:flex;align-items:center;gap:10px;">'
       + '<span style="font-size:20px;">📝</span>'
-      + '<div><div style="font-size:13px;font-weight:600;color:#ccc;">' + remain + '문제 남음 (오늘 ' + todayCount + '문제 풀었음)</div>'
-      + '<div style="font-size:11px;color:#888;">무료 · 수학 전과목 하루 3문제</div></div></div>'
+      + '<div><div style="font-size:13px;font-weight:600;color:#ccc;">프리미엄 전용</div>'
+      + '<div style="font-size:11px;color:#888;">무료 회원은 수능 기출만 이용 가능</div></div></div>'
       + '<a href="https://suneung-english-ai.onrender.com/hub.html?subscribe=1" style="font-size:11px;color:#a855f7;text-decoration:none;padding:6px 12px;border:1px solid rgba(168,85,247,0.3);border-radius:8px;">💎 구독</a>'
       + '</div></div>';
   }
