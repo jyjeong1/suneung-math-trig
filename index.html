@@ -1331,6 +1331,10 @@ async function loadFromFirestore() {
       state.stats.total = serverTotal;
       state.stats.correct = (d.stats && d.stats.correct) || 0;
       state.stats.types = (d.stats && d.stats.types) || {};
+      state.stats.levels = (d.stats && d.stats.levels) || state.stats.levels || {};
+      state.stats.daily = (d.stats && d.stats.daily) || state.stats.daily || {};
+      state.stats.score = (d.stats && d.stats.score) || state.stats.score || 0;
+      state.stats.lp = (d.stats && d.stats.lp) || state.stats.lp || 0;
       state.streak = d.streak || 0;
       state.lastDate = d.lastDate || '';
       localStorage.setItem(ukey('stats'), JSON.stringify(state.stats));
