@@ -957,7 +957,7 @@ const BADGES = [
   {id:'acc_90',     icon:'💎', name:'정답률 90%',  desc:'전체 정답률 90% 이상', check: s => s.stats.total >= 30 && (s.stats.correct/s.stats.total*100) >= 90},
   // 유형 마스터
   {id:'type_all',   icon:'🌟', name:'전 유형 도전', desc:'7유형 모두 풀기', check: s => Object.keys(s.stats.types||{}).length >= 7},
-  {id:'lv4_clear', icon:'🏆', name:'동경대급 도전', desc:'Lv.4 문제 정답', check: s => (s.stats.levels?.lv4?.correct||0) >= 1},
+  {id:'lv4_clear', icon:'🏆', name:'동경대급 도전', desc:'Lv.4 문제 정답', check: s => (s.stats.appLevels?.lv4?.correct||0) >= 1},
   // 특별
   {id:'first',      icon:'🌱', name:'첫 걸음',     desc:'첫 문제 풀기', check: s => s.stats.total >= 1},
   {id:'perfect_5',  icon:'✨', name:'5연속 정답',  desc:'연속 5문제 정답', check: s => s._consecutiveCorrect >= 5},
@@ -1259,6 +1259,7 @@ async function syncToFirestore() {
         lp: getLPScore(),
         types: state.stats.types || {},
         levels: state.stats.levels || {},
+        appLevels: state.stats.appLevels || {},
         daily: state.stats.daily || {},
       },
       rpScore: getRPScore(),
@@ -1363,6 +1364,7 @@ async function loadFromFirestore() {
       state.stats.correct = (d.stats && d.stats.correct) || 0;
       state.stats.types = (d.stats && d.stats.types) || {};
       state.stats.levels = (d.stats && d.stats.levels) || state.stats.levels || {};
+      state.stats.appLevels = (d.stats && d.stats.appLevels) || state.stats.appLevels || {};
       state.stats.daily = (d.stats && d.stats.daily) || state.stats.daily || {};
       state.stats.score = (d.stats && d.stats.score) || state.stats.score || 0;
       state.stats.lp = (d.stats && d.stats.lp) || state.stats.lp || 0;
@@ -3074,6 +3076,14 @@ function updateStats(type, correct) {
   if (!state.stats.levels[qLevel]) state.stats.levels[qLevel] = {total:0, correct:0};
   state.stats.levels[qLevel].total++;
   if (correct) state.stats.levels[qLevel].correct++;
+  // 앱 전용 레벨별 통계
+  const _APP_TYPES = new Set(MASTER_UNITS.map(u => u.type));
+  if (_APP_TYPES.has(type)) {
+    if (!state.stats.appLevels) state.stats.appLevels = {};
+    if (!state.stats.appLevels[qLevel]) state.stats.appLevels[qLevel] = {total:0, correct:0};
+    state.stats.appLevels[qLevel].total++;
+    if (correct) state.stats.appLevels[qLevel].correct++;
+  }
   // 순차 마스터 진행 기록
   if (state._masterType) {
     recordMasterResult(state._masterType, qLevel, correct);
@@ -3117,7 +3127,7 @@ function updateHomeStats() {
   const today = getKSTToday();
   const td = (state.stats.daily || {})[today] || {};
   const todayLevels = td.levels || {};
-  const cumulLevels = state.stats.levels || {};
+  const cumulLevels = state.stats.appLevels || {};
 
   const LEVELS = [
     { id: 'lv1', name: '개념 확인', icon: '🟢', color: '#2e7d32' },
@@ -3166,7 +3176,7 @@ function updateLevelProgress() {
   ['lv1','lv2','lv3','lv4'].forEach(lv => {
     const el = document.getElementById(lv + 'Progress');
     if (!el) return;
-    const data = state.stats.levels?.[lv] || {total:0};
+    const data = state.stats.appLevels?.[lv] || {total:0};
     const pct = Math.min(100, Math.round(data.total / 20 * 100)); // 20 questions = 100%
     if (el.firstElementChild) el.firstElementChild.style.width = pct + '%';
   });
@@ -3196,7 +3206,7 @@ function updateStatsDisplay() {
   const lvNames = {lv1:'🟢 개념 확인', lv2:'🔵 기초 적용', lv3:'🟠 수능 2등급', lv4:'🔴 동경대급'};
   let diffHtml = '';
   ['lv1','lv2','lv3','lv4'].forEach(lv => {
-    const lvData = state.stats.levels?.[lv] || {total:0, correct:0};
+    const lvData = state.stats.appLevels?.[lv] || {total:0, correct:0};
     const lvTotal = lvData.total;
     const lvCorrect = lvData.correct;
     const pct = lvTotal > 0 ? Math.round(lvCorrect / lvTotal * 100) : 0;
