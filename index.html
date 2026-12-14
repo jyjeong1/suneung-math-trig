@@ -3079,8 +3079,14 @@ function updateLevelProgress() {
 function updateStatsDisplay() {
   const stEl = document.getElementById('statTotal');
   if (!stEl) return;
-  stEl.textContent = state.stats.total;
-  const acc = state.stats.total > 0 ? Math.round(state.stats.correct / state.stats.total * 100) : 0;
+  // 이 앱 유형만 집계
+  const APP_TYPES = new Set(MASTER_UNITS.map(u => u.type));
+  let appTotal = 0, appCorrect = 0;
+  for (const [type, data] of Object.entries(state.stats.types || {})) {
+    if (APP_TYPES.has(type)) { appTotal += data.total || 0; appCorrect += data.correct || 0; }
+  }
+  stEl.textContent = appTotal;
+  const acc = appTotal > 0 ? Math.round(appCorrect / appTotal * 100) : 0;
   document.getElementById('statAccuracy').textContent = acc + '%';
   document.getElementById('statScore').textContent = getTotalScore();
   const lpRpDiv = document.getElementById('lpRpDetail');
@@ -3117,13 +3123,25 @@ function updateStatsDisplay() {
     days.push(getKSTDate(d));
   }
   const daily = state.stats.daily || {};
+  function appDaily(d) {
+    const dd = daily[d];
+    if (!dd) return {total:0, correct:0};
+    if (dd.types && Object.keys(dd.types).length > 0) {
+      let t=0, c2=0;
+      for (const [tp, data] of Object.entries(dd.types)) {
+        if (APP_TYPES.has(tp)) { t += data.total||0; c2 += data.correct||0; }
+      }
+      return {total:t, correct:c2};
+    }
+    return {total: dd.total||0, correct: dd.correct||0};
+  }
   const dayNames = ['일','월','화','수','목','금','토'];
 
   // 최근 7일 학습량 바 차트
   const dailyChart = document.getElementById('dailyChart');
-  const maxTotal = Math.max(...days.map(d => (daily[d]?.total || 0)), 1);
+  const maxTotal = Math.max(...days.map(d => appDaily(d).total), 1);
   dailyChart.innerHTML = days.map(d => {
-    const cnt = daily[d]?.total || 0;
+    const cnt = appDaily(d).total;
     const h = cnt > 0 ? Math.max(cnt / maxTotal * 100, 8) : 0;
     const dow = dayNames[new Date(d).getDay()];
     const isToday = d === getKSTToday();
@@ -3137,8 +3155,8 @@ function updateStatsDisplay() {
   // 최근 7일 정답률 추이
   const accChart = document.getElementById('accuracyChart');
   accChart.innerHTML = days.map(d => {
-    const dd = daily[d];
-    const pct = dd && dd.total > 0 ? Math.round(dd.correct / dd.total * 100) : -1;
+    const dd = appDaily(d);
+    const pct = dd.total > 0 ? Math.round(dd.correct / dd.total * 100) : -1;
     const h = pct >= 0 ? Math.max(pct, 8) : 0;
     const color = pct >= 70 ? 'var(--correct)' : pct >= 50 ? 'var(--accent)' : pct >= 0 ? 'var(--wrong)' : '#ddd';
     const dow = dayNames[new Date(d).getDay()];
@@ -3177,8 +3195,8 @@ function updateStatsDisplay() {
   // 오늘 학습 상세
   const todayDiv = document.getElementById('todayDetail');
   const today = getKSTToday();
-  const td = daily[today];
-  if (td && td.total > 0) {
+  const td = appDaily(today);
+  if (td.total > 0) {
     const tAcc = Math.round(td.correct / td.total * 100);
     let html = `<div style="display:flex; justify-content:space-around; margin-bottom:12px;">
       <div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:var(--primary);">${td.total}</div><div style="font-size:11px; color:var(--sub);">문제</div></div>
