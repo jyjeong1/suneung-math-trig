@@ -2700,7 +2700,7 @@ function submitAnswer() {
 }
 
 async function nextQuestion() {
-  if (!state._diagMode && !state._typeTrainingMode && !(await checkFreeLimit())) return;
+  if (!state._diagMode && !(await checkFreeLimit())) return;
   state.currentQuestionIndex++;
   // 단원학습: 무제한 계속
   if (state._typeTrainingMode) {
