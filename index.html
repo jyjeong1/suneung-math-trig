@@ -1233,6 +1233,8 @@ async function syncToFirestore() {
         score: state.stats.score || 0,
         lp: getLPScore(),
         types: state.stats.types || {},
+        levels: state.stats.levels || {},
+        daily: state.stats.daily || {},
       },
       rpScore: getRPScore(),
       referralCode: getMyReferralCode(),
