@@ -584,6 +584,15 @@ body {
     <div id="masterCurriculum" style="display:flex;flex-direction:column;gap:10px;"></div>
   </div>
 
+  <!-- 나의 통계 요약 카드 -->
+  <div id="homeStatsCard" style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:14px;cursor:pointer;" onclick="goToStats()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3 style="font-size:15px;font-weight:700;">📊 나의 통계</h3>
+      <span style="font-size:12px;color:var(--primary);font-weight:600;">자세히 보기 →</span>
+    </div>
+    <div id="homeStatsLevels"></div>
+  </div>
+
   <!-- 취약 유형 추천 -->
   <div id="weakTypeCard" style="display:none; margin-top:16px;"></div>
 
@@ -1373,6 +1382,7 @@ async function loadFromFirestore() {
       updateStreak();
       try { updateWeakTypeCard(); } catch(e) {}
       try { updateFreeLimitStatus(); } catch(e) {}
+      try { updateHomeStats(); } catch(e) {}
       // 오늘의 daily 데이터 복원 (카운터 리셋 방지)
       const today = getKSTToday();
       if (d.todayTotal && d.todayTotal > 0) {
@@ -1433,6 +1443,7 @@ async function init() {
   updateFreeLimitStatus();
   updatePremiumBanner();
   updateDDay();
+  updateHomeStats();
 
   // 패널은 닫힌 채로 시작 (버튼 2개가 보이는 상태)
 
@@ -1454,7 +1465,7 @@ function switchPage(pageId) {
   document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + pageId).classList.add('active');
   if (event && event.currentTarget) event.currentTarget.classList.add('active');
-  if (pageId === 'home') { state._typeTrainingMode = null; updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); }
+  if (pageId === 'home') { state._typeTrainingMode = null; updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); updateHomeStats(); }
   if (pageId === 'stats') { updateStatsDisplay(); renderBadges(); updateReferralUI(); }
   if (pageId === 'wrong') renderWrongNotes();
   if (pageId === 'rank') loadLeaderboard();
@@ -3075,6 +3086,11 @@ function updateStats(type, correct) {
   if (!state.stats.daily[today].types[type]) state.stats.daily[today].types[type] = { total: 0, correct: 0 };
   state.stats.daily[today].types[type].total++;
   if (correct) state.stats.daily[today].types[type].correct++;
+  // 일별 레벨 통계
+  if (!state.stats.daily[today].levels) state.stats.daily[today].levels = {};
+  if (!state.stats.daily[today].levels[qLevel]) state.stats.daily[today].levels[qLevel] = { total: 0, correct: 0 };
+  state.stats.daily[today].levels[qLevel].total++;
+  if (correct) state.stats.daily[today].levels[qLevel].correct++;
   localStorage.setItem(ukey('stats'), JSON.stringify(state.stats));
   let cc = parseInt(localStorage.getItem('consecutiveCorrect') || '0');
   if (correct) { cc++; } else { cc = 0; }
@@ -3082,6 +3098,68 @@ function updateStats(type, correct) {
   updateStreak();
   checkBadges();
   syncToFirestore();
+  updateHomeStats();
+}
+
+// ═══════════════════════════════════════
+// 홈 통계 카드 (난이도별 오늘/누적 정답률)
+// ═══════════════════════════════════════
+function goToStats() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-bar button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-stats').classList.add('active');
+  updateStatsDisplay(); renderBadges(); updateReferralUI();
+}
+
+function updateHomeStats() {
+  const div = document.getElementById('homeStatsLevels');
+  if (!div) return;
+  const today = getKSTToday();
+  const td = (state.stats.daily || {})[today] || {};
+  const todayLevels = td.levels || {};
+  const cumulLevels = state.stats.levels || {};
+
+  const LEVELS = [
+    { id: 'lv1', name: '개념 확인', icon: '🟢', color: '#2e7d32' },
+    { id: 'lv2', name: '기초 적용', icon: '🔵', color: '#1565c0' },
+    { id: 'lv3', name: '수능 2등급', icon: '🟠', color: '#e65100' },
+    { id: 'lv4', name: '동경대급', icon: '🔴', color: '#c62828' }
+  ];
+
+  let html = '<table style="width:100%;border-collapse:collapse;font-size:13px;">';
+  html += '<tr style="border-bottom:1px solid var(--border);">';
+  html += '<th style="text-align:left;padding:6px 4px;font-weight:600;color:var(--sub);font-size:11px;">난이도</th>';
+  html += '<th style="text-align:center;padding:6px 4px;font-weight:600;color:var(--sub);font-size:11px;">오늘 정답률</th>';
+  html += '<th style="text-align:center;padding:6px 4px;font-weight:600;color:var(--sub);font-size:11px;">누적 정답률</th>';
+  html += '</tr>';
+
+  LEVELS.forEach(lv => {
+    const tData = todayLevels[lv.id] || { total: 0, correct: 0 };
+    const cData = cumulLevels[lv.id] || { total: 0, correct: 0 };
+    const tPct = tData.total > 0 ? Math.round(tData.correct / tData.total * 100) : -1;
+    const cPct = cData.total > 0 ? Math.round(cData.correct / cData.total * 100) : -1;
+    const tColor = tPct < 0 ? 'var(--sub)' : tPct >= 70 ? '#2e7d32' : tPct >= 50 ? '#1565c0' : '#c62828';
+    const cColor = cPct < 0 ? 'var(--sub)' : cPct >= 70 ? '#2e7d32' : cPct >= 50 ? '#1565c0' : '#c62828';
+
+    html += `<tr style="border-bottom:1px solid var(--border);">`;
+    html += `<td style="padding:8px 4px;"><span style="color:${lv.color};font-weight:600;">${lv.icon} ${lv.name}</span></td>`;
+    html += `<td style="text-align:center;padding:8px 4px;">`;
+    if (tPct >= 0) {
+      html += `<span style="font-weight:700;color:${tColor};">${tPct}%</span> <span style="font-size:10px;color:var(--sub);">(${tData.correct}/${tData.total})</span>`;
+    } else {
+      html += `<span style="color:var(--sub);">-</span>`;
+    }
+    html += `</td>`;
+    html += `<td style="text-align:center;padding:8px 4px;">`;
+    if (cPct >= 0) {
+      html += `<span style="font-weight:700;color:${cColor};">${cPct}%</span> <span style="font-size:10px;color:var(--sub);">(${cData.correct}/${cData.total})</span>`;
+    } else {
+      html += `<span style="color:var(--sub);">-</span>`;
+    }
+    html += `</td></tr>`;
+  });
+  html += '</table>';
+  div.innerHTML = html;
 }
 
 function updateLevelProgress() {
@@ -3190,6 +3268,7 @@ function updateStatsDisplay() {
   const typeStatsDiv = document.getElementById('typeStats');
   typeStatsDiv.innerHTML = '';
   for (const [type, data] of Object.entries(state.stats.types)) {
+    if (!APP_TYPES.has(type)) continue;
     const pct = data.total > 0 ? Math.round(data.correct / data.total * 100) : 0;
     const name = TYPE_NAMES[type] || type;
     const color = pct >= 70 ? 'var(--correct)' : pct >= 50 ? 'var(--accent)' : 'var(--wrong)';
@@ -3221,8 +3300,10 @@ function updateStatsDisplay() {
       <div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:var(--correct);">${td.correct}</div><div style="font-size:11px; color:var(--sub);">정답</div></div>
       <div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:${tAcc >= 70 ? 'var(--correct)' : 'var(--wrong)'};">${tAcc}%</div><div style="font-size:11px; color:var(--sub);">정답률</div></div>
     </div>`;
-    if (td.types) {
-      for (const [type, d] of Object.entries(td.types)) {
+    const rawToday = daily[today];
+    if (rawToday && rawToday.types) {
+      for (const [type, d] of Object.entries(rawToday.types)) {
+        if (!APP_TYPES.has(type)) continue;
         const p = d.total > 0 ? Math.round(d.correct / d.total * 100) : 0;
         const name = TYPE_NAMES[type] || type;
         html += `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border); font-size:13px;">
