@@ -585,21 +585,20 @@ body {
   </div>
 
   <!-- 나의 통계 요약 카드 -->
-  <!-- 나의 통계 요약 카드 -->
   <div id="homeStatsCard" style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:14px;cursor:pointer;" onclick="goToStats()">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h3 style="font-size:15px;font-weight:700;">📊 오늘의 학습</h3>
+      <h3 style="font-size:15px;font-weight:700;">📊 나의 학습</h3>
       <span style="font-size:12px;color:var(--primary);font-weight:600;">자세히 보기 →</span>
     </div>
     <div style="display:flex;justify-content:space-around;text-align:center;">
       <div>
-        <div id="homeTodayCount" style="font-size:32px;font-weight:900;color:var(--primary);">0</div>
-        <div style="font-size:11px;color:var(--sub);margin-top:2px;">오늘 푼 문제</div>
+        <div id="homeCumulCount" style="font-size:32px;font-weight:900;color:var(--primary);">0</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:2px;">누적 문제수</div>
       </div>
       <div style="width:1px;background:var(--border);"></div>
       <div>
-        <div id="homeTodayAcc" style="font-size:32px;font-weight:900;color:var(--sub);">-</div>
-        <div style="font-size:11px;color:var(--sub);margin-top:2px;">오늘 정답률</div>
+        <div id="homeCumulAcc" style="font-size:32px;font-weight:900;color:var(--sub);">-</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:2px;">누적 정답률</div>
       </div>
     </div>
   </div>
@@ -3133,22 +3132,15 @@ function goToStats() {
 }
 
 function updateHomeStats() {
-  const today = getKSTToday();
-  const daily = state.stats.daily || {};
-  const dd = daily[today];
   const APP_TYPES = new Set(MASTER_UNITS.map(u => u.type));
-  let todayTotal = 0, todayCorrect = 0;
-  if (dd && dd.types) {
-    for (const [tp, d] of Object.entries(dd.types)) {
-      if (APP_TYPES.has(tp)) { todayTotal += d.total || 0; todayCorrect += d.correct || 0; }
-    }
-  } else if (dd) {
-    todayTotal = dd.total || 0; todayCorrect = dd.correct || 0;
+  let total = 0, correct = 0;
+  for (const [type, data] of Object.entries(state.stats.types || {})) {
+    if (APP_TYPES.has(type)) { total += data.total || 0; correct += data.correct || 0; }
   }
-  const acc = todayTotal > 0 ? Math.round(todayCorrect / todayTotal * 100) : -1;
-  const el1 = document.getElementById('homeTodayCount');
-  if (el1) el1.textContent = todayTotal;
-  const el2 = document.getElementById('homeTodayAcc');
+  const acc = total > 0 ? Math.round(correct / total * 100) : -1;
+  const el1 = document.getElementById('homeCumulCount');
+  if (el1) el1.textContent = total;
+  const el2 = document.getElementById('homeCumulAcc');
   if (el2) {
     el2.textContent = acc >= 0 ? acc + '%' : '-';
     el2.style.color = acc < 0 ? 'var(--sub)' : acc >= 70 ? '#2e7d32' : acc >= 50 ? '#1565c0' : '#c62828';
