@@ -2606,6 +2606,27 @@ function selectChoice(index) {
   document.getElementById('submitBtn').disabled = false;
 }
 
+function logResponse(q, correct) {
+  if (!fbUser || !db) return;
+  try {
+    const timeSpent = calcTimer(q) - Math.max(state.timerSeconds || 0, 0);
+    db.collection('users').doc(fbUser.uid)
+      .collection('responses').add({
+        qid: q._qid || '',
+        app: 'math_trig',
+        type: q._type || '',
+        difficulty: q.difficulty || state.currentLevel || '',
+        correct: correct,
+        selected: state.selectedChoice,
+        answer: q.answer,
+        answerType: q.answerType || 'choice',
+        timeSpent: timeSpent,
+        isRetry: q._retryIndex !== undefined,
+        ts: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(() => {});
+  } catch(e) {}
+}
+
 function submitAnswer() {
   const q = state.currentQuiz;
 
@@ -2619,6 +2640,7 @@ function submitAnswer() {
     stopTimer();
 
     const correct = state.selectedChoice === q.answer;
+    logResponse(q, correct);
     // 정답인 경우만 푼 문제 이력 저장 (틀린 문제는 다시 출제)
     if (correct && q) saveSolvedQuestion(q);
     input.disabled = true;
@@ -2651,6 +2673,7 @@ function submitAnswer() {
     stopTimer();
 
     const correct = state.selectedChoice === q.answer;
+    logResponse(q, correct);
     // 정답인 경우만 푼 문제 이력 저장 (틀린 문제는 다시 출제)
     if (correct && q) saveSolvedQuestion(q);
 
