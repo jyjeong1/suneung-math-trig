@@ -1047,7 +1047,6 @@ function initFirebase() {
       loadUserLocalData();
       loadFromFirestore();
       loadSolvedFromFirestore();
-      loadWrongNotesFromFirestore();
       checkPremiumStatus();
       setTimeout(() => {
         ALL_TYPES.forEach(t => prefetchNextQuestion(t));
@@ -2875,33 +2874,6 @@ function getWrongNotes() {
   return JSON.parse(localStorage.getItem('wrongNotes') || '[]');
 }
 
-function syncWrongNotesToFirestore(notes) {
-  if (!fbUser || !db) return;
-  try {
-    db.collection('users').doc(fbUser.uid).set({
-      wrongNotes: notes.slice(0, 100)
-    }, { merge: true }).catch(() => {});
-  } catch(e) {}
-}
-
-async function loadWrongNotesFromFirestore() {
-  if (!fbUser || !db) return;
-  try {
-    const doc = await db.collection('users').doc(fbUser.uid).get();
-    if (doc.exists && doc.data().wrongNotes) {
-      const cloudNotes = doc.data().wrongNotes;
-      const localNotes = getWrongNotes();
-      if (cloudNotes.length >= localNotes.length) {
-        localStorage.setItem('wrongNotes', JSON.stringify(cloudNotes));
-      } else {
-        syncWrongNotesToFirestore(localNotes);
-      }
-    } else if (getWrongNotes().length > 0) {
-      syncWrongNotesToFirestore(getWrongNotes());
-    }
-  } catch(e) {}
-}
-
 function saveWrongNote(quiz, selectedChoice) {
   const notes = getWrongNotes();
   notes.unshift({
@@ -2921,7 +2893,6 @@ function saveWrongNote(quiz, selectedChoice) {
   });
   if (notes.length > 100) notes.pop();
   localStorage.setItem('wrongNotes', JSON.stringify(notes));
-  syncWrongNotesToFirestore(notes);
 }
 
 function renderWrongNotes() {
@@ -3035,7 +3006,6 @@ function updateRetryResult(correct) {
         notes.splice(q._retryIndex, 1);
       }
       localStorage.setItem('wrongNotes', JSON.stringify(notes));
-      syncWrongNotesToFirestore(notes);
     }
   }
 }
@@ -3043,7 +3013,6 @@ function updateRetryResult(correct) {
 function clearWrongNotes() {
   if (confirm('오답 노트를 전체 삭제하시겠습니까?')) {
     localStorage.setItem('wrongNotes', '[]');
-    syncWrongNotesToFirestore([]);
     renderWrongNotes();
   }
 }
